@@ -1,11 +1,11 @@
 import img1 from '../assets/rincon_lago/slider/Slider_1_real.webp';
 import img2 from '../assets/rincon_lago/slider/Slider_1_render.webp';
 import img3 from '../assets/rincon_lago/slider/Slider_2_real.webp';
-import img4 from '../assets/rincon_lago/slider/Slider_2_render.jpg';
+import img4 from '../assets/rincon_lago/slider/Slider_2_render.webp';
 import img5 from '../assets/rincon_lago/slider/Slider_3_real.webp';
-import img6 from '../assets/rincon_lago/slider/Slider_3_render.jpg';
+import img6 from '../assets/rincon_lago/slider/Slider_3_render.webp';
 import img7 from '../assets/rincon_lago/slider/Slider_4_real.webp';
-import img8 from '../assets/rincon_lago/slider/slider_4_render.png';
+import img8 from '../assets/rincon_lago/slider/slider_4_render.webp';
 
 const slidesRinconLago = [
     {

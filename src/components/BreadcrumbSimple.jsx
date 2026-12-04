@@ -1,9 +1,11 @@
 import React from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { MdHome, MdChevronRight, MdLocationOn } from 'react-icons/md';
+import { useIdioma } from '../context/IdiomaContext';
 
 const BreadcrumbSimple = () => {
   const location = useLocation();
+  const { t } = useIdioma();
   
   // Obtener información del estado de navegación si está disponible
   const navigationState = location.state || {};
@@ -34,6 +36,11 @@ const BreadcrumbSimple = () => {
       'rincon-del-lago': {
         label: 'Rincón del Lago',
         parent: 'proyectos-colombia', // Viene de Colombia
+        icon: <MdLocationOn />
+      },
+      'valle-sereno': {
+        label: 'Valle Sereno',
+        parent: 'proyectos-colombia',
         icon: <MdLocationOn />
       },
       'coral-mall': {
@@ -93,7 +100,7 @@ const BreadcrumbSimple = () => {
 
     const breadcrumbs = [
       {
-        label: 'Inicio',
+        label: t.header.inicio,
         path: '/',
         icon: <MdHome />
       }
@@ -109,7 +116,7 @@ const BreadcrumbSimple = () => {
         const route = routeMap[segment];
         
         // Determinar la ruta padre dinámicamente
-        const dynamicParent = determineParentRoute(segment, segments);
+        const dynamicParent = determineParentRoute(segment, segments) || route.parent;
         
         // Si tiene padre dinámico, agregar el padre primero (si no está ya agregado)
         if (dynamicParent && !breadcrumbPath.includes(dynamicParent)) {
@@ -239,4 +246,4 @@ const BreadcrumbSimple = () => {
   );
 };
 
-export default BreadcrumbSimple; 
+export default BreadcrumbSimple;

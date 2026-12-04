@@ -20,9 +20,10 @@ import '../styles/TodosLosProyectos.css';
 import renderRincon from '../assets/render_rincon.png';
 import renderSanMiguel from '../assets/render_san_miguel.png';
 import renderQuintas from '../assets/render_quintas.png';
+import valleSerenoAerea from '../assets/valle-sereno-aerea.webp';
 import { FaHome, FaBuilding, FaUsers, FaEnvelope } from 'react-icons/fa';
 import agentes from '../utils/expertos';
-import Slider from '../components/Slider';
+import SliderImage from '../components/SliderImage';
 const TodosLosProyectos = () => {
   const { t } = useIdioma();
   const navigate = useNavigate();
@@ -33,6 +34,7 @@ const TodosLosProyectos = () => {
   const [showFilters, setShowFilters] = useState(false);
   const [lastFilterChange, setLastFilterChange] = useState(null);
   const [activeSection, setActiveSection] = useState('inicio');
+  const [firstReady, setFirstReady] = useState(false);
   const nombresDeseados = ['yulei','sofia','ludivia','lina'];
    
   const asesores = agentes.filter(({ clave }) =>
@@ -92,6 +94,7 @@ const TodosLosProyectos = () => {
 
   // Obtener renders para el hero slider
   const renders = [
+    valleSerenoAerea,
     renderRincon,
     renderSanMiguel, 
     renderQuintas
@@ -229,14 +232,13 @@ const TodosLosProyectos = () => {
         >
           {renders.map((render, idx) => (
             <SwiperSlide key={idx}>
-              <div
-                className="slide-bg"
-                style={{
-                  backgroundImage: `url(${render})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center 35%',
-                }}
-              >
+              <div className="slide-bg">
+                <SliderImage
+                  src={render}
+                  first={idx === 0}
+                  firstReady={firstReady}
+                  onFirstReady={() => setFirstReady(true)}
+                />
                 <div className="slide-overlay">
                   <div className="slide-content">
                     <h1 className="hero-title">
@@ -374,7 +376,8 @@ const TodosLosProyectos = () => {
             {proyectosFiltrados.map((proy, idx) => (
               <div 
                 className="proyecto-card" 
-                key={idx}
+                key={proy.titulo}
+                data-proyecto={proy.titulo}
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 <span 
@@ -474,4 +477,4 @@ const TodosLosProyectos = () => {
   );
 };
 
-export default TodosLosProyectos; 
+export default TodosLosProyectos;

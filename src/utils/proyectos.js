@@ -12,7 +12,23 @@ import CanaBrava from '../assets/cana_brava/cana_brava_logo.webp';
 import CanaDulce from '../assets/cana_dulce/cana_dulce_logo.webp';
 import Palmeras from '../assets/palmeras_italia/palmeras_italia_logo.webp';
 import Terrenos from '../assets/coral_mall/cope_coral5.webp';
+import valleSerenoLogo from '../assets/valle-sereno.png';
+
+export const valleSereno = {
+  imagen: valleSerenoLogo,
+  titulo: 'valle_sereno_titulo',
+  descripcion: 'valle_sereno_desc',
+  tipo: 'urbanizacion',
+  icono: 'urbanizacion',
+  iconoColor: '#222',
+  ubicacion: 'jamundi_colombia',
+  estado: 'en-marcha',
+  enlace: '/valle-sereno',
+  etiquetaColor: '#ff914d',
+};
+
 const proyectos = [
+  valleSereno,
   {
     imagen: Rincon,
     titulo: 'rincon_titulo',

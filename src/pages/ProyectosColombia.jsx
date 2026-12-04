@@ -22,6 +22,7 @@ import { useNavigate } from 'react-router-dom';
 import { handleProyectoNavigation, navigateToSection } from '../utils/navigation';
 import { FaHome, FaBuilding, FaUsers, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
 import agentes from '../utils/expertos';
+
 const ProyectosColombia = () => {
   const { t } = useIdioma();
   const navigate = useNavigate();
@@ -173,17 +174,20 @@ const ProyectosColombia = () => {
         
         {/* Grid de proyectos */}
         <div className="proyectos-colombia-grid">
-          {proyectosColombia.map((proy, idx) => {
-            const isUrbanizacion = proy.titulo === 'sanmiguel_titulo' || proy.titulo === 'marbella_titulo';
-            const isProximamente = proy.titulo === 'sanmiguel_titulo' || proy.titulo === 'marbella_titulo' || proy.titulo === 'cana_title';
+          {proyectosColombia.map((proy) => {
             const isEntregado = proy.titulo === 'puertas_sol_title' || proy.titulo === 'palmeras_title' || proy.titulo === 'caña_dulce_title' || proy.titulo === 'cana_title';
+            const { estado = isEntregado ? 'entregado' : 'en-marcha' } = proy;
+            const proximamente = isProyectoProximamente(proy.titulo);
+            const textoBoton = proximamente ? t.proyectos.proximamente : t.proyectos.boton || 'Ver más';
             
             return (
-              <article key={idx} className="proyecto-colombia-card" data-proyecto={proy.titulo}>
+              <article key={proy.titulo} className="proyecto-colombia-card" data-proyecto={proy.titulo}>
                 {/* Badge de estado */}
-                <div className={`proyecto-status-badge ${isEntregado ? 'entregado' : 'en-marcha'}`}>
-                  {isEntregado ? 'ENTREGADO' : 'EN MARCHA'}
-                </div>
+                {estado && (
+                  <div className={`proyecto-status-badge ${estado}`}>
+                    {estado === 'entregado' ? 'ENTREGADO' : 'EN MARCHA'}
+                  </div>
+                )}
                 
                 <div className="proyecto-img-wrap">
                   <img src={proy.imagen} alt={t.proyectos[proy.titulo]} />
@@ -200,19 +204,15 @@ const ProyectosColombia = () => {
                   
                   <div className="button-container" style={{ position: 'relative' }}>
                     <Button
-                      className={`ambito-btn ${isProyectoProximamente(proy.titulo) ? 'gray lujo proximamente' : 'orange'}`}
-                      onClick={isProyectoProximamente(proy.titulo) ? undefined : (e) => {
-                        e.preventDefault();
-                        handleProyectoNavigation(proy, navigate);
-                      }}
-                      disabled={isProyectoProximamente(proy.titulo)}
+                      className={`ambito-btn ${proximamente ? 'gray lujo proximamente' : 'orange'}`}
+                      onClick={proximamente ? undefined : () => handleProyectoNavigation(proy, navigate)}
+                      disabled={proximamente}
                       onMouseEnter={() => handleMouseEnter(proy.titulo)}
                       onMouseLeave={handleMouseLeave}
-                      aria-label={isProyectoProximamente(proy.titulo) ? t.proyectos.proximamente : t.proyectos.boton}
                     >
-                      {isProyectoProximamente(proy.titulo) ? t.proyectos.proximamente : (t.proyectos.boton || 'Ver más')}
+                      {textoBoton}
                     </Button>
-                    {tooltipVisible === proy.titulo && isProyectoProximamente(proy.titulo) && (
+                    {tooltipVisible === proy.titulo && proximamente && (
                       <div className="tooltip-proximamente">
                         {t.proyectos.proximamente}
                       </div>
@@ -240,4 +240,4 @@ const ProyectosColombia = () => {
   );
 };
 
-export default ProyectosColombia; 
+export default ProyectosColombia;

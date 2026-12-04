@@ -83,7 +83,14 @@ import quintas_marbella6 from '../assets/marbella/quintas_marbella6.webp';
 import quintas_marbella7 from '../assets/marbella/quintas_marbella7.webp';
 import quintas_marbella8 from '../assets/marbella/quintas_marbella8.webp';
 import quintas_marbella9 from '../assets/marbella/quintas_marbella9.webp';
+import valleSerenoLogo from '../assets/valle-sereno.png';
+
 export const infoProyectos = {
+  valle_sereno: {
+    id: 'valle_sereno',
+    slug: 'valle-sereno',
+    logo: valleSerenoLogo,
+  },
   rincon: {
     id: 'rincon',
     slug: 'rincon-del-lago',

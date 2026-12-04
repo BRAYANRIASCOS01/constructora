@@ -6,6 +6,13 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     contactanos: 'Contact Us',
   },
 
+  anuncio_valle_sereno: {
+    titulo: 'New Valle Sereno development',
+    imagen_alt: 'Valle Sereno, 60 m² developed lots in Jamundí. Exclusive presale price of 45 million Colombian pesos, with payment plans of up to 8 years.',
+    cerrar: 'Close announcement',
+    ver_proyecto: 'View project',
+  },
+
   proyectos: {
     titulo: 'Ongoing Projects',
     subtitulo: 'We are expert builders with 17 years of experience in southwestern Colombia and now in the United States.',
@@ -14,6 +21,8 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     casas: 'House',
     locales: 'Commercial Units',
     rincon_titulo: 'Exclusive country condominium',
+    valle_sereno_titulo: 'Open urbanization',
+    valle_sereno_desc: 'Located 5 minutes from Hospital Piloto de Jamundí, on Paso de la Bolsa road. Developed lots to build your home your way with payment plans of up to 8 years.',
     rincon_desc: 'It\'s time to secure your lot in Rincón del Lago. Financing options up to 6 years.. Schedule your house construction or hire our construction company and build your house with the best budget.',
     sanmiguel_titulo: 'Open urbanization',
     sanmiguel_desc: 'Located in Rozo, on the road leading to Cerrito. An excellent alternative to build your house to your liking in a countryside environment.',
@@ -263,6 +272,17 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     descripcion_2: 'Direct payment plans with our construction company for up to 5 years.'
 
   },
+  valle_sereno_detalle: {
+    titulo: 'Valle Sereno',
+    subtitulo: 'Developed lots in Jamundí, Colombia',
+    subtitulo_2: 'Project in progress',
+    descripcion: [
+      'This is your best opportunity to buy a lot and build your home your way in Jamundí!',
+      'The Valle Sereno development is just 5 minutes from Hospital Piloto de Jamundí, on Paso de la Bolsa road, in a growing area with excellent potential for property appreciation.',
+      'Developed lots in an open neighborhood with spacious green areas, parks, and a commercial area. The development will be delivered with paved roads, sidewalks, landscaped strips, water and sewer service, electricity, and street lighting.',
+    ],
+    descripcion_2: 'Payment plans for up to 8 years directly with our construction company, with no banks involved.',
+  },
   san_miguel_detalle: {
     espacios_titulo: 'Open urbanization',
     espacios_desc: 'Lots from 150 m² in countryside environment',
@@ -319,7 +339,8 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     titulo:'Project Gallery'
   },
    textMapa:{
-    titulo:'Location'
+    titulo:'Location',
+    cargando:'Loading map...'
   },
    video: {
     titulo: 'Project Video'
@@ -401,7 +422,15 @@ const es = { // Should remain 'es' if you are keeping original variable names or
   precio_desc: 'Flexible payment plans up to 5 years. Ask for pricing.',
   ubicacion: 'Location',
   ubicacion_desc: 'Jamundí, Colombia.',
-}
+},
+    valle_sereno: {
+      area: 'Area',
+      area_desc: '60 m² lots',
+      precio: 'Price',
+      precio_desc: 'Payment plans up to 8 years. Check availability and prices.',
+      ubicacion: 'Location',
+      ubicacion_desc: 'Paso de la Bolsa road, Jamundí – Colombia.',
+    },
 
   },
 
@@ -534,6 +563,9 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     cana_brava: {
       video_principal: { id: 'hbDuQFcnO6c', titulo: 'Discover Caña Brava', visible: true }
     },
+    valle_sereno: {
+      video_principal: { id: 'dhqb2DeQVms', titulo: 'Discover Valle Sereno' },
+    },
     palmeras_italia: {
       video_principal: { id: 'PUBhzK41_3A', titulo: 'Discover Palmeras de la Italia', visible: true }
     },
@@ -630,6 +662,11 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       slide3_title: 'Countryside Urbanization',
       boton: 'Contact Us'
     },
+    valle_sereno: {
+      slide1_title: 'Your home starts here',
+      slide1_subtitle: 'Explore developed lots and build a home your way.',
+      boton: 'Contact Us'
+    },
     san_miguel: {
       slide1_title: 'San Miguel Urbanization',
       slide2_title: 'San Miguel Urbanization',
@@ -666,6 +703,8 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       slide2_subtitle: 'More space, better budget, higher-quality finishes',
       slide3_title: 'Personalized guidance',
       slide3_subtitle: 'Our team is ready to listen, answer your questions, and support you throughout the entire entire process.',
+      slide4_title: 'Valle Sereno in Jamundí',
+      slide4_subtitle: 'Developed lots with payment plans of up to 8 years',
       boton: 'Contact us'
 },
   casa_primera_usa: {

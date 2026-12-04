@@ -21,6 +21,8 @@ const Expertos = ({ listaFiltrada = null }) => {
               src={asesor.imagen}
               alt={t.expertos[asesor.clave] || asesor.clave}
               className="experto-img"
+              loading="lazy"
+              decoding="async"
             />
             <div className="experto-info">
               <div className="experto-nombre">

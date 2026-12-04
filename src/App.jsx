@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { Link, Routes, Route } from "react-router-dom";
+import { FiArrowRight } from 'react-icons/fi';
 import Home from './pages/Home';
 import ProyectosColombia from './pages/ProyectosColombia';
 import ProyectosUSA from './pages/ProyectosUSA';
@@ -9,6 +10,7 @@ import InfoPalmerasItalia from "./pages/InfoPalmerasItalia";
 import InfoCanaDulce from "./pages/InfoCanaDulce";
 import InfoPuertasSol from "./pages/InfoPuertasSol";
 import InfoSanMiguel from "./pages/InfoSanMiguel";
+import InfoValleSereno from "./pages/InfoValleSereno";
 import CasaUsaPrimera from "./pages/CasaUsaPrimera";
 import CasaUsaSegunda from './pages/CasaUsaSegunda';
 import CasasLujo from './pages/CasasLujo';
@@ -16,18 +18,18 @@ import TodosLosProyectos from "./pages/TodosLosProyectos";
 import ScrollToTop from './components/ScrollToTop';
 import AnnouncementModal from './components/AnnouncementModal';
 import useAnnouncementModal from './hooks/useAnnouncementModal';
-import renderRincon from './assets/render_rincon.png';
-import anuncioImage from './assets/anuncios/Anuncio.webp';
+import { useIdioma } from './context/IdiomaContext';
+import anuncioValleSereno from './assets/anuncios/valle-sereno.webp';
 import InfoMarbella from "./pages/InfoMarbella";
 import TerrenosFuturos from "./pages/TerrenosFuturos";
+import { valleSereno } from './utils/proyectos';
 
 export default function App() {
-  // Hook para manejar el modal de anuncio principal
-  const announcementModal = useAnnouncementModal('welcome', {
-    showOnFirstVisit: true,
-    showOnReload: true,
-    autoClose: false,
-    autoCloseTime: 8000
+  const { t } = useIdioma();
+  const anuncio = t.anuncio_valle_sereno;
+  const announcementModal = useAnnouncementModal('valle-sereno', {
+    imageUrl: anuncioValleSereno,
+    oncePerSession: true,
   });
 
   return (
@@ -44,6 +46,7 @@ export default function App() {
         <Route path="/cana-dulce" element={<InfoCanaDulce/>} />
         <Route path="/puertas-sol" element={<InfoPuertasSol/>} />
         <Route path="/san-miguel" element={<InfoSanMiguel/>} />
+        <Route path="/valle-sereno" element={<InfoValleSereno />} />
         <Route path="/palmeras-italia" element={<InfoPalmerasItalia/>} />
         <Route path="/casa-usa-primera" element={<CasaUsaPrimera/>} />
         <Route path="/casa-usa-segunda" element={<CasaUsaSegunda/>} />
@@ -52,22 +55,23 @@ export default function App() {
         <Route path="/terrenos-construccion" element={<TerrenosFuturos/>} />
       </Routes>
       
-      {/* Modal de anuncio principal 
       <AnnouncementModal
         isOpen={announcementModal.isOpen}
         onClose={announcementModal.closeModal}
         title=""
         message=""
-        imageUrl={anuncioImage}
+        label={anuncio.titulo}
+        imageUrl={anuncioValleSereno}
+        imageAlt={anuncio.imagen_alt}
+        closeLabel={anuncio.cerrar}
         showLogo={false}
-        autoClose={true}
-        autoCloseTime={8000}
-        showCloseButton={true}
-        showOverlay={true}
-        animation="bounceIn"
-        size="large"
-      />
-      */}
+        size="wide"
+      >
+        <Link className="announcement-action" to={valleSereno.enlace} onClick={announcementModal.closeModal}>
+          {anuncio.ver_proyecto}
+          <FiArrowRight className="announcement-action-icon" aria-hidden="true" />
+        </Link>
+      </AnnouncementModal>
       
       <ScrollToTop />
     </>

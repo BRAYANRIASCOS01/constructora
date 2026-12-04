@@ -26,6 +26,10 @@ export default function ProyectoDetalle({ id, videoId = null, videoTitulo = '' }
   const tieneVideo = Boolean(videoId);
   const tienePdf = Boolean(data && data.pdf);
   const tienelogo = Boolean(data && data.logo);
+  const descripciones = Array.isArray(texto.descripcion)
+    ? texto.descripcion
+    : [texto.descripcion, texto.descripcion_1];
+
   return (
     <section className="detalle-proyecto">
       <div className="detalle-proyecto-titulo">
@@ -65,8 +69,9 @@ export default function ProyectoDetalle({ id, videoId = null, videoTitulo = '' }
 
               <h3>{texto.subtitulo_2}</h3>
 
-              <p className="descripcion">{texto.descripcion}</p>
-              <p className="descripcion">{texto.descripcion_1}</p>
+              {descripciones.map((parrafo, index) => (
+                <p className="descripcion" key={index}>{parrafo}</p>
+              ))}
               <p className="descripcion" style={{ fontWeight: 'bold', color: '#ff6600' }}>
                 {texto.descripcion_2}
               </p>

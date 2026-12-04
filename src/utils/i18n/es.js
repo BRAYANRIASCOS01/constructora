@@ -6,6 +6,13 @@ const es = {
     contactanos: 'Contáctanos',
   },
  
+  anuncio_valle_sereno: {
+    titulo: 'Nuevo proyecto Valle Sereno',
+    imagen_alt: 'Valle Sereno, lotes urbanizados de 60 m² en Jamundí. Preventa exclusiva de 45 millones de pesos colombianos, con facilidad de pago hasta 8 años.',
+    cerrar: 'Cerrar anuncio',
+    ver_proyecto: 'Ver proyecto',
+  },
+
   proyectos: {
     titulo: 'Proyectos en marcha',
     subtitulo: 'Somos expertos constructores con 17 años de trayectoria en el sur occidente colombiano y ahora en Estados Unidos.',
@@ -14,6 +21,8 @@ const es = {
     locales: 'Locales',
     casas: 'Casa',
     rincon_titulo: 'Exclusivo condominio campestre',
+    valle_sereno_titulo: 'Urbanización abierta',
+    valle_sereno_desc: 'Ubicada a 5 minutos del hospital piloto de Jamundí, sobre la vía Paso de la Bolsa. Lotes urbanizados para construir su casa a su gusto con facilidad de pago hasta 8 años.',
     rincon_desc: 'Es momento de separar su lote en Rincón del Lago. Facilidades de pago hasta 6 años. Programe la construcción de su casa o contrate a nuestra constructora y edifique su casa con el mejor presupuesto.',
     sanmiguel_titulo: 'Urbanización abierta',
     sanmiguel_desc: 'Ubicada en Rozo, sobre la vía que conduce a Cerrito. Una excelente alternativa para construir casa a su gusto en medio de un entorno campestre.',
@@ -243,6 +252,17 @@ casa_usa_primera_detalle:{
     descripcion_1:'',
     descripcion_2:''
   },
+  valle_sereno_detalle: {
+    titulo: 'Valle Sereno',
+    subtitulo: 'Lotes urbanizados en Jamundí, Colombia',
+    subtitulo_2: 'Proyecto en marcha',
+    descripcion: [
+      '¡Esta es la mejor oportunidad para adquirir su lote y construir su casa a su gusto en Jamundí!',
+      'Urbanización Valle Sereno, ubicada a tan solo 5 minutos del hospital piloto de Jamundí sobre la vía Paso de la Bolsa, zona de expansión y excelente valorización.',
+      'Lotes urbanizados en barrio abierto. Contará con amplias zonas verdes, parques y zona comercial. Se entrega con vías asfaltadas, andenes, zonas blandas, acueducto, alcantarillado, energía eléctrica y alumbrado público.',
+    ],
+    descripcion_2: 'Facilidad de pago hasta 8 años directa con nuestra constructora, sin bancos.',
+  },
   san_miguel_detalle: {
     espacios_titulo: 'Urbanización abierta',
     espacios_desc: 'Lotes desde 150 mts² en entorno campestre',
@@ -309,7 +329,8 @@ casa_usa_primera_detalle:{
     titulo:'Galería del proyecto'
   },
   textMapa:{
-    titulo:'Ubicación'
+    titulo:'Ubicación',
+    cargando:'Cargando mapa...'
   },
   video: {
     titulo: 'Video del Proyecto'
@@ -374,7 +395,15 @@ casa_usa_primera_detalle:{
     ubicacion: 'Ubicación',
     ubicacion_desc: 'Jamundi, Colombia.',
    
-  }
+  },
+  valle_sereno: {
+    area: 'Área',
+    area_desc: 'Lotes de 60 m²',
+    precio: 'Precio',
+    precio_desc: 'Facilidad de pago hasta 8 años. Consulte precios.',
+    ubicacion: 'Ubicación',
+    ubicacion_desc: 'Vía Paso de la Bolsa, Jamundí – Colombia.',
+  },
 },
 
 // informacionn componente infoZigZag.jsx
@@ -566,6 +595,9 @@ imagenes_add:{
     cana_brava: {
       video_principal: { id: 'hbDuQFcnO6c', titulo: 'Conozca Caña Brava', visible: true }
     },
+    valle_sereno: {
+      video_principal: { id: 'dhqb2DeQVms', titulo: 'Conozca Valle Sereno' },
+    },
     palmeras_italia: {
       video_principal: { id: 'PUBhzK41_3A', titulo: 'Conozca Palmeras de la Italia', visible: true }
     },
@@ -665,6 +697,11 @@ imagenes_add:{
       slide3_title: 'Urbanización Campestre',
       boton: 'Contáctanos'
     },
+    valle_sereno: {
+      slide1_title: 'Tu casa empieza aquí',
+      slide1_subtitle: 'Descubre lotes urbanizados para construir un hogar a tu medida.',
+      boton: 'Contáctanos'
+    },
     san_miguel: {
       slide1_title: 'Urbanización San Miguel',
       slide2_title: 'Urbanización San Miguel',
@@ -701,6 +738,8 @@ imagenes_add:{
       slide2_subtitle: 'Más amplia, mejor presupuesto, mejores acabados',
       slide3_title: 'Asesoría personalizada',
       slide3_subtitle: 'Nuestro equipo está listo para escucharte, responder tus dudas y acompañarte en todo el proceso.',
+      slide4_title: 'Valle Sereno en Jamundí',
+      slide4_subtitle: 'Lotes urbanizados con facilidad de pago hasta 8 años',
       boton: 'Contáctanos'
     
   }, casa_primera_usa: {
@@ -798,4 +837,4 @@ imagenes_add:{
   },
 };
 
-export default es; 
+export default es;
