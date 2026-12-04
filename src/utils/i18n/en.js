@@ -663,8 +663,8 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       boton: 'Contact Us'
     },
     valle_sereno: {
-      slide1_title: 'Your home starts here',
-      slide1_subtitle: 'Explore developed lots and build a home your way.',
+      slide1_title: 'This is the best opportunity to own your lot',
+      slide1_subtitle: 'Build your custom home in Jamundí!',
       boton: 'Contact Us'
     },
     san_miguel: {
