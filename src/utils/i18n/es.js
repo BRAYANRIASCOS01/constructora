@@ -6,6 +6,13 @@ const es = {
     contactanos: 'Contáctanos',
   },
  
+  anuncio_valle_sereno: {
+    titulo: 'Nuevo proyecto Valle Sereno',
+    imagen_alt: 'Valle Sereno, lotes urbanizados de 60 m² en Jamundí. Preventa exclusiva de 45 millones de pesos colombianos, con facilidad de pago hasta 8 años.',
+    cerrar: 'Cerrar anuncio',
+    ver_proyecto: 'Ver proyecto',
+  },
+
   proyectos: {
     titulo: 'Proyectos en marcha',
     subtitulo: 'Somos expertos constructores con 17 años de trayectoria en el sur occidente colombiano y ahora en Estados Unidos.',
@@ -14,19 +21,21 @@ const es = {
     locales: 'Locales',
     casas: 'Casa',
     rincon_titulo: 'Exclusivo condominio campestre',
-    rincon_desc: 'Es momento de separar su lote en Rincón del Lago. Financiación 5 años. Programe la construcción de su casa o contrate a nuestra constructora y edifique su casa con el mejor presupuesto.',
+    valle_sereno_titulo: 'Urbanización abierta',
+    valle_sereno_desc: 'Ubicada a 5 minutos del hospital piloto de Jamundí, sobre la vía Paso de la Bolsa. Lotes urbanizados para construir su casa a su gusto con facilidad de pago hasta 8 años.',
+    rincon_desc: 'Es momento de separar su lote en Rincón del Lago. Facilidades de pago hasta 6 años. Programe la construcción de su casa o contrate a nuestra constructora y edifique su casa con el mejor presupuesto.',
     sanmiguel_titulo: 'Urbanización abierta',
     sanmiguel_desc: 'Ubicada en Rozo, sobre la vía que conduce a Cerrito. Una excelente alternativa para construir casa a su gusto en medio de un entorno campestre.',
     marbella_titulo: 'Urbanización abierta',
     marbella_desc: 'Para construir a su gusto. Lotes más amplios y con el mejor precio de la zona. Sur de Jamundí',
     coral_titulo: 'Locales comerciales',
     coral_desc: '',
+    terrenos_titulo: 'Terrenos para futuro desarrollo',
+    terrenos_desc:'Terrenos disponibles en zonas estratégicas para desarrollo futuro.',
     casa_usa_1_title: 'Casa USA ',
     casa_usa_1_desc: 'Hermosa casa unifamiliar con diseño moderno y acabados de lujo.',
     casa_usa_2_title: 'Casa USA ',
     casa_usa_2_desc: 'Casa elegante con espacios amplios y diseño contemporáneo.',
-    terrenos_usa_title: 'Terrenos para futuro desarrollo',
-    terrenos_usa_desc: 'Terrenos para futuro desarrollo Cape Coral, FL',
     jamundi_colombia: 'Jamundí, Colombia',
     san_jose:'20 min de Tuluá - Vereda San José, San Pedro',
     san_pedro: 'San Pedro, Colombia',
@@ -176,7 +185,7 @@ const es = {
   subtitulo_2: 'CONDOMINIO CAMPESTRE',
   descripcion: 'El condominio Rincón del Lago se ubica en Alfaguara, Jamundí, a solo 20 minutos de Cali y se destaca su entorno natural. Todas las vías asfaltadas, óptimos servicios públicos, telecomunicaciones, monitoreo permanente para disfrutar la seguridad, exclusividad y comodidad de vivir mejor. Obra en desarrollo continuo.',
   descripcion_1:'',
-  descripcion_2: 'Aprovecha precios de preventa en lotes. Entrega el 30 de abril de 2026.',
+  descripcion_2: 'Adquiera su lote hoy mismo. ¡Últimos lotes disponibles!',
   // claves componente EspaciosCompartidos.jsx  del js infoEspacios.js
   espacios: [
     'bronceo',
@@ -242,6 +251,17 @@ casa_usa_primera_detalle:{
     descripcion:'Lujosa casa unifamiliar con 3+1 amplios dormitorios, 3 baños y un garaje para 2 autos. Encimeras de granito, electrodomésticos y pisos de alta calidad le dan a la casa un aspecto elegante Amplias puertas y ventanas a prueba de impactos inundan la casa de luz natural y ofrecen impresionantes vistas de los alrededores. Preparada para resistir huracanes gracias a su sólida estructura y techo plano.',
     descripcion_1:'',
     descripcion_2:''
+  },
+  valle_sereno_detalle: {
+    titulo: 'Valle Sereno',
+    subtitulo: 'Lotes urbanizados en Jamundí, Colombia',
+    subtitulo_2: 'Proyecto en marcha',
+    descripcion: [
+      '¡Esta es la mejor oportunidad para adquirir su lote y construir su casa a su gusto en Jamundí!',
+      'Urbanización Valle Sereno, ubicada a tan solo 5 minutos del hospital piloto de Jamundí sobre la vía Paso de la Bolsa, zona de expansión y excelente valorización.',
+      'Lotes urbanizados en barrio abierto. Contará con amplias zonas verdes, parques y zona comercial. Se entrega con vías asfaltadas, andenes, zonas blandas, acueducto, alcantarillado, energía eléctrica y alumbrado público.',
+    ],
+    descripcion_2: 'Facilidad de pago hasta 8 años directa con nuestra constructora, sin bancos.',
   },
   san_miguel_detalle: {
     espacios_titulo: 'Urbanización abierta',
@@ -309,7 +329,8 @@ casa_usa_primera_detalle:{
     titulo:'Galería del proyecto'
   },
   textMapa:{
-    titulo:'Ubicación'
+    titulo:'Ubicación',
+    cargando:'Cargando mapa...'
   },
   video: {
     titulo: 'Video del Proyecto'
@@ -374,7 +395,15 @@ casa_usa_primera_detalle:{
     ubicacion: 'Ubicación',
     ubicacion_desc: 'Jamundi, Colombia.',
    
-  }
+  },
+  valle_sereno: {
+    area: 'Área',
+    area_desc: 'Lotes de 60 m²',
+    precio: 'Precio',
+    precio_desc: 'Facilidad de pago hasta 8 años. Consulte precios.',
+    ubicacion: 'Ubicación',
+    ubicacion_desc: 'Vía Paso de la Bolsa, Jamundí – Colombia.',
+  },
 },
 
 // informacionn componente infoZigZag.jsx
@@ -552,10 +581,10 @@ imagenes_add:{
 // información videos de youtube 
   videos: {
     rincon: {
-      video1: { id: 'BRmd52pMUW4', titulo: 'Avances de obra', visible: true },
-      render: { id: 'oSlfSdN70jQ', titulo: 'Avances de obra', visible: false },
+      video1: { id: 'bN8mihr4QHs', titulo: 'Avances de obra', visible: true },
+      render: { id: 'RUWM2PWuJ2s', titulo: 'Avances de obra', visible: false },
       Avance_en_Zona_comercial: { id: 'LS0EhS0oSbM', titulo: 'Avances de obra', visible: true },
-      rincon_lago_nuevo_sur:{id:'BRmd52pMUW4', titulo: 'Conozca Rincón del Lago', visible: true}
+      rincon_lago_nuevo_sur:{id:'bN8mihr4QHs', titulo: 'Conozca Rincón del Lago', visible: true}
     },
     puertas_sol: {
       video_principal: { id: 'dWO2LGUfFdY', titulo: 'Conozca Puertas del Sol', visible: true }
@@ -566,11 +595,14 @@ imagenes_add:{
     cana_brava: {
       video_principal: { id: 'hbDuQFcnO6c', titulo: 'Conozca Caña Brava', visible: true }
     },
+    valle_sereno: {
+      video_principal: { id: 'dhqb2DeQVms', titulo: 'Conozca Valle Sereno' },
+    },
     palmeras_italia: {
       video_principal: { id: 'PUBhzK41_3A', titulo: 'Conozca Palmeras de la Italia', visible: true }
     },
     marbella: {
-    video_principal: { id: 'nLCuCT-fFnA', titulo: 'Quintas de Marbella', visible: true }
+    video_principal: { id: 'pNOQshnDNvQ', titulo: 'Quintas de Marbella', visible: true }
   },
 },
   entregados: {
@@ -612,13 +644,13 @@ imagenes_add:{
   },
   slider: {
     home: {
-      slide1_title: 'lotes con facilidad de pago',
+      slide1_title: 'Lotes con facilidad de pago',
       slide1_subtitle: 'Cuotas flexibles directamente con nuestra constructora',
-      slide2_title: 'lotes con facilidad de pago',
+      slide2_title: 'Lotes con facilidad de pago',
       slide2_subtitle: 'Cuotas flexibles directamente con nuestra constructora',
-      slide3_title: 'lotes con facilidad de pago',
+      slide3_title: 'Lotes con facilidad de pago',
       slide3_subtitle: 'Cuotas flexibles directamente con nuestra constructora',
-      slide4_title: 'lotes con facilidad de pago',
+      slide4_title: 'Lotes con facilidad de pago',
       slide4_subtitle: 'Cuotas flexibles directamente con nuestra constructora',
       boton: 'Contáctanos'
   },
@@ -650,13 +682,6 @@ imagenes_add:{
     slide3_subtitle: 'Diversifica tu portafolio con confianza',
     boton: 'Contáctanos'
   },
-  terrenos: {
-    slide1_title: 'Terrenos para futuro desarrollo',
-    slide1_subtitle: 'Invierte en el futuro de Cape Coral y Lehigh Acres',
-    slide2_title: 'Terrenos para futuro desarrollo',
-    slide2_subtitle: 'Oportunidades únicas de inversión en Florida',
-    boton: 'Contáctanos'
-  },
       cana_dulce: {
       slide1_title: 'Exclusiva urbanización campestre de lujo',
       slide1_subtitle: '46 lotes premium ubicados a solo 20 minutos de Tuluá en la vereda San José',
@@ -670,6 +695,11 @@ imagenes_add:{
       slide1_title: 'Urbanización Campestre',
       slide2_title: 'Urbanización Campestre',
       slide3_title: 'Urbanización Campestre',
+      boton: 'Contáctanos'
+    },
+    valle_sereno: {
+      slide1_title: 'Tu casa empieza aquí',
+      slide1_subtitle: 'Descubre lotes urbanizados para construir un hogar a tu medida.',
       boton: 'Contáctanos'
     },
     san_miguel: {
@@ -708,6 +738,8 @@ imagenes_add:{
       slide2_subtitle: 'Más amplia, mejor presupuesto, mejores acabados',
       slide3_title: 'Asesoría personalizada',
       slide3_subtitle: 'Nuestro equipo está listo para escucharte, responder tus dudas y acompañarte en todo el proceso.',
+      slide4_title: 'Valle Sereno en Jamundí',
+      slide4_subtitle: 'Lotes urbanizados con facilidad de pago hasta 8 años',
       boton: 'Contáctanos'
     
   }, casa_primera_usa: {
@@ -736,6 +768,15 @@ imagenes_add:{
         slide2_subtitle: 'Lotes más grandes con el mejor precio de la zona',
         slide3_title: 'Quintas de Marbella',
         slide3_subtitle: 'Lotes más grandes con el mejor precio de la zona',
+        boton: 'Contáctanos'
+    
+  }, terrenos: {
+        slide1_title: 'Terrenos para Futuro Desarrollo',
+        slide1_subtitle: 'Explora oportunidades de inversión en una zona en crecimiento.',
+        slide2_title: 'Terrenos para Futuro Desarrollo ',
+        slide2_subtitle: 'Explora oportunidades de inversión en una zona en crecimiento.',
+        slide3_title: 'Terrenos para Futuro Desarrollo ',
+        slide3_subtitle: 'Explora oportunidades de inversión en una zona en crecimiento.',
         boton: 'Contáctanos'
     
   },
@@ -769,6 +810,12 @@ imagenes_add:{
     boton: 'Contáctanos'
   },
 //Pagina de Proyectos USA
+  terrenos:{
+  titulo: 'Terrenos para futuro desarrollo',
+  descripcion: 'Terrenos para futuro desarrollo en Cape Coral, FL',
+  ver_maps: 'Ver en Google Maps'
+
+  },
   proyectos_usa: {
   titulo: 'Proyectos U.S.A',
   titulo_2:'Oportunidades de Inversión en ',
@@ -783,11 +830,11 @@ imagenes_add:{
     casa_usa_1_desc: 'Nueva casa unifamiliar en venta Cape Coral , FL',
     casa_usa_2_title: 'Casa unifamiliar en venta',
     casa_usa_2_desc: 'Casa unifamiliar en venta Cape Coral, FL',
-    terrenos_usa_title: 'Terrenos para futuro desarrollo',
-    terrenos_usa_desc: 'Terrenos para futuro desarrollo Cape Coral, FL',
+    terrenos_titulo: 'Terrenos para futuro desarrollo',
+    terrenos_desc: 'Terrenos para futuro desarrollo Cape Coral, FL',
     boton: 'Ver más',
     proximamente: 'Próximamente'
   },
 };
 
-export default es; 
+export default es;

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import logo from "../assets/logo_CYL_SAS_LLC.webp";
+import logoNavbar from "../assets/logo_CYL_navbar.png";
+import logoNavbar3x from "../assets/logo_CYL_navbar_3x.png";
 import "../styles/Header.css";
 import { flags, languages } from "../utils/idiomas";
 import { useIdioma } from "../context/IdiomaContext";
 import { useNavigate, useLocation, Link } from "react-router-dom";
-import useActiveSection from '../hooks/useActiveSection';
 import { 
   FaBars, 
   FaTimes, 
@@ -27,17 +27,37 @@ const Header = ({
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
-  const observedActive = useActiveSection(['inicio', 'ambito', 'proyectos', 'stats', 'proyectos-entregados', 'expertos', 'contactanos']);
-  useEffect(() => {
-    if (observedActive) setActiveSection(observedActive);
-  }, [observedActive]);
 
-  // Efecto para barra scrolleada + activeSection con IntersectionObserver
+  // Efecto para detectar scroll y sección activa
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    const handleScroll = () => {
+      const isScrolled = window.scrollY > 50;
+      setScrolled(isScrolled);
+
+      // Detectar sección activa
+      const sections = ['inicio', 'ambito', 'proyectos', 'stats', 'proyectos-entregados', 'expertos', 'contactanos'];
+      const scrollPosition = window.scrollY + 100;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (section && section.offsetTop <= scrollPosition) {
+          // Si estamos en la sección de stats, marcar como 'nosotros'
+          if (sections[i] === 'stats') {
+            setActiveSection('nosotros');
+          } 
+          // Si estamos en la sección de expertos, marcar como 'contactanos'
+          else if (sections[i] === 'expertos') {
+            setActiveSection('contactanos');
+          } else {
+            setActiveSection(sections[i]);
+          }
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleIdiomaChange = (e) => setIdioma(e.target.value);
@@ -176,13 +196,13 @@ const Header = ({
         </button>
 
         <img
-          src={logo}
-          alt="Logo Constructora"
+          src={logoNavbar}
+          srcSet={`${logoNavbar} 1x, ${logoNavbar3x} 2x`}
+          alt="Constructora Casas & Lotes S.A.S. - L.L.C."
+          width={77}
+          height={38}
           className={`header__logo ${menuAbierto ? "hidden" : ""}`}
           onClick={handleLogoClick}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
         />
 
         <nav className={`header__nav ${menuAbierto ? "active" : ""}`}>

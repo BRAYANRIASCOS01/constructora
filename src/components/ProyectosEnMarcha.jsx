@@ -59,15 +59,7 @@ export default function ProyectosEnMarcha({ proyectosFiltrados = null }) {
             
 
             <div className="proyecto-img-wrap">
-              <img 
-                src={proy.imagen}
-                srcSet={`${proy.imagen}?w=320&format=webp 320w, ${proy.imagen}?w=640&format=webp 640w, ${proy.imagen}?w=960&format=webp 960w`}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                alt={proy.titulo}
-                className="proyecto-img-marcha"
-                loading="lazy"
-                decoding="async" 
-              />
+              <img src={proy.imagen} alt={t.proyectos[proy.titulo]} className="proyecto-img-marcha" loading="lazy" decoding="async" />
             </div>
             <div className="proyecto-info-marcha">
               <div className="proyecto-titulo-row-marcha">
@@ -86,16 +78,14 @@ export default function ProyectosEnMarcha({ proyectosFiltrados = null }) {
               <div className="button-container" style={{ position: 'relative' }}>
                 <Button
                   className={`ambito-btn ${isProyectoProximamente(proy.titulo) ? 'gray lujo proximamente' : 'orange'}`}
-                  onClick={isProyectoProximamente(proy.titulo) ? undefined : () => {
-        console.log('Clic en:', proy.titulo); // Confirma que entra
-        handleProyectoNavigation(proy, navigate); // Redirección
-      }}
+                  onClick={isProyectoProximamente(proy.titulo) ? undefined : () => handleProyectoNavigation(proy, navigate)}
                   disabled={isProyectoProximamente(proy.titulo)}
                   onMouseEnter={() => handleMouseEnter(proy.titulo)}
                   onMouseLeave={handleMouseLeave}
-                  aria-label={isProyectoProximamente(proy.titulo) ? t.proyectos.proximamente : t.proyectos.boton}
                 >
-                  {isProyectoProximamente(proy.titulo) ? t.proyectos.proximamente : (t.proyectos.boton || 'Ver más')}
+                  {isProyectoProximamente(proy.titulo)
+                    ? t.proyectos.proximamente
+                    : t.proyectos.boton || 'Ver más'}
                 </Button>
                 {tooltipVisible === proy.titulo && isProyectoProximamente(proy.titulo) && (
                   <div className="tooltip-proximamente">
@@ -109,4 +99,4 @@ export default function ProyectosEnMarcha({ proyectosFiltrados = null }) {
       </div>
     </section>
   );
-} 
+}

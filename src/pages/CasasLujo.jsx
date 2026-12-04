@@ -27,36 +27,16 @@ import casaLujo13 from '../assets/Casas_de_Lujo/IMG_20200130_182939.webp';
 const CasasLujo = () => {
   const { t } = useIdioma();
   const navigate = useNavigate();
-
+   // Expertos específicos para Casas de Lujo con información personalizada
+ const nombresDeseados = ['lina','ludivia','sofia'];
+ const asesores = agentes.filter(({ clave }) =>
+    nombresDeseados.includes(clave)
+    );
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  // Expertos específicos para Casas de Lujo con información personalizada
-  const asesores = [
-    {
-      id: 'sofia',
-      nombre: 'Sofía Saavedra',
-      cargo: 'Directora comercial Casas & Lotes SAS',
-      telefono: '+57 3234708860',
-      imagen: '/src/assets/expertos/_DSC5686.webp'
-    },
-    {
-      id: 'ludivia',
-      nombre: 'Ludivia Guapacha',
-      cargo: 'Ejecutiva comercial Quintas de Marbella',
-      telefono: '+57 3332488488',
-      imagen: '/src/assets/expertos/_DSC5636.webp'
-    },
-    {
-      id: 'lina',
-      nombre: 'Lina Encizo',
-      cargo: 'Ejecutiva comercial San Miguel',
-      telefono: '+57 3244414141',
-      imagen: '/src/assets/expertos/_DSC5656.webp'
-    }
-  ];
-
+ 
   // Definir los elementos de navegación para la página de Casas de Lujo
   const casasLujoNavItems = [
     { id: 'inicio', label: t.header?.inicio || 'Inicio', icon: <FaHome />, path: '/' },
@@ -107,7 +87,7 @@ const CasasLujo = () => {
             {/* Primera fila: Imagen a la izquierda, texto a la derecha */}
             <div className="casas-lujo-zigzag-item reverse">
               <div className="casas-lujo-zigzag-image">
-                <img src={casaLujo4} alt="Diseño Arquitectónico Exclusivo" loading="lazy" decoding="async" />
+                <img src={casaLujo4} alt="Diseño Arquitectónico Exclusivo" />
               </div>
               <div className="casas-lujo-zigzag-content">
                 <div className="casas-lujo-zigzag-number">01</div>
@@ -152,14 +132,14 @@ const CasasLujo = () => {
                 </div>
               </div>
               <div className="casas-lujo-zigzag-image">
-                <img src={casaLujo12} alt="Construcción Premium" loading="lazy" decoding="async" />
+                <img src={casaLujo12} alt="Construcción Premium" />
               </div>
             </div>
 
             {/* Tercera fila: Imagen a la izquierda, texto a la derecha */}
             <div className="casas-lujo-zigzag-item reverse">
               <div className="casas-lujo-zigzag-image">
-                <img src={casaLujo9} alt="Acabados de Lujo" loading="lazy" decoding="async" />
+                <img src={casaLujo9} alt="Acabados de Lujo" />
               </div>
               <div className="casas-lujo-zigzag-content">
                 <div className="casas-lujo-zigzag-number">03</div>
@@ -193,9 +173,9 @@ const CasasLujo = () => {
             <p className="casas-lujo-section-subtitle">{t.casas_lujo?.galeria_subtitle || 'Explore nuestros proyectos más destacados y encuentre inspiración para su hogar soñado.'}</p>
           </div>
           <div className="casas-lujo-galeria-grid">
-                {galleryImages.map((image, index) => (
+            {galleryImages.map((image, index) => (
               <div key={index} className="casas-lujo-galeria-item">
-                <img src={image} alt={`Casa de Lujo ${index + 1}`} loading="lazy" decoding="async" />
+                <img src={image} alt={`Casa de Lujo ${index + 1}`} />
               </div>
             ))}
           </div>

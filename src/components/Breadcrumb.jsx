@@ -31,6 +31,10 @@ const Breadcrumb = ({ customPath = null }) => {
         label: t.rincon_detalle?.titulo || 'Rincón del Lago',
         path: '/rincon-del-lago'
       },
+      'valle-sereno': {
+        label: t.valle_sereno_detalle?.titulo || 'Valle Sereno',
+        path: '/valle-sereno'
+      },
       'coral-mall': {
         label: t.coral_detalle?.titulo || 'Coral Mall',
         path: '/coral-mall'
@@ -63,11 +67,15 @@ const Breadcrumb = ({ customPath = null }) => {
 
   const breadcrumbs = generateBreadcrumbPath();
 
-  // Debug removed
+  console.log('Breadcrumb component rendering:', {
+    pathname: location.pathname,
+    breadcrumbsLength: breadcrumbs.length,
+    breadcrumbs: breadcrumbs
+  });
 
   // No mostrar breadcrumb en la página principal
   if (breadcrumbs.length <= 1) {
-    /* Dev debug removed: Breadcrumb not showing - only home page */
+    console.log('Breadcrumb not showing - only home page');
     return null;
   }
 

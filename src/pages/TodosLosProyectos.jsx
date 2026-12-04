@@ -17,12 +17,13 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import '../styles/TodosLosProyectos.css';
-import renderRincon from '../assets/render_rincon.webp';
-import renderSanMiguel from '../assets/render_san_miguel.webp';
-import renderQuintas from '../assets/render_quintas.webp';
+import renderRincon from '../assets/render_rincon.png';
+import renderSanMiguel from '../assets/render_san_miguel.png';
+import renderQuintas from '../assets/render_quintas.png';
+import valleSerenoAerea from '../assets/valle-sereno-aerea.webp';
 import { FaHome, FaBuilding, FaUsers, FaEnvelope } from 'react-icons/fa';
 import agentes from '../utils/expertos';
-import Slider from '../components/Slider';
+import SliderImage from '../components/SliderImage';
 const TodosLosProyectos = () => {
   const { t } = useIdioma();
   const navigate = useNavigate();
@@ -33,6 +34,7 @@ const TodosLosProyectos = () => {
   const [showFilters, setShowFilters] = useState(false);
   const [lastFilterChange, setLastFilterChange] = useState(null);
   const [activeSection, setActiveSection] = useState('inicio');
+  const [firstReady, setFirstReady] = useState(false);
   const nombresDeseados = ['yulei','sofia','ludivia','lina'];
    
   const asesores = agentes.filter(({ clave }) =>
@@ -64,9 +66,10 @@ const TodosLosProyectos = () => {
 
   // Efecto para detectar sección activa
   useEffect(() => {
-    const updateOnScroll = () => {
+    const handleScroll = () => {
       const sections = ['inicio', 'expertos', 'contactanos'];
       const scrollPosition = window.scrollY + 100;
+
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i]);
         if (section && section.offsetTop <= scrollPosition) {
@@ -75,19 +78,9 @@ const TodosLosProyectos = () => {
         }
       }
     };
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateOnScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    updateOnScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   // Cambiar filtros sin efectos de carga
@@ -101,6 +94,7 @@ const TodosLosProyectos = () => {
 
   // Obtener renders para el hero slider
   const renders = [
+    valleSerenoAerea,
     renderRincon,
     renderSanMiguel, 
     renderQuintas
@@ -229,36 +223,21 @@ const TodosLosProyectos = () => {
       <section id="inicio" className="hero-slider">
         <Swiper
           modules={[Pagination, Autoplay, EffectFade]}
-          pagination={{ 
-            clickable: true,
-            dynamicBullets: true,
-            renderBullet: function (index, className) {
-              return '<span class="' + className + '"></span>';
-            }
-          }}
-          autoplay={{ 
-            delay: 5000, 
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true
-          }}
+          pagination={{ clickable: true }}
+          autoplay={{ delay: 4000, disableOnInteraction: false }}
           effect="fade"
-          speed={800}
+          speed={1200}
           loop
           className="hero-swiper"
-          watchSlidesProgress={true}
-          observer={true}
-          observeParents={true}
         >
           {renders.map((render, idx) => (
             <SwiperSlide key={idx}>
               <div className="slide-bg">
-                <img 
-                  src={render} 
-                  alt="Proyecto inmobiliario" 
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  fetchPriority={idx === 0 ? "high" : "auto"}
-                  decoding="async" 
-                  className="slide-bg-img"
+                <SliderImage
+                  src={render}
+                  first={idx === 0}
+                  firstReady={firstReady}
+                  onFirstReady={() => setFirstReady(true)}
                 />
                 <div className="slide-overlay">
                   <div className="slide-content">
@@ -397,7 +376,8 @@ const TodosLosProyectos = () => {
             {proyectosFiltrados.map((proy, idx) => (
               <div 
                 className="proyecto-card" 
-                key={idx}
+                key={proy.titulo}
+                data-proyecto={proy.titulo}
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 <span 
@@ -497,4 +477,4 @@ const TodosLosProyectos = () => {
   );
 };
 
-export default TodosLosProyectos; 
+export default TodosLosProyectos;

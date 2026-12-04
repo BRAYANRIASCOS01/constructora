@@ -1,12 +1,8 @@
-import lina from '../assets/expertos/LINA.webp';
-import ludi from '../assets/expertos/LUDI.webp';
-import sofia from '../assets/expertos/SOFIA.webp';
+import lina from '../assets/expertos/linaR.webp';
+import ludi from '../assets/expertos/ludiR.webp';
+import sofia from '../assets/expertos/sofiaR.webp';
 import yulei from '../assets/expertos/yuleiV.webp';
 import wiliam from '../assets/expertos/wiliam.webp';
-// Imágenes reales convertidas a WebP
-import ludiReal from '../assets/expertos/_DSC5636.webp';
-import linaReal from '../assets/expertos/_DSC5656.webp';
-import sofiaReal from '../assets/expertos/_DSC5686.webp';
 const expertos = [
   {
     clave: 'sofia',
@@ -14,7 +10,7 @@ const expertos = [
     especialidadClave: 'dirComercialCYL',
     atencion:'atencion',
     telefono:'+57 3234708860',
-    imagen: sofiaReal
+    imagen: sofia
   },
   {
     clave: 'ludivia',
@@ -22,7 +18,7 @@ const expertos = [
     especialidadClave: 'ejecComQuintas',
     atencion:'atencion',
     telefono:'+57 3332488488',
-    imagen: ludiReal
+    imagen: ludi
   },
   {
     clave: 'lina',
@@ -30,7 +26,7 @@ const expertos = [
     especialidadClave: 'ejecComSanMiguel',
     atencion:'atencion',
     telefono:'+57 3244414141',
-    imagen: linaReal
+    imagen: lina
   },
    {
     clave: 'yulei',

@@ -1,53 +1,71 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 const useAnnouncementModal = (announcementId, options = {}) => {
   const {
     showOnFirstVisit = true,
     showOnReload = false,
-    autoClose = false,
-    autoCloseTime = 5000,
+    imageUrl,
+    oncePerSession = false,
     localStorageKey = 'announcementModal'
   } = options;
 
   const [isOpen, setIsOpen] = useState(false);
   const [hasShown, setHasShown] = useState(false);
+  const storageKey = `${localStorageKey}_${announcementId}`;
+  const storageName = oncePerSession ? 'sessionStorage' : 'localStorage';
 
   useEffect(() => {
-    const storageKey = `${localStorageKey}_${announcementId}`;
-    const hasShownBefore = localStorage.getItem(storageKey);
+    const hasShownBefore = () => {
+      try {
+        return Boolean(window[storageName].getItem(storageKey));
+      } catch {
+        return false;
+      }
+    };
+    const shouldShow = () => showOnReload || (showOnFirstVisit && !hasShownBefore());
 
-    // Determinar si debe mostrar el modal
-    let shouldShow = false;
+    if (!shouldShow()) return;
 
-    if (showOnFirstVisit && !hasShownBefore) {
-      shouldShow = true;
-    } else if (showOnReload) {
-      shouldShow = true;
-    }
-
-    if (shouldShow) {
-      // Pequeño delay para asegurar que la página esté completamente cargada
-      const timer = setTimeout(() => {
+    let cancelled = false;
+    let timer;
+    const scheduleOpen = () => {
+      if (cancelled) return;
+      timer = setTimeout(() => {
+        if (!shouldShow()) return;
+        if (showOnFirstVisit) {
+          try {
+            window[storageName].setItem(storageKey, 'true');
+          } catch {
+            // El anuncio sigue disponible si el navegador bloquea el almacenamiento.
+          }
+        }
         setIsOpen(true);
         setHasShown(true);
-        
-        // Marcar como mostrado en localStorage
-        if (showOnFirstVisit) {
-          localStorage.setItem(storageKey, 'true');
-        }
       }, 1000);
+    };
 
-      return () => clearTimeout(timer);
+    if (imageUrl) {
+      const image = new Image();
+      image.src = imageUrl;
+      image.decode().then(scheduleOpen, () => {
+        // La próxima visita puede volver a intentar cargar la imagen.
+      });
+    } else {
+      scheduleOpen();
     }
-  }, [announcementId, showOnFirstVisit, showOnReload, localStorageKey]);
 
-  const closeModal = () => {
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [storageName, storageKey, showOnFirstVisit, showOnReload, imageUrl]);
+
+  const closeModal = useCallback(() => {
     setIsOpen(false);
-  };
+  }, []);
 
   const resetModal = () => {
-    const storageKey = `${localStorageKey}_${announcementId}`;
-    localStorage.removeItem(storageKey);
+    window[storageName].removeItem(storageKey);
     setHasShown(false);
     setIsOpen(false);
   };
@@ -65,4 +83,4 @@ const useAnnouncementModal = (announcementId, options = {}) => {
   };
 };
 
-export default useAnnouncementModal; 
+export default useAnnouncementModal;

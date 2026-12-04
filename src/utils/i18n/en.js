@@ -6,6 +6,13 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     contactanos: 'Contact Us',
   },
 
+  anuncio_valle_sereno: {
+    titulo: 'New Valle Sereno development',
+    imagen_alt: 'Valle Sereno, 60 m² developed lots in Jamundí. Exclusive presale price of 45 million Colombian pesos, with payment plans of up to 8 years.',
+    cerrar: 'Close announcement',
+    ver_proyecto: 'View project',
+  },
+
   proyectos: {
     titulo: 'Ongoing Projects',
     subtitulo: 'We are expert builders with 17 years of experience in southwestern Colombia and now in the United States.',
@@ -14,7 +21,9 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     casas: 'House',
     locales: 'Commercial Units',
     rincon_titulo: 'Exclusive country condominium',
-    rincon_desc: 'It\'s time to secure your lot in Rincón del Lago. 5-year financing. Schedule your house construction or hire our construction company and build your house with the best budget.',
+    valle_sereno_titulo: 'Open urbanization',
+    valle_sereno_desc: 'Located 5 minutes from Hospital Piloto de Jamundí, on Paso de la Bolsa road. Developed lots to build your home your way with payment plans of up to 8 years.',
+    rincon_desc: 'It\'s time to secure your lot in Rincón del Lago. Financing options up to 6 years.. Schedule your house construction or hire our construction company and build your house with the best budget.',
     sanmiguel_titulo: 'Open urbanization',
     sanmiguel_desc: 'Located in Rozo, on the road leading to Cerrito. An excellent alternative to build your house to your liking in a countryside environment.',
     marbella_titulo: 'Open urbanization',
@@ -25,8 +34,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     casa_usa_1_desc: 'Beautiful single-family home with modern design and luxury finishes.',
     casa_usa_2_title: 'USA House Second',
     casa_usa_2_desc: 'Elegant house with spacious areas and contemporary design.',
-    terrenos_usa_title: 'Land for future development',
-    terrenos_usa_desc: 'Land for future development Cape Coral, FL',
     jamundi_colombia: 'Jamundí, Colombia',
     san_jose: '20 min from Tuluá - San José Village, San Pedro',
     san_pedro: 'San Pedro, Colombia',
@@ -175,7 +182,7 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     subtitulo_2: 'COUNTRY CONDOMINIUM',
     descripcion: 'The Rincón del Lago condominium is located in Alfaguara, Jamundí, just 20 minutes from Cali, and stands out for its natural surroundings. All paved roads, optimal public services, telecommunications, and permanent monitoring to enjoy the security, exclusivity, and comfort of better living. Work in continuous development.',
     descripcion_1: '',
-    descripcion_2: 'Take advantage of pre-sale prices on lots. Delivery on April 30, 2026.',
+    descripcion_2: 'Get your lot today. Last lots available!',
     // claves componente EspaciosCompartidos.jsx del js infoEspacios.js
     espacios: [
       'bronceo',
@@ -265,6 +272,17 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     descripcion_2: 'Direct payment plans with our construction company for up to 5 years.'
 
   },
+  valle_sereno_detalle: {
+    titulo: 'Valle Sereno',
+    subtitulo: 'Developed lots in Jamundí, Colombia',
+    subtitulo_2: 'Project in progress',
+    descripcion: [
+      'This is your best opportunity to buy a lot and build your home your way in Jamundí!',
+      'The Valle Sereno development is just 5 minutes from Hospital Piloto de Jamundí, on Paso de la Bolsa road, in a growing area with excellent potential for property appreciation.',
+      'Developed lots in an open neighborhood with spacious green areas, parks, and a commercial area. The development will be delivered with paved roads, sidewalks, landscaped strips, water and sewer service, electricity, and street lighting.',
+    ],
+    descripcion_2: 'Payment plans for up to 8 years directly with our construction company, with no banks involved.',
+  },
   san_miguel_detalle: {
     espacios_titulo: 'Open urbanization',
     espacios_desc: 'Lots from 150 m² in countryside environment',
@@ -321,7 +339,8 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     titulo:'Project Gallery'
   },
    textMapa:{
-    titulo:'Location'
+    titulo:'Location',
+    cargando:'Loading map...'
   },
    video: {
     titulo: 'Project Video'
@@ -403,7 +422,15 @@ const es = { // Should remain 'es' if you are keeping original variable names or
   precio_desc: 'Flexible payment plans up to 5 years. Ask for pricing.',
   ubicacion: 'Location',
   ubicacion_desc: 'Jamundí, Colombia.',
-}
+},
+    valle_sereno: {
+      area: 'Area',
+      area_desc: '60 m² lots',
+      precio: 'Price',
+      precio_desc: 'Payment plans up to 8 years. Check availability and prices.',
+      ubicacion: 'Location',
+      ubicacion_desc: 'Paso de la Bolsa road, Jamundí – Colombia.',
+    },
 
   },
 
@@ -518,10 +545,10 @@ const es = { // Should remain 'es' if you are keeping original variable names or
   // información videos de youtube
   videos: {
     rincon: {
-    video1: { id: 'BRmd52pMUW4', titulo: 'Work progress', visible: true },
-    render: { id: 'oSlfSdN70jQ', titulo: 'Work progress', visible: false },
+    video1: { id: 'bN8mihr4QHs', titulo: 'Work progress', visible: true },
+    render: { id: 'RUWM2PWuJ2s', titulo: 'Work progress', visible: false },
     Avance_en_Zona_comercial: { id: 'LS0EhS0oSbM', titulo: 'Work progress', visible: true },
-    rincon_lago_nuevo_sur: { id: 'BRmd52pMUW4', titulo: 'Discover Rincón del Lago', visible: true }
+    rincon_lago_nuevo_sur: { id: 'bN8mihr4QHs', titulo: 'Discover Rincón del Lago', visible: true }
 
     },
     puertas_sol: {
@@ -531,10 +558,13 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       video_principal: { id: 'A7EXkNPyiF8', titulo: 'Discover Caña Dulce', visible: true }
     },
      marbella: {
-    video_principal: { id: 'JcVHrn_XfQoZQsin', titulo: 'Quintas de Marbella', visible: true }
+    video_principal: { id: 'pNOQshnDNvQ', titulo: 'Quintas de Marbella', visible: true }
   },
     cana_brava: {
       video_principal: { id: 'hbDuQFcnO6c', titulo: 'Discover Caña Brava', visible: true }
+    },
+    valle_sereno: {
+      video_principal: { id: 'dhqb2DeQVms', titulo: 'Discover Valle Sereno' },
     },
     palmeras_italia: {
       video_principal: { id: 'PUBhzK41_3A', titulo: 'Discover Palmeras de la Italia', visible: true }
@@ -617,13 +647,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       boton: 'Contact Us'
 
     },
-    terrenos: {
-      slide1_title: 'Land for future development',
-      slide1_subtitle: 'Invest in the future of Cape Coral and Lehigh Acres',
-      slide2_title: 'Land for future development',
-      slide2_subtitle: 'Unique investment opportunities in Florida',
-      boton: 'Contact Us'
-    },
       cana_dulce: {
     slide1_title: 'Exclusive luxury countryside urbanization',
     slide1_subtitle: '46 premium lots located just 20 minutes from Tuluá in the San José area',
@@ -637,6 +660,11 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       slide1_title: 'Countryside Urbanization',
       slide2_title: 'Countryside Urbanization',
       slide3_title: 'Countryside Urbanization',
+      boton: 'Contact Us'
+    },
+    valle_sereno: {
+      slide1_title: 'Your home starts here',
+      slide1_subtitle: 'Explore developed lots and build a home your way.',
       boton: 'Contact Us'
     },
     san_miguel: {
@@ -675,6 +703,8 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       slide2_subtitle: 'More space, better budget, higher-quality finishes',
       slide3_title: 'Personalized guidance',
       slide3_subtitle: 'Our team is ready to listen, answer your questions, and support you throughout the entire entire process.',
+      slide4_title: 'Valle Sereno in Jamundí',
+      slide4_subtitle: 'Developed lots with payment plans of up to 8 years',
       boton: 'Contact us'
 },
   casa_primera_usa: {
@@ -708,6 +738,16 @@ const es = { // Should remain 'es' if you are keeping original variable names or
 
     
   },
+  terrenos: {
+  slide1_title: 'Land for Future Development',
+  slide1_subtitle: 'Explore investment opportunities in a growing area.',
+  slide2_title: 'Land for Future Development',
+  slide2_subtitle: 'Explore investment opportunities in a growing area.',
+  slide3_title: 'Land for Future Development',
+  slide3_subtitle: 'Explore investment opportunities in a growing area.',
+  boton: 'Contact Us'
+},
+
 
   },
   info_ZigZag_san_miguel: {
@@ -818,6 +858,12 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     boton: 'Contact Us'
   },
   //Pagina de Proyectos USA
+  terrenos: {
+  titulo: 'Land for Future Development',
+  descripcion: 'Land for future development in Cape Coral, FL',
+  ver_maps: 'View on Google Maps'
+},
+
   proyectos_usa: {
   titulo: 'U.S.A Projects',
   titulo_2: 'Investment Opportunities in ',
@@ -833,8 +879,8 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     casa_usa_1_desc: 'New single-family home for sale in Cape Coral, FL',
     casa_usa_2_title: 'Single-family home for sale',
     casa_usa_2_desc: 'Single-family home for sale in Cape Coral, FL',
-    terrenos_usa_title: 'Land for future development',
-    terrenos_usa_desc: 'Land for future development Cape Coral, FL',
+    casa_terrenos_title: 'Land for Future Development',
+    casa_terrenos_desc: 'Land for future development in Cape Coral, FL',
     boton: 'See more',
     proximamente: 'Coming soon'
 

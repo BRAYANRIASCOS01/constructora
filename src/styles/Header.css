@@ -54,10 +54,13 @@
 
 /* ========== Logo ========== */
 .header__logo {
-  height: 100%;
+  display: block;
+  height: 38px;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
   cursor: pointer;
   transition: transform 0.3s ease;
- 
 }
 
 .header__logo:hover {
@@ -234,7 +237,7 @@
   }
 
   .header__logo {
-    height: 100%;
+    height: 32px;
     order: 2;
   }
 
@@ -350,8 +353,7 @@
   }
 
   .header__logo {
-    
-    height: 100%;
+    height: 28px;
   }
 
   .header__lang-select select {
@@ -400,7 +402,7 @@
   }
 
   .header__logo {
-    height: 30px;
+    height: 26px;
   }
 
   .header__lang-select select {

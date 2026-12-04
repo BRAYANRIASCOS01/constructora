@@ -1,37 +1,110 @@
-.mapa-iframe-container{
+.mapa-iframe-container {
   width: 100%;
-  height: auto; 
- 
-  margin: 10rem 0rem; 
+  height: auto;
+  margin: 10rem 0rem;
   display: flex;
   justify-content: center;
   border-radius: 0rem;
-    flex-direction: column;
-   
+  flex-direction: column;
 }
-.mapa-iframe-container h2{
-    color: black;
-    display: flex;
-    justify-content: center;
-    font-size: 2.6em;
-    font-family: Georgia, 'Times New Roman', Times, serif;
+
+.mapa-iframe-container h2 {
+  color: black;
+  display: flex;
+  justify-content: center;
+  font-size: 2.6em;
+  font-family: Georgia, 'Times New Roman', Times, serif;
 }
-.iframeMapa{
-    display: flex;
-    justify-content: center;
-    width: 90%;
-    height: 450px; 
-   
-    margin:auto;
-    border-radius: 1rem;
+
+.mapa-frame-wrapper {
+  position: relative;
+  width: 90%;
+  height: 450px;
+  margin: auto;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #f3f4f6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+.iframeMapa {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  color-scheme: light;
+}
+
+.iframeMapa--loaded {
+  opacity: 1;
+}
+
+.mapa-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  pointer-events: none;
+  background: linear-gradient(110deg, #f3f4f6 8%, #e5e7eb 18%, #f3f4f6 33%);
+  background-size: 200% 100%;
+  animation: mapaShimmer 1.4s linear infinite;
+}
+
+.mapa-skeleton-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #d1d5db;
+  border-top-color: #ff6600;
+  border-radius: 50%;
+  animation: mapaSpin 0.8s linear infinite;
+}
+
+.mapa-skeleton-text {
+  color: #475569;
+  font-size: 0.95rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+}
+
+@keyframes mapaShimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+@keyframes mapaSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 768px) {
-
-    .mapa-iframe-container h2{
+  .mapa-iframe-container h2 {
     color: black;
     display: flex;
     justify-content: center;
     font-size: 1.6rem;
+  }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .iframeMapa {
+    transition: none;
+  }
+
+  .mapa-skeleton {
+    animation: none;
+    background: #f3f4f6;
+  }
+
+  .mapa-skeleton-spinner {
+    animation: none;
+  }
 }

@@ -1,7 +1,7 @@
-import Rincon from '../assets/Rincon.webp';
-import SanMiguel from '../assets/San_Miguel.webp';
-import Marbella from '../assets/Marbella.webp';
-import Coral from '../assets/coral.webp';
+import Rincon from '../assets/Rincon.png';
+import SanMiguel from '../assets/San_Miguel.png';
+import Marbella from '../assets/Marbella.png';
+import Coral from '../assets/coral.png';
 import casa_1 from '../assets/casas/casa_1.webp';
 import casa_2 from '../assets/casas/casa_2.webp';
 import { HiOfficeBuilding } from 'react-icons/hi';
@@ -11,8 +11,24 @@ import PuertasSol from '../assets/puertas_sol/puertas_sol.webp'
 import CanaBrava from '../assets/cana_brava/cana_brava_logo.webp';
 import CanaDulce from '../assets/cana_dulce/cana_dulce_logo.webp';
 import Palmeras from '../assets/palmeras_italia/palmeras_italia_logo.webp';
-import TerrenosUSA from '../assets/coral_mall/cope_coral2.webp';
+import Terrenos from '../assets/coral_mall/cope_coral5.webp';
+import valleSerenoLogo from '../assets/valle-sereno.png';
+
+export const valleSereno = {
+  imagen: valleSerenoLogo,
+  titulo: 'valle_sereno_titulo',
+  descripcion: 'valle_sereno_desc',
+  tipo: 'urbanizacion',
+  icono: 'urbanizacion',
+  iconoColor: '#222',
+  ubicacion: 'jamundi_colombia',
+  estado: 'en-marcha',
+  enlace: '/valle-sereno',
+  etiquetaColor: '#ff914d',
+};
+
 const proyectos = [
+  valleSereno,
   {
     imagen: Rincon,
     titulo: 'rincon_titulo',
@@ -124,16 +140,16 @@ const proyectos = [
     etiquetaColor: '#ffb347'
   },
    {
-    imagen: TerrenosUSA,
-    titulo: 'terrenos_usa_title',
-    descripcion: 'terrenos_usa_desc',
-    tipo: 'terrenos',
-    icono: 'urbanizacion',
+    imagen: Terrenos,
+    titulo: 'terrenos_titulo',
+    descripcion: 'terrenos_desc',
+    tipo: '',
+    icono: 'locales',
     iconoColor: '#222',
     ubicacion: 'cope_coral',
-    enlace: '/terrenos-construccion',
-    etiquetaColor: '#ff6600'
-  }
+    enlace: '#',
+    etiquetaColor: '#ffb347'
+  },
   
 
 

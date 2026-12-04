@@ -28,7 +28,7 @@ export default function Home() {
     );
   // Memoized filtered projects for better performance
   const { proyectosEnMarcha, proyectosEntregados } = useMemo(() => {
-    const titulosEnMarcha = ['rincon_titulo', 'coral_titulo', 'marbella_titulo', 'sanmiguel_titulo'];
+    const titulosEnMarcha = ['valle_sereno_titulo', 'rincon_titulo', 'coral_titulo', 'marbella_titulo', 'sanmiguel_titulo'];
     const titulosEntregados = ['cana_title', 'palmeras_title', 'caña_dulce_title', 'puertas_sol_title'];
     
    
@@ -78,8 +78,6 @@ export default function Home() {
       handleScrollToTop();
     }
   }, [handleScrollToTop, location.state]);
-
-  // Debug logs removed in production; rely on build drop_console
 
   return (
     <div className="home-container" role="main">

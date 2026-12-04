@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { FaArrowUp } from 'react-icons/fa';
-import { useRAFThrottledCallback } from '../hooks/useThrottledCallback';
 import '../styles/ScrollToTop.css';
 
 const ScrollToTop = () => {
@@ -23,16 +22,14 @@ const ScrollToTop = () => {
     });
   };
 
-  // Usar throttling con requestAnimationFrame
-  const throttledToggleVisibility = useRAFThrottledCallback(toggleVisibility);
-
   useEffect(() => {
-    window.addEventListener('scroll', throttledToggleVisibility, { passive: true });
-    toggleVisibility(); // Verificar estado inicial
+    window.addEventListener('scroll', toggleVisibility);
+    
+    // Cleanup del event listener
     return () => {
-      window.removeEventListener('scroll', throttledToggleVisibility);
+      window.removeEventListener('scroll', toggleVisibility);
     };
-  }, [throttledToggleVisibility]);
+  }, []);
 
   return (
     <>
