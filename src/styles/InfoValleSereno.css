@@ -3,6 +3,17 @@
   height: clamp(24rem, 65vh, 36rem);
 }
 
+.valle-sereno-portada .slider-title-slider {
+  font-weight: 800;
+  max-width: 900px;
+  line-height: 1.15;
+}
+
+.valle-sereno-portada .slider-subtitle-slider {
+  font-weight: 400;
+  max-width: 680px;
+}
+
 .info-valle-sereno .detalle-proyecto .logo-proyecto img {
   aspect-ratio: 15 / 8;
   object-fit: cover;

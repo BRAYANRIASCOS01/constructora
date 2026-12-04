@@ -698,8 +698,8 @@ imagenes_add:{
       boton: 'Contáctanos'
     },
     valle_sereno: {
-      slide1_title: 'Tu casa empieza aquí',
-      slide1_subtitle: 'Descubre lotes urbanizados para construir un hogar a tu medida.',
+      slide1_title: 'Esta es la mejor oportunidad para adquirir su lote',
+      slide1_subtitle: '¡Construya su casa a su gusto en Jamundí!',
       boton: 'Contáctanos'
     },
     san_miguel: {
