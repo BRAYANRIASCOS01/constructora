@@ -31,6 +31,10 @@ const Breadcrumb = ({ customPath = null }) => {
         label: t.rincon_detalle?.titulo || 'Rincón del Lago',
         path: '/rincon-del-lago'
       },
+      'valle-sereno': {
+        label: t.valle_sereno_detalle?.titulo || 'Valle Sereno',
+        path: '/valle-sereno'
+      },
       'coral-mall': {
         label: t.coral_detalle?.titulo || 'Coral Mall',
         path: '/coral-mall'

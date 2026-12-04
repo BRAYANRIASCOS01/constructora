@@ -24,9 +24,7 @@ export const navigateToSection = (seccion, navigate) => {
  */
 export const handleProyectoNavigation = (proyecto, navigate) => {
   // Proyectos próximamente - no hacer nada
-  if (proyecto.titulo === 'sanmiguel_titulo' || proyecto.titulo === 'marbella_titulo') {
-    return;
-  }
+  
   
   // Navegación específica por proyecto
   if (proyecto.titulo === 'coral_titulo') {
@@ -65,12 +63,37 @@ if (proyecto.titulo === 'casa_usa_1_title') {
   setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
   return;
 }
-if (proyecto.titulo === 'casa_usa_2_title') {
+  if (proyecto.titulo === 'casa_usa_2_title') {
   navigate('/casa-usa-segunda');
   setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
   return;
 }
+  if (proyecto.titulo === 'sanmiguel_titulo') {
+  navigate('/san-miguel');
+  setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+  return;
+}
+if (proyecto.titulo === 'marbella_titulo') {
+  navigate('/quintas-marbella');
+  setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+  return;
+}
+if (proyecto.titulo === 'terrenos_titulo') {
+  navigate('/terrenos-construccion');
+  setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+  return;
+}
+if (proyecto.titulo === 'valle_sereno_titulo') {
+  navigate('/valle-sereno');
+  setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+  return;
+}
 
+
+  if (proyecto.enlace?.startsWith('/') && !proyecto.enlace.startsWith('//')) {
+    navigate(proyecto.enlace);
+    return;
+  }
 
   // Enlaces externos - solo si es un enlace real (no '#')
   if (proyecto.enlace && proyecto.enlace !== '#') {
@@ -87,5 +110,3 @@ if (proyecto.titulo === 'casa_usa_2_title') {
     setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 200);
   }
 };
-
- 

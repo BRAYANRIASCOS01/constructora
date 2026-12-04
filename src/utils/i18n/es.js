@@ -6,39 +6,52 @@ const es = {
     contactanos: 'Contáctanos',
   },
  
+  anuncio_valle_sereno: {
+    titulo: 'Nuevo proyecto Valle Sereno',
+    imagen_alt: 'Valle Sereno, lotes urbanizados de 60 m² en Jamundí. Preventa exclusiva de 45 millones de pesos colombianos, con facilidad de pago hasta 8 años.',
+    cerrar: 'Cerrar anuncio',
+    ver_proyecto: 'Ver proyecto',
+  },
+
   proyectos: {
     titulo: 'Proyectos en marcha',
     subtitulo: 'Somos expertos constructores con 17 años de trayectoria en el sur occidente colombiano y ahora en Estados Unidos.',
     condominio: 'Condominio',
     urbanizacion: 'Urbanización',
     locales: 'Locales',
+    casas: 'Casa',
     rincon_titulo: 'Exclusivo condominio campestre',
-    rincon_desc: 'Es momento de separar su lote en Rincón del Lago. Financiación 5 años. Programe la construcción de su casa o contrate a nuestra constructora y edifique su casa con el mejor presupuesto.',
+    valle_sereno_titulo: 'Urbanización abierta',
+    valle_sereno_desc: 'Ubicada a 5 minutos del hospital piloto de Jamundí, sobre la vía Paso de la Bolsa. Lotes urbanizados para construir su casa a su gusto con facilidad de pago hasta 8 años.',
+    rincon_desc: 'Es momento de separar su lote en Rincón del Lago. Facilidades de pago hasta 6 años. Programe la construcción de su casa o contrate a nuestra constructora y edifique su casa con el mejor presupuesto.',
     sanmiguel_titulo: 'Urbanización abierta',
-    sanmiguel_desc: 'Ubicada en Rozo, sobre la vía que conduce a Cerrito.',
+    sanmiguel_desc: 'Ubicada en Rozo, sobre la vía que conduce a Cerrito. Una excelente alternativa para construir casa a su gusto en medio de un entorno campestre.',
     marbella_titulo: 'Urbanización abierta',
     marbella_desc: 'Para construir a su gusto. Lotes más amplios y con el mejor precio de la zona. Sur de Jamundí',
     coral_titulo: 'Locales comerciales',
     coral_desc: '',
+    terrenos_titulo: 'Terrenos para futuro desarrollo',
+    terrenos_desc:'Terrenos disponibles en zonas estratégicas para desarrollo futuro.',
     casa_usa_1_title: 'Casa USA ',
     casa_usa_1_desc: 'Hermosa casa unifamiliar con diseño moderno y acabados de lujo.',
     casa_usa_2_title: 'Casa USA ',
     casa_usa_2_desc: 'Casa elegante con espacios amplios y diseño contemporáneo.',
     jamundi_colombia: 'Jamundí, Colombia',
     san_jose:'20 min de Tuluá - Vereda San José, San Pedro',
+    san_pedro: 'San Pedro, Colombia',
     rozo_palmira:'Rozo, Palmira',
     puertas_sol_title: 'Puertas del Sol',
     puertas_sol_desc: 'Urbanización completamente terminada. Últimos lotes de 8x15 mts (120 m²) con facilidad de pago. Equipada con gasolinera, centro de servicios, 21 locales comerciales y supermercado.',
     caña_dulce_title:'Caña Dulce',
     caña_dulce_desc:'Exclusiva urbanización campestre de 46 lotes. Últimos lotes disponibles de 12x21 mts. Zona social completamente equipada con piscina, jacuzzi, sauna y salón social de 300 m².',
     palmeras_title:'Palmeras de la Italia',
-    palmeras_desc:'Conjunto finalizado para descanso y bienestar.',
+    palmeras_desc:'Condominio exclusivo pensado para el descanso y la vida tranquila, rodeado de naturaleza. Lotes de 150 m² en conjunto cerrado con portería y vigilancia 24 horas, piscina, parque infantil, polideportivo y salón de eventos. Consulte disponibilidad y precios.',
     cana_title:'Caña Brava ',
-    cana_desc:'100% vendida en la vereda San José.',
+    cana_desc:'Exclusiva urbanización campestre en San Pedro con lotes de 250 mts² en conjunto cerrado con portería y vigilancia 24 horas. Consulte disponibilidad y precios.',
 
     usa: 'Estados Unidos',
     colombia: 'Colombia',
-    cope_coral:'Cope Coral, Florida',
+    cope_coral:'Cape Coral, Florida',
     boton: 'Ver más',
     beneficio_titulo1: 'Somos',
     beneficio_titulo2: 'constructores con 17 años de trayectoria',
@@ -96,6 +109,41 @@ const es = {
     certificaciones_desc: 'ISO 9001, ISO 14001, OHSAS 18001',
     seguridad: 'Seguridad',
     seguridad_desc: 'Protocolos de seguridad certificados',
+  },
+
+  casas_lujo: {
+    info_principal_title: 'Casas de Lujo Exclusivas',
+    info_principal_description: 'Diseñamos y construimos casas de lujo a la altura de sus sueños con máxima calidad. Cada proyecto es único y refleja la personalidad y estilo de vida de nuestros clientes.',
+    feature1_title: 'Diseño Personalizado',
+    feature1_desc: 'Creamos diseños únicos que reflejen su estilo de vida y personalidad, adaptados a sus necesidades específicas.',
+    feature2_title: 'Materiales Premium',
+    feature2_desc: 'Utilizamos los mejores materiales y técnicas constructivas para garantizar durabilidad y elegancia.',
+    feature3_title: 'Ubicaciones Estratégicas',
+    feature3_desc: 'Construimos en los sectores más exclusivos de Jamundí, Pance y Cali.',
+    feature4_title: 'Construcción de Calidad',
+    feature4_desc: 'Garantizamos la máxima calidad en cada etapa del proceso constructivo.',
+    servicios_title: 'Diseñamos y Construimos',
+    servicios_subtitle: 'Casas de lujo a la altura de sus sueños con máxima calidad',
+    servicio_diseno_titulo: 'Diseño Personalizado',
+    servicio_diseno_desc: 'Creamos diseños únicos que reflejen su estilo de vida y personalidad, adaptados a sus necesidades específicas.',
+    servicio_construccion_titulo: 'Construcción Premium',
+    servicio_construccion_desc: 'Utilizamos los mejores materiales y técnicas constructivas para garantizar durabilidad y elegancia.',
+    servicio_ubicacion_titulo: 'Ubicaciones Exclusivas',
+    servicio_ubicacion_desc: 'Construimos en los sectores más exclusivos de Jamundí, Pance y Cali, ofreciendo el mejor entorno.',
+    galeria_title: 'Nuestra Galería de Lujo',
+    galeria_subtitle: 'Explore nuestros proyectos más destacados y encuentre inspiración para su hogar soñado',
+  },
+
+  slider: {
+    casas_lujo: {
+      slide1_title: 'Casas de Lujo',
+      slide1_subtitle: 'Ambientes únicos en exclusivos sectores del Valle del Cauca',
+      slide2_title: 'Casas de Lujo',
+      slide2_subtitle: 'Ambientes únicos en exclusivos sectores del Valle del Cauca',
+      slide3_title: 'Casas de Lujo',
+      slide3_subtitle: 'Ambientes únicos en exclusivos sectores del Valle del Cauca',
+      boton: 'Contáctanos'
+    },
     cobertura: 'Cobertura',
     cobertura_desc: 'Colombia y Estados Unidos',
     confianza: 'Confianza',
@@ -137,7 +185,7 @@ const es = {
   subtitulo_2: 'CONDOMINIO CAMPESTRE',
   descripcion: 'El condominio Rincón del Lago se ubica en Alfaguara, Jamundí, a solo 20 minutos de Cali y se destaca su entorno natural. Todas las vías asfaltadas, óptimos servicios públicos, telecomunicaciones, monitoreo permanente para disfrutar la seguridad, exclusividad y comodidad de vivir mejor. Obra en desarrollo continuo.',
   descripcion_1:'',
-  descripcion_2: 'Aprovecha precios de preventa en lotes. Entrega el 30 de abril de 2026.',
+  descripcion_2: 'Adquiera su lote hoy mismo. ¡Últimos lotes disponibles!',
   // claves componente EspaciosCompartidos.jsx  del js infoEspacios.js
   espacios: [
     'bronceo',
@@ -160,7 +208,7 @@ coral_detalle: {
   titulo: 'Locales comerciales en Cape Coral',
   subtitulo: 'La mejor oportunidad para invertir con seguridad',
   subtitulo_2: 'LOCAL COMERCIAL',
-  descripcion: 'Este complejo comercial se ubica estratégicamente en Lehigh Acres a 19 kilómetros al este de Fort Myers y cuenta con una comunidad diversa con una población de aproximadamente 200.000 habitantes.',
+  descripcion: 'Este complejo comercial se ubica estratégicamente en Cape Coral a 19 kilómetros al este de Fort Myers y cuenta con una comunidad diversa con una población de aproximadamente 200.000 habitantes.',
   descripcion_1: 'Para atender la creciente demanda de productos y servicios de la zona, se desarrolla este moderno mall con 10 locales comerciales desde hasta 959 SQ FT hasta 1277 SQ FT con una amplia bahía de estacionamiento sobre  300 Chiquita  Boulevard.',
   descripcion_2: 'Inversión y valorización aseguradas.',
 },
@@ -170,7 +218,7 @@ cana_dulce_detalle: {
   titulo: 'Caña Dulce',
   subtitulo: 'Exclusiva urbanización campestre de 46 lotes',
   subtitulo_2: 'Ubicada a 20 minutos de Tuluá en la vereda San José del municipio de San Pedro',
-  descripcion: 'Completamente terminada y entregada. Cuenta con sus vías en sub base y todos los servicios públicos funcionales.',
+  descripcion: 'Caña dulce es una exclusiva urbanización campestre ubicada en la apacible vereda San Jose del municipio de San Pedro. Lotes de 250 mts2 en conjunto cerrado con portería y vigilancia 24 horas, zona social con piscina para adultos y niños, jaccuzy, sauna, salón social doble nivel, salón de eventos equipado. ',
   descripcion_1: 'Últimos lotes de 12x21 mts, para disfrutar en familia de toda la tranquilidad y seguridad que ofrece este paraje natural.',
   descripcion_2: 'Agende su cita y visitenos: 3204210000'
 },
@@ -181,14 +229,14 @@ puertas_sol_detalle: {
   subtitulo: 'Urbanización completamente terminada',
   subtitulo_2: 'Ubicada en el kilómetro 2 vía Jamundí - Potrerito a solo 20 minutos del sur de Cali',
   descripcion: 'Últimos lotes disponibles de 8x15 mts (120 m²) con facilidad de pago a 12 meses.',
-  descripcion_1: 'Equipada con gasolinera, centro de servicios, 21 locales comerciales, supermercado, plazoleta de comidas y 6 zonas verdes.',
+  descripcion_1: 'PUERTAS DEL SOL es una urbanización ubicada en Jamundí con lotes de 120 mts2 (8 mts de frente x 15 mts de fondo) ) en una nueva zona de expansión a solo 8 minutos del centro de Jamundí. Cuenta con una zona comercial con estación de servicios, área para super mercado, locales comerciales y amplias bahías de estacionamiento. Sin pago de administración ni cuotas de manejo.',
   descripcion_2: 'Agende su visita: 3204210000'
 },
 casa_usa_primera_detalle:{
     espacios_titulo:'',
     espacios_desc:'',
     titulo:'Nueva vivienda unifamiliar ',
-    subtitulo:'Lehigh Acres, FL',
+    subtitulo:'Cape Coral, Florida',
     subtitulo_2:'',
     descripcion:'Bienvenido a la casa de sus sueños en una zona protegida contra inundaciones, diseñada para resistir incluso los huracanes más fuertes. Esta elegante y lujosa casa unifamiliar cuenta con 3 amplios dormitorios, 3 baños y un garaje para 2 autos con amplio espacio para todas sus necesidades. Las encimeras de granito, los electrodomésticos y los pisos le dan a la casa un aspecto moderno y elegante, mientras que la sala flexible ofrece versatilidad como estudio o dormitorio adicional.',
     descripcion_1:'Las amplias puertas y ventanas a prueba de impactos inundan la casa de luz natural y ofrecen impresionantes vistas de los alrededores. Pero lo que realmente distingue a esta casa es su diseño preparado para resistir huracanes gracias a su sólida estructura y techo plano. No solo tendrá tranquilidad durante la temporada de tormentas, sino que también ahorrará en seguros gracias a la resistencia de la casa.',
@@ -198,17 +246,94 @@ casa_usa_primera_detalle:{
     espacios_titulo:'',
     espacios_desc:'',
     titulo:'Nueva vivienda unifamiliar ',
-    subtitulo:'Lehigh Acres, FL',
+    subtitulo:'Cape Coral, Florida',
     subtitulo_2:'',
     descripcion:'Lujosa casa unifamiliar con 3+1 amplios dormitorios, 3 baños y un garaje para 2 autos. Encimeras de granito, electrodomésticos y pisos de alta calidad le dan a la casa un aspecto elegante Amplias puertas y ventanas a prueba de impactos inundan la casa de luz natural y ofrecen impresionantes vistas de los alrededores. Preparada para resistir huracanes gracias a su sólida estructura y techo plano.',
     descripcion_1:'',
     descripcion_2:''
   },
+  valle_sereno_detalle: {
+    titulo: 'Valle Sereno',
+    subtitulo: 'Lotes urbanizados en Jamundí, Colombia',
+    subtitulo_2: 'Proyecto en marcha',
+    descripcion: [
+      '¡Esta es la mejor oportunidad para adquirir su lote y construir su casa a su gusto en Jamundí!',
+      'Urbanización Valle Sereno, ubicada a tan solo 5 minutos del hospital piloto de Jamundí sobre la vía Paso de la Bolsa, zona de expansión y excelente valorización.',
+      'Lotes urbanizados en barrio abierto. Contará con amplias zonas verdes, parques y zona comercial. Se entrega con vías asfaltadas, andenes, zonas blandas, acueducto, alcantarillado, energía eléctrica y alumbrado público.',
+    ],
+    descripcion_2: 'Facilidad de pago hasta 8 años directa con nuestra constructora, sin bancos.',
+  },
+  san_miguel_detalle: {
+    espacios_titulo: 'Urbanización abierta',
+    espacios_desc: 'Lotes desde 150 mts² en entorno campestre',
+    titulo: 'San Miguel',
+    subtitulo: 'Urbanización en Rozo - Palmira',
+    subtitulo_2: 'UBICACIÓN ESTRATÉGICA',
+    descripcion: 'San Miguel es una urbanización ubicada en Rozo - Palmira, vereda La Acequia, un excelente espacio con lotes desde 150 mts² (10 mts de frente x 15 mts de fondo), una excelente alternativa para construir casa a su gusto en medio de un entorno campestre, cerca del acua parque Tardes Caleñas. Sin pago de administración ni cuotas de manejo.',
+    descripcion_1: 'Ubicación estratégica sobre la via Rozo - Cerrito a 5 minutos del parque principal y a pocos kilómetros del aeropuerto internacional Alfonso Bonilla Aragón. La zona esta rodeada de importantes vías que permiten una rápida conexión con Cali, Palmira, Yumbo y Cerrito.',
+    descripcion_2: 'San Miguel contará con un frente comercial sobre la vía principal con locales para negocio y estación de servicios. Consulte disponibilidad de lotes comerciales.',
+    espacios: [
+      'ubicacion',
+      'lotes',
+      'comercial',
+      'servicios'
+    ]
+  },
+  cana_brava_detalle: {
+    espacios_titulo: 'Urbanización campestre',
+    espacios_desc: 'Exclusiva urbanización campestre con lotes de 250 mts²',
+    titulo: 'Caña Brava',
+    subtitulo: 'Exclusiva urbanización campestre',
+    subtitulo_2: 'CONJUNTO CERRADO CON VIGILANCIA 24 HORAS',
+    descripcion: 'Caña Brava es una exclusiva urbanización campestre ubicada en la apacible vereda San Jose del municipio de San Pedro. Lotes de 250 mts² en conjunto cerrado con portería y vigilancia 24 horas, zona social con piscina para adultos y niños y salón de eventos equipado.',
+          descripcion_1: 'Consulte disponibilidad y precios. Ubicación estratégica en un entorno natural privilegiado, ideal para quienes buscan tranquilidad y seguridad en un ambiente campestre exclusivo.',
+    descripcion_2: 'Disfrute de la exclusividad y comodidad que ofrece Caña Brava, un lugar único para vivir en armonía con la naturaleza.',
+    espacios: [
+      'porteria',
+      'vigilancia',
+      'piscina',
+      'social',
+      'eventos',
+      'cerrado'
+    ]
+  },
+  palmeras_italia_detalle: {
+    espacios_titulo: 'Condominio exclusivo',
+    espacios_desc: 'Condominio pensado en el descanso y vida tranquila',
+    titulo: 'Palmeras de la Italia',
+    subtitulo: 'Condominio exclusivo en Jamundí',
+    subtitulo_2: 'PRIMERA ETAPA EJECUTADA',
+    descripcion: 'Palmeras de la Italia Primera Etapa ejecutado en asocio con Lopez Grupo Constructor es un exclusivo condominio pensado en el descanso y vida tranquila en medio de verde paisaje del Valle del Cauca.',
+    descripcion_1: 'Se ubica en la vía Paso de la Bolsa a solo 10 minutos del centro de Jamundí. Lotes de 150 mts2 en conjunto cerrado con portería y vigilancia 24 horas.',
+    descripcion_2: 'Zona social con piscina para adultos y niños, parque infantil, polideportivo y salón de eventos doble nivel. Consulte disponibilidad y precios.',
+    espacios: [
+      'porteria',
+      'vigilancia',
+      'piscina',
+      'parque',
+      'polideportivo',
+      'salon'
+    ]
+  },
+   quintas_marbella_detalle:{
+    espacios_titulo:'',
+    espacios_desc:'',
+    titulo:'Quintas de Marbella',
+    subtitulo:'Lotes residenciales y comerciales con ubicación estratégica',
+    subtitulo_2:'Construye a tu medida sin endeudarte',
+    descripcion:'Quintas de Marbella es una urbanización con lotes desde 90,3 m² (7 mts de frente x 12,90 mts de fondo) ), la mejor alternativa para construir a su gusto y tener una casa grande sin endeudamiento con entidades bancarias.',
+    descripcion_1:'Quintas de Marbella se ubica estratégicamente entre la urbanización Marbella y Bonanza, próximamente contará con amplias vías asfaltadas que acortarán la distancia entre la av. Panamericana a través de Barú .',
+    descripcion_2:' Facilidades de pago directas con nuestra constructora hasta por 5 años.'
+  },
   textGaleria:{
     titulo:'Galería del proyecto'
   },
   textMapa:{
-    titulo:'Ubicación'
+    titulo:'Ubicación',
+    cargando:'Cargando mapa...'
+  },
+  video: {
+    titulo: 'Video del Proyecto'
   },
  // informaciòn componente AreaPrecioUbic.jsx
  info_AreaPrecioUbic: {
@@ -238,11 +363,47 @@ casa_usa_primera_detalle:{
     ubicacion: 'Ubicación',
     ubicacion_desc: 'Km 2 vía Jamundí - Potrerito, Sur de Cali – Colombia.',
   },
-  proyecto2: {
-    slide_area_titulo: 'Área útil',
-    slide_area_subtitulo: '160 m² de construcción',
+  san_miguel: {
+    area: 'Área',
+    area_desc: 'Lotes desde 150 mts² (10x15 mts)',
+    precio: 'Precio',
+    precio_desc: 'Consulte disponibilidad y precios.',
+    ubicacion: 'Ubicación',
+    ubicacion_desc: 'Rozo - Palmira, vereda La Acequia.',
+  },
+  cana_brava: {
+    area: 'Área',
+    area_desc: 'Lotes de 250 mts²',
+    precio: 'Precio',
+          precio_desc: 'Consulte disponibilidad y precios',
+    ubicacion: 'Ubicación',
+    ubicacion_desc: 'Vereda San José, San Pedro – Colombia.',
+  },
+  palmeras_italia: {
+    area: 'Área',
+    area_desc: 'Lotes de 150 mts²',
+    precio: 'Precio',
+    precio_desc: 'Consulte disponibilidad y precios.',
+    ubicacion: 'Ubicación',
+    ubicacion_desc: 'Vía Paso de la Bolsa, Jamundí – Colombia.',
+  },
+  quintas_marbella: {
+    area: 'Área',
+    area_desc: 'Lotes desde 90,3 m²',
+    precio: 'Precio',
+    precio_desc: 'Facilidad de pago a 5 años. Consulte precios.',
+    ubicacion: 'Ubicación',
+    ubicacion_desc: 'Jamundi, Colombia.',
    
-  }
+  },
+  valle_sereno: {
+    area: 'Área',
+    area_desc: 'Lotes de 60 m²',
+    precio: 'Precio',
+    precio_desc: 'Facilidad de pago hasta 8 años. Consulte precios.',
+    ubicacion: 'Ubicación',
+    ubicacion_desc: 'Vía Paso de la Bolsa, Jamundí – Colombia.',
+  },
 },
 
 // informacionn componente infoZigZag.jsx
@@ -271,7 +432,7 @@ info_ZigZag_coral:{
   },
   local_coral2: {
     titulo: "Ubicación estratégica",
-    descripcion: "Ubicado en Lehigh Acres, a 19 kilómetros al este de Fort Myers, en una comunidad diversa con aproximadamente 200.000 habitantes."
+    descripcion: "Ubicado en Cape Coral, a 19 kilómetros al este de Fort Myers, en una comunidad diversa con aproximadamente 200.000 habitantes."
   },
   local_coral3: {
     titulo: "Inversión y valorización aseguradas",
@@ -309,28 +470,80 @@ info_ZigZag_cana_dulce:{
     descripcion: "Portería 24/7, recepción elegante, administración profesional y UTB. Agende su cita exclusiva: 3204210000"
   }
 },
-info_ZigZag_puertas_sol:{
-  puertas_sol1: {
-    titulo: "Urbanización completamente terminada",
-    descripcion: "Ubicada en el kilómetro 2 vía Jamundí - Potrerito a solo 20 minutos del sur de Cali. Proyecto entregado y listo para inversión."
-  },
-  puertas_sol2: {
-    titulo: "Últimos lotes de 8x15 mts (120 m²)",
-    descripcion: "Facilidad de pago a 12 meses. Excelentes vías de acceso y todos los servicios públicos funcionales para su comodidad."
-  },
-  puertas_sol3: {
-    titulo: "Gasolinera y centro de servicios",
-    descripcion: "Equipada con gasolinera, centro de servicios, 21 locales comerciales, supermercado y plazoleta de comidas para su conveniencia."
-  },
-  puertas_sol4: {
-    titulo: "6 zonas verdes y espacios recreativos",
-    descripcion: "Disfrute de 6 zonas verdes distribuidas estratégicamente para crear un ambiente agradable y familiar en la urbanización."
-  },
-  puertas_sol5: {
-    titulo: "Inversión comercial y residencial",
-    descripcion: "Ideal para inversión comercial y residencial con alta rentabilidad. Agende su visita exclusiva: 3204210000"
-  }
+  info_ZigZag_puertas_sol:{
+    puertas_sol1: {
+      titulo: "Urbanización completamente terminada",
+      descripcion: "Ubicada en el kilómetro 2 vía Jamundí - Potrerito a solo 20 minutos del sur de Cali. Proyecto entregado y listo para inversión."
+    },
+    puertas_sol2: {
+      titulo: "Últimos lotes de 8x15 mts (120 m²)",
+      descripcion: "Facilidad de pago a 12 meses. Excelentes vías de acceso y todos los servicios públicos funcionales para su comodidad."
+    },
+    puertas_sol3: {
+      titulo: "Gasolinera y centro de servicios",
+      descripcion: "Equipada con gasolinera, centro de servicios, 21 locales comerciales, supermercado y plazoleta de comidas para su conveniencia."
+    },
+    puertas_sol4: {
+      titulo: "6 zonas verdes y espacios recreativos",
+      descripcion: "Disfrute de 6 zonas verdes distribuidas estratégicamente para crear un ambiente agradable y familiar en la urbanización."
+    },
+    puertas_sol5: {
+      titulo: "Inversión comercial y residencial",
+      descripcion: "Ideal para inversión comercial y residencial con alta rentabilidad. Agende su visita exclusiva: 3204210000"
+    },
+  
 },
+info_ZigZag_quintas_marbella:{
+  quintas1: {
+    titulo: "Construye sin endeudarte",
+    descripcion: "Quintas de Marbella te ofrece la libertad de construir a tu medida, con lotes desde 90,3 m² sin necesidad de créditos bancarios. Aprovecha nuestras facilidades de pago directo hasta por 5 años con la constructora y dale vida a la casa que siempre soñaste."
+  },
+  quintas2: {
+    titulo: "Ubicación estratégica y proyección de desarrollo",
+    descripcion: "Ubicada entre las urbanizaciones Marbella y Bonanza, esta zona está en plena expansión. Muy pronto contará con nuevas vías asfaltadas que mejorarán la conexión hacia la Avenida Panamericana a través de Barú, aumentando su valorización y accesibilidad."
+  },
+  quintas3: {
+    titulo: "Últimos lotes mixtos disponibles",
+    descripcion: "Haz parte de esta exclusiva urbanización accediendo a los últimos lotes de uso mixto (102 m²), ideales para vivienda y comercio. Disfruta de un diseño con doble frente sobre la vía principal, zonas de parqueo y excelente visibilidad."
+  }
+ 
+  },
+  info_ZigZag_san_miguel: {
+    san_miguel1: {
+      titulo: "Ubicación Estratégica",
+      descripcion: "San Miguel está ubicado en Rozo - Palmira, vereda La Acequia, a solo 5 minutos del parque principal y a pocos kilómetros del aeropuerto internacional Alfonso Bonilla Aragón."
+    },
+    san_miguel2: {
+      titulo: "Lotes desde 150 mts²",
+      descripcion: "Lotes desde 150 mts² (10 mts de frente x 15 mts de fondo), una excelente alternativa para construir casa a su gusto en medio de un entorno campestre."
+    },
+    san_miguel3: {
+      titulo: "Frente Comercial",
+      descripcion: "San Miguel contará con un frente comercial sobre la vía principal con locales para negocio y estación de servicios. Consulte disponibilidad de lotes comerciales."
+    },
+    san_miguel4: {
+      titulo: "Conexión Rápida",
+      descripcion: "La zona está rodeada de importantes vías que permiten una rápida conexión con Cali, Palmira, Yumbo y Cerrito."
+    }
+  },
+  info_ZigZag_cana_brava: {
+    cana_brava1: {
+      titulo: "Exclusiva Urbanización Campestre",
+      descripcion: "Caña Brava es una exclusiva urbanización campestre ubicada en la apacible vereda San Jose del municipio de San Pedro, ideal para quienes buscan tranquilidad y exclusividad."
+    },
+    cana_brava2: {
+      titulo: "Lotes de 250 mts²",
+      descripcion: "Lotes de 250 mts² en conjunto cerrado con portería y vigilancia 24 horas, ofreciendo máxima seguridad y privacidad."
+    },
+    cana_brava3: {
+      titulo: "Zona Social Premium",
+      descripcion: "Zona social con piscina para adultos y niños y salón de eventos equipado para disfrutar en familia y con amigos."
+    },
+    cana_brava4: {
+      titulo: "Consulte Disponibilidad",
+      descripcion: "Proyecto completamente vendido, demostrando la confianza y preferencia de nuestros clientes por la calidad y exclusividad de Caña Brava."
+    }
+  },
 imagenes_add:{
   mapa_rincon:'Mapa de obra'
 
@@ -359,22 +572,37 @@ imagenes_add:{
     comerciales: '21 Locales Comerciales',
     supermercado: 'Supermercado',
     comidas: 'Plazoleta de Comidas',
-    verdes: '6 Zonas Verdes'
+    verdes: '6 Zonas Verdes',
+    vigilancia: 'Vigilancia 24 horas',
+    eventos: 'Salón de eventos',
+    cerrado: 'Conjunto cerrado'
   },
 
 // información videos de youtube 
-videos: {
-  rincon: {
-    video1: { id: 'BRmd52pMUW4', titulo: 'Avances de obra', visible: true },
-    render: { id: 'oSlfSdN70jQ', titulo: 'Avances de obra', visible: false },
-    Avance_en_Zona_comercial: { id: 'LS0EhS0oSbM', titulo: 'Avances de obra', visible: true },
-    rincon_lago_nuevo_sur:{id:'BRmd52pMUW4', titulo: 'Conozca Rincón del Lago', visible: true}
-  },
-  puertas_sol: {
-    video_principal: { id: 'dWO2LGUfFdY', titulo: 'Conozca Puertas del Sol', visible: true }
-  },
-  cana_dulce: {
-    video_principal: { id: 'A7EXkNPyiF8', titulo: 'Conozca Caña Dulce', visible: true }
+  videos: {
+    rincon: {
+      video1: { id: 'bN8mihr4QHs', titulo: 'Avances de obra', visible: true },
+      render: { id: 'RUWM2PWuJ2s', titulo: 'Avances de obra', visible: false },
+      Avance_en_Zona_comercial: { id: 'LS0EhS0oSbM', titulo: 'Avances de obra', visible: true },
+      rincon_lago_nuevo_sur:{id:'bN8mihr4QHs', titulo: 'Conozca Rincón del Lago', visible: true}
+    },
+    puertas_sol: {
+      video_principal: { id: 'dWO2LGUfFdY', titulo: 'Conozca Puertas del Sol', visible: true }
+    },
+    cana_dulce: {
+      video_principal: { id: 'A7EXkNPyiF8', titulo: 'Conozca Caña Dulce', visible: true }
+    },
+    cana_brava: {
+      video_principal: { id: 'hbDuQFcnO6c', titulo: 'Conozca Caña Brava', visible: true }
+    },
+    valle_sereno: {
+      video_principal: { id: 'dhqb2DeQVms', titulo: 'Conozca Valle Sereno' },
+    },
+    palmeras_italia: {
+      video_principal: { id: 'PUBhzK41_3A', titulo: 'Conozca Palmeras de la Italia', visible: true }
+    },
+    marbella: {
+    video_principal: { id: 'pNOQshnDNvQ', titulo: 'Quintas de Marbella', visible: true }
   },
 },
   entregados: {
@@ -416,13 +644,13 @@ videos: {
   },
   slider: {
     home: {
-      slide1_title: 'lotes con facilidad de pago',
+      slide1_title: 'Lotes con facilidad de pago',
       slide1_subtitle: 'Cuotas flexibles directamente con nuestra constructora',
-      slide2_title: 'lotes con facilidad de pago',
+      slide2_title: 'Lotes con facilidad de pago',
       slide2_subtitle: 'Cuotas flexibles directamente con nuestra constructora',
-      slide3_title: 'lotes con facilidad de pago',
+      slide3_title: 'Lotes con facilidad de pago',
       slide3_subtitle: 'Cuotas flexibles directamente con nuestra constructora',
-      slide4_title: 'lotes con facilidad de pago',
+      slide4_title: 'Lotes con facilidad de pago',
       slide4_subtitle: 'Cuotas flexibles directamente con nuestra constructora',
       boton: 'Contáctanos'
   },
@@ -463,6 +691,29 @@ videos: {
       slide3_subtitle: 'Amenidades de lujo: piscina, jacuzzi, sauna, salón social de 300 m² y más',
       boton: 'Agendar cita exclusiva'
     },
+    cana_brava: {
+      slide1_title: 'Urbanización Campestre',
+      slide2_title: 'Urbanización Campestre',
+      slide3_title: 'Urbanización Campestre',
+      boton: 'Contáctanos'
+    },
+    valle_sereno: {
+      slide1_title: 'Tu casa empieza aquí',
+      slide1_subtitle: 'Descubre lotes urbanizados para construir un hogar a tu medida.',
+      boton: 'Contáctanos'
+    },
+    san_miguel: {
+      slide1_title: 'Urbanización San Miguel',
+      slide2_title: 'Urbanización San Miguel',
+      slide3_title: 'Urbanización San Miguel',
+      boton: 'Contáctanos'
+    },
+    palmeras_italia: {
+      slide1_title: 'Palmeras de la Italia',
+      slide2_title: 'Palmeras de la Italia',
+      slide3_title: 'Palmeras de la Italia',
+      boton: 'Contáctanos'
+    },
     puertas_sol: {
       slide1_title: 'Urbanización completamente terminada',
       slide1_subtitle: 'Ubicada en el kilómetro 2 vía Jamundí - Potrerito a solo 20 minutos del sur de Cali',
@@ -487,25 +738,46 @@ videos: {
       slide2_subtitle: 'Más amplia, mejor presupuesto, mejores acabados',
       slide3_title: 'Asesoría personalizada',
       slide3_subtitle: 'Nuestro equipo está listo para escucharte, responder tus dudas y acompañarte en todo el proceso.',
+      slide4_title: 'Valle Sereno en Jamundí',
+      slide4_subtitle: 'Lotes urbanizados con facilidad de pago hasta 8 años',
       boton: 'Contáctanos'
     
   }, casa_primera_usa: {
       slide1_title: 'Confort y seguridad en un solo lugar ',
-      slide1_subtitle: 'Lehigh Acres, FL ',
+      slide1_subtitle: 'Cape Coral, FL ',
       slide2_title: 'Confort y seguridad en un solo lugar ',
-      slide2_subtitle: 'Lehigh Acres, FL',
+      slide2_subtitle: 'Cape Coral, FL',
       slide3_title: 'Confort y seguridad en un solo lugar',
-      slide3_subtitle: 'Lehigh Acres, FL ',
+      slide3_subtitle: 'Cape Coral, FL ',
       boton: 'Contáctanos'
     
   }, casa_segunda_usa: {
       slide1_title: 'Confort y seguridad en un solo lugar ',
-      slide1_subtitle: 'Lehigh Acres, FL ',
+      slide1_subtitle: 'Cape Coral, FL ',
       slide2_title: 'Confort y seguridad en un solo lugar ',
-      slide2_subtitle: 'Lehigh Acres, FL',
+      slide2_subtitle: 'Cape Coral, FL',
       slide3_title: 'Confort y seguridad en un solo lugar',
-      slide3_subtitle: 'Lehigh Acres, FL ',
+      slide3_subtitle: 'Cape Coral, FL ',
       boton: 'Contáctanos'
+    
+  },
+    quintas_marbella: {
+        slide1_title: 'Quintas de Marbella',
+        slide1_subtitle: 'Lotes más grandes con el mejor precio de la zona',
+        slide2_title: 'Quintas de Marbella ',
+        slide2_subtitle: 'Lotes más grandes con el mejor precio de la zona',
+        slide3_title: 'Quintas de Marbella',
+        slide3_subtitle: 'Lotes más grandes con el mejor precio de la zona',
+        boton: 'Contáctanos'
+    
+  }, terrenos: {
+        slide1_title: 'Terrenos para Futuro Desarrollo',
+        slide1_subtitle: 'Explora oportunidades de inversión en una zona en crecimiento.',
+        slide2_title: 'Terrenos para Futuro Desarrollo ',
+        slide2_subtitle: 'Explora oportunidades de inversión en una zona en crecimiento.',
+        slide3_title: 'Terrenos para Futuro Desarrollo ',
+        slide3_subtitle: 'Explora oportunidades de inversión en una zona en crecimiento.',
+        boton: 'Contáctanos'
     
   },
 },
@@ -514,7 +786,7 @@ videos: {
     proyectos: 'Proyectos',
     entregados: 'Proyectos Finalizados',
     nosotros: 'Nosotros',
-
+    renders: 'Renders destacados',
     espacios: 'Espacios ',
     galeria: 'Galería',
     detalles: 'Detalles',
@@ -538,6 +810,12 @@ videos: {
     boton: 'Contáctanos'
   },
 //Pagina de Proyectos USA
+  terrenos:{
+  titulo: 'Terrenos para futuro desarrollo',
+  descripcion: 'Terrenos para futuro desarrollo en Cape Coral, FL',
+  ver_maps: 'Ver en Google Maps'
+
+  },
   proyectos_usa: {
   titulo: 'Proyectos U.S.A',
   titulo_2:'Oportunidades de Inversión en ',
@@ -545,96 +823,18 @@ videos: {
   descripcion: `Estamos en Cape Coral, Florida, a 160 millas de Miami. Esta ciudad es conocida como el "País de las Maravillas Costeras”, un verdadero paraíso con canales y ríos para quienes buscan una vida de plenitud y para la práctica de deportes náuticos.`,
   descripcion_2:' Inversión y valorización aseguradas.'
   },
-   proyectos_card_simple: {
+ proyectos_card_simple: {
     coral_titulo: 'Locales comerciales, chiquita BLVD, FL',
     coral_desc: '',
     casa_usa_1_title: 'Casa unifamiliar en venta',
-    casa_usa_1_desc: 'Nueva casa unifamiliar en venta · Lehigh Acres, FL',
-    casa_usa_2_title: 'Propiedad vendida',
-    casa_usa_2_desc: 'Casa unifamiliar vendida. Lehigh Acres, FL',
+    casa_usa_1_desc: 'Nueva casa unifamiliar en venta Cape Coral , FL',
+    casa_usa_2_title: 'Casa unifamiliar en venta',
+    casa_usa_2_desc: 'Casa unifamiliar en venta Cape Coral, FL',
+    terrenos_titulo: 'Terrenos para futuro desarrollo',
+    terrenos_desc: 'Terrenos para futuro desarrollo Cape Coral, FL',
     boton: 'Ver más',
     proximamente: 'Próximamente'
   },
-
-  // Traducciones para Casas de Lujo
-  casas_lujo: {
-    // Hero Section
-    hero_title: 'Casas de Lujo',
-    hero_subtitle: 'Exclusividad y elegancia en cada detalle',
-    hero_description: 'Descubre nuestras propiedades premium diseñadas para quienes buscan lo mejor en calidad y confort',
-    
-    // Características principales
-    caracteristicas_titulo: 'Exclusividad en Cada Detalle',
-    caracteristicas_subtitulo: 'Características Destacadas',
-    caracteristicas_descripcion: 'Nuestras casas de lujo combinan diseño arquitectónico de vanguardia con materiales premium y acabados de primera calidad.',
-    
-    // Características específicas
-    caracteristica_1: 'Diseño arquitectónico exclusivo',
-    caracteristica_2: 'Materiales premium importados',
-    caracteristica_3: 'Acabados de lujo certificados',
-    caracteristica_4: 'Tecnología inteligente integrada',
-    caracteristica_5: 'Espacios amplios y funcionales',
-    caracteristica_6: 'Seguridad 24/7 con vigilancia',
-    
-    // Sección de características con cards
-    caracteristicas_cards_titulo: 'Características de Nuestras Casas de Lujo',
-    caracteristicas_cards_subtitulo: 'Cada detalle pensado para tu comodidad y elegancia',
-    
-    // Cards de características
-    card_1_titulo: 'Diseño Exclusivo',
-    card_1_desc: 'Arquitectura moderna con líneas limpias y espacios que maximizan la funcionalidad y el confort.',
-    card_2_titulo: 'Materiales Premium',
-    card_2_desc: 'Utilizamos solo los mejores materiales importados y nacionales para garantizar durabilidad y elegancia.',
-    card_3_titulo: 'Tecnología Avanzada',
-    card_3_desc: 'Sistemas inteligentes integrados para control de iluminación, seguridad y climatización.',
-    card_4_titulo: 'Acabados de Lujo',
-    card_4_desc: 'Detalles cuidadosamente seleccionados que elevan cada espacio a un nivel superior de sofisticación.',
-    
-    // Sección de interiores
-    interiores_titulo: 'Interiores de Lujo',
-    interiores_subtitulo: 'Espacios que Inspiran',
-    interiores_descripcion: 'Cada rincón de nuestras casas de lujo está diseñado para crear ambientes únicos y memorables.',
-    
-    // Características de interiores
-    interior_1: 'Cocinas gourmet con islas centrales',
-    interior_2: 'Baños principales con jacuzzi y sauna',
-    interior_3: 'Closets walk-in con sistema organizacional',
-    interior_4: 'Sala de estar con doble altura',
-    interior_5: 'Terraza privada con vista panorámica',
-    interior_6: 'Sistema de audio ambiente integrado',
-    
-    // Experiencia
-    experiencia_titulo: 'Experiencia',
-    experiencia_subtitulo: 'Construyendo Sueños de Lujo',
-    experiencia_descripcion: 'Más de 17 años de experiencia en la construcción de propiedades exclusivas y de alta gama.',
-    
-    // Expertos
-    expertos_titulo: 'Nuestro Equipo de Expertos',
-    expertos_subtitulo: 'Profesionales Especializados en Lujo',
-    expertos_descripcion: 'Contamos con un equipo de expertos dedicados a hacer realidad tu visión de casa de lujo.',
-    
-    // CTA
-    cta_titulo: '¿Listo para vivir en el lujo?',
-    cta_subtitulo: 'Descubre tu próxima casa de ensueño',
-    cta_descripcion: 'Agenda una cita exclusiva y conoce nuestras propiedades premium.',
-    cta_boton: 'Agendar Cita Exclusiva',
-    
-    // Breadcrumb
-    breadcrumb_inicio: 'Inicio',
-    breadcrumb_casas_lujo: 'Casas de Lujo',
-    
-    // Slider
-    slider_slide1_title: 'Exclusividad y Elegancia',
-    slider_slide1_subtitle: 'Diseños únicos que reflejan tu estilo de vida',
-    slider_slide2_title: 'Materiales Premium',
-    slider_slide2_subtitle: 'Calidad superior en cada detalle constructivo',
-    slider_slide3_title: 'Tecnología Integrada',
-    slider_slide3_subtitle: 'Sistemas inteligentes para máxima comodidad',
-    slider_slide4_title: 'Espacios Amplios',
-    slider_slide4_subtitle: 'Distribución optimizada para el confort familiar',
-    slider_slide5_title: 'Acabados de Lujo',
-    slider_slide5_subtitle: 'Detalles que elevan cada ambiente',
-  },
 };
 
-export default es; 
+export default es;

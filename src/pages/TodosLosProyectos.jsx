@@ -17,11 +17,13 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import '../styles/TodosLosProyectos.css';
-import renderRincon from '../assets/colombia/rincon_colombia.webp';
-import renderSanMiguel from '../assets/colombia/dji_0014_colombia.webp';
+import renderRincon from '../assets/render_rincon.png';
+import renderSanMiguel from '../assets/render_san_miguel.png';
 import renderQuintas from '../assets/render_quintas.png';
+import valleSerenoAerea from '../assets/valle-sereno-aerea.webp';
 import { FaHome, FaBuilding, FaUsers, FaEnvelope } from 'react-icons/fa';
-
+import agentes from '../utils/expertos';
+import SliderImage from '../components/SliderImage';
 const TodosLosProyectos = () => {
   const { t } = useIdioma();
   const navigate = useNavigate();
@@ -29,10 +31,15 @@ const TodosLosProyectos = () => {
   const [filtroActivo, setFiltroActivo] = useState('todos');
   const [ubicacionFiltro, setUbicacionFiltro] = useState('todas');
   const [isLoading, setIsLoading] = useState(false);
-  const [showFilters, setShowFilters] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
   const [lastFilterChange, setLastFilterChange] = useState(null);
   const [activeSection, setActiveSection] = useState('inicio');
-
+  const [firstReady, setFirstReady] = useState(false);
+  const nombresDeseados = ['yulei','sofia','ludivia','lina'];
+   
+  const asesores = agentes.filter(({ clave }) =>
+  nombresDeseados.includes(clave)
+  );
   // Efecto para hacer scroll al inicio cuando se carga la página
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -48,16 +55,12 @@ const TodosLosProyectos = () => {
     // Aplicar filtros si vienen desde SearchFilters
     const filtrosDesdeSearch = location.state?.filtros;
     if (filtrosDesdeSearch) {
-      setIsLoading(true);
-      setTimeout(() => {
-        if (filtrosDesdeSearch.ubicacion) {
-          setUbicacionFiltro(filtrosDesdeSearch.ubicacion);
-        }
-        if (filtrosDesdeSearch.tipoProyecto) {
-          setFiltroActivo(filtrosDesdeSearch.tipoProyecto);
-        }
-        setIsLoading(false);
-      }, 300);
+      if (filtrosDesdeSearch.ubicacion) {
+        setUbicacionFiltro(filtrosDesdeSearch.ubicacion);
+      }
+      if (filtrosDesdeSearch.tipoProyecto) {
+        setFiltroActivo(filtrosDesdeSearch.tipoProyecto);
+      }
     }
   }, [location.state]);
 
@@ -80,23 +83,18 @@ const TodosLosProyectos = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Simular carga al cambiar filtros
+  // Cambiar filtros sin efectos de carga
   const handleFilterChange = (type, value) => {
-    setIsLoading(true);
-    setLastFilterChange(Date.now());
-    
-    setTimeout(() => {
-      if (type === 'tipo') {
-        setFiltroActivo(value);
-      } else {
-        setUbicacionFiltro(value);
-      }
-      setIsLoading(false);
-    }, 200);
+    if (type === 'tipo') {
+      setFiltroActivo(value);
+    } else {
+      setUbicacionFiltro(value);
+    }
   };
 
   // Obtener renders para el hero slider
   const renders = [
+    valleSerenoAerea,
     renderRincon,
     renderSanMiguel, 
     renderQuintas
@@ -113,14 +111,16 @@ const TodosLosProyectos = () => {
     { id: 'todos', label: t.todos_proyectos?.todos || 'Todos', count: proyectos.length },
     { id: 'condominio', label: t.proyectos.condominio, count: proyectos.filter(p => p.tipo === 'condominio').length },
     { id: 'urbanizacion', label: t.proyectos.urbanizacion, count: proyectos.filter(p => p.tipo === 'urbanizacion').length },
-    { id: 'locales', label: t.proyectos.locales, count: proyectos.filter(p => p.tipo === 'locales').length }
+    { id: 'locales', label: t.proyectos.locales, count: proyectos.filter(p => p.tipo === 'locales').length },
+    { id: 'casas', label: t.proyectos.casas, count: proyectos.filter(p => p.tipo === 'casas').length }
   ];
 
   const ubicaciones = [
     { id: 'todas', label: t.todos_proyectos?.todas_ubicaciones || 'Todas las ubicaciones', count: proyectos.length },
     { id: 'jamundi_colombia', label: t.proyectos.jamundi_colombia, count: proyectos.filter(p => p.ubicacion === 'jamundi_colombia').length },
-    { id: 'cope_coral', label: t.proyectos.cope_coral, count: proyectos.filter(p => p.ubicacion === 'cope_coral').length },
-    { id: 'san_jose', label: t.proyectos.san_jose, count: proyectos.filter(p => p.ubicacion === 'san_jose').length }
+    { id: 'rozo_palmira', label: t.proyectos.rozo_palmira, count: proyectos.filter(p => p.ubicacion === 'rozo_palmira').length },
+    { id: 'san_pedro', label: t.proyectos.san_pedro, count: proyectos.filter(p => p.ubicacion === 'san_pedro').length },
+    { id: 'cope_coral', label: t.proyectos.cope_coral, count: proyectos.filter(p => p.ubicacion === 'cope_coral').length }
   ];
 
   // Filtrar proyectos
@@ -131,11 +131,7 @@ const TodosLosProyectos = () => {
   });
 
   const isProyectoProximamente = (titulo) => {
-    return titulo === 'sanmiguel_titulo' || 
-          titulo === 'marbella_titulo' || 
-        
-           titulo === 'palmeras_title' ||
-            titulo === 'cana_title' ;
+    return ;
   };
 
   const handleSectionNavigation = (sectionId) => {
@@ -236,14 +232,13 @@ const TodosLosProyectos = () => {
         >
           {renders.map((render, idx) => (
             <SwiperSlide key={idx}>
-              <div
-                className="slide-bg"
-                style={{
-                  backgroundImage: `url(${render})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center 35%',
-                }}
-              >
+              <div className="slide-bg">
+                <SliderImage
+                  src={render}
+                  first={idx === 0}
+                  firstReady={firstReady}
+                  onFirstReady={() => setFirstReady(true)}
+                />
                 <div className="slide-overlay">
                   <div className="slide-content">
                     <h1 className="hero-title">
@@ -262,6 +257,7 @@ const TodosLosProyectos = () => {
           ))}
         </Swiper>
       </section>
+      
 
       <main className="todos-proyectos-main">
         {/* Header de la sección con toggle de filtros */}
@@ -307,12 +303,8 @@ const TodosLosProyectos = () => {
               <button 
                 className="limpiar-filtros-btn"
                 onClick={() => {
-                  setIsLoading(true);
-                  setTimeout(() => {
-                    setFiltroActivo('todos');
-                    setUbicacionFiltro('todas');
-                    setIsLoading(false);
-                  }, 200);
+                  setFiltroActivo('todos');
+                  setUbicacionFiltro('todas');
                 }}
                 aria-label="Limpiar todos los filtros"
               >
@@ -378,96 +370,81 @@ const TodosLosProyectos = () => {
           </div>
         </div>
 
-        {/* Grid de proyectos con estado de carga */}
+        {/* Grid de proyectos */}
         <section className="proyectos-grid-section">
-          {isLoading ? (
-            <div className="loading-grid">
-              {[1, 2, 3, 4, 5, 6].map(i => (
-                <div key={i} className="proyecto-card-skeleton">
-                  <div className="skeleton-img"></div>
-                  <div className="skeleton-content">
-                    <div className="skeleton-title"></div>
-                    <div className="skeleton-text"></div>
-                    <div className="skeleton-text short"></div>
-                    <div className="skeleton-button"></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="proyectos-grid">
-              {proyectosFiltrados.map((proy, idx) => (
-                <div 
-                  className="proyecto-card" 
-                  key={idx}
-                  style={{ animationDelay: `${idx * 0.1}s` }}
+          <div className="proyectos-grid">
+            {proyectosFiltrados.map((proy, idx) => (
+              <div 
+                className="proyecto-card" 
+                key={proy.titulo}
+                data-proyecto={proy.titulo}
+                style={{ animationDelay: `${idx * 0.1}s` }}
+              >
+                <span 
+                  className="proyecto-etiqueta" 
+                  style={{background: proy.etiquetaColor}}
                 >
-                  <span 
-                    className="proyecto-etiqueta" 
-                    style={{background: proy.etiquetaColor}}
-                  >
-                    {t.proyectos[proy.tipo]}
-                  </span>
-                  
-                  <div className="proyecto-img-wrap">
-                    <img 
-                      src={proy.imagen} 
-                      alt={t.proyectos[proy.titulo]} 
-                      className="proyecto-img"
-                      loading="lazy"
-                    />
-                    <div className="proyecto-overlay">
-                      <div className="proyecto-overlay-content">
-                        <span className="overlay-text">Ver detalles</span>
-                      </div>
+                  {t.proyectos[proy.tipo]}
+                </span>
+                
+                <div className="proyecto-img-wrap">
+                  <img 
+                    src={proy.imagen} 
+                    alt={t.proyectos[proy.titulo]} 
+                    className="proyecto-img"
+                    loading="lazy"
+                  />
+                  <div className="proyecto-overlay">
+                    <div className="proyecto-overlay-content">
+                      <span className="overlay-text">Ver detalles</span>
                     </div>
-                  </div>
-                  
-                  <div className="proyecto-info">
-                    <div className="proyecto-titulo-row">
-                      <span className="icono-circular-titulo">
-                        {iconosTipo[proy.icono] && React.createElement(iconosTipo[proy.icono], { 
-                          size: 32, 
-                          color: proy.iconoColor || '#222' 
-                        })}
-                      </span>
-                      <h3 className="proyecto-nombre">{t.proyectos[proy.titulo]}</h3>
-                    </div>
-                    
-                    <p className="proyecto-desc">{t.proyectos[proy.descripcion]}</p>
-                    
-                    <div className="proyecto-ubicacion">
-                      <span className="proyecto-ubicacion-icon">
-                        <MdLocationOn style={{ 
-                          color: '#ff6600', 
-                          fontSize: '1.2em', 
-                          marginRight: '0.2em', 
-                          verticalAlign: 'middle' 
-                        }} />
-                      </span>
-                      <span>{t.proyectos[proy.ubicacion]}</span>
-                    </div>
-                    
-                    <button
-                      className={`proyecto-btn ${isProyectoProximamente(proy.titulo) ? 'proximamente' : 'ver-mas'}`}
-                      onClick={() => handleProyectoNavigation(proy, navigate)}
-                      disabled={isProyectoProximamente(proy.titulo)}
-                      aria-label={isProyectoProximamente(proy.titulo) ? 'Proyecto próximamente disponible' : `Ver detalles de ${t.proyectos[proy.titulo]}`}
-                    >
-                      {isProyectoProximamente(proy.titulo) 
-                        ? t.proyectos.proximamente 
-                        : t.proyectos.boton || 'Ver más'
-                      }
-                    </button>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+                
+                <div className="proyecto-info">
+                  <div className="proyecto-titulo-row">
+                    <span className="icono-circular-titulo">
+                      {iconosTipo[proy.icono] && React.createElement(iconosTipo[proy.icono], { 
+                        size: 32, 
+                        color: proy.iconoColor || '#222' 
+                      })}
+                    </span>
+                    <h3 className="proyecto-nombre">{t.proyectos[proy.titulo]}</h3>
+                  </div>
+                  
+                  <p className="proyecto-desc">{t.proyectos[proy.descripcion]}</p>
+                  
+                  <div className="proyecto-ubicacion">
+                    <span className="proyecto-ubicacion-icon">
+                      <MdLocationOn style={{ 
+                        color: '#ff6600', 
+                        fontSize: '1.2em', 
+                        marginRight: '0.2em', 
+                        verticalAlign: 'middle' 
+                      }} />
+                    </span>
+                    <span>{t.proyectos[proy.ubicacion]}</span>
+                  </div>
+                  
+                  <button
+                    className={`proyecto-btn ${isProyectoProximamente(proy.titulo) ? 'proximamente' : 'ver-mas'}`}
+                    onClick={() => handleProyectoNavigation(proy, navigate)}
+                    disabled={isProyectoProximamente(proy.titulo)}
+                    aria-label={isProyectoProximamente(proy.titulo) ? 'Proyecto próximamente disponible' : `Ver detalles de ${t.proyectos[proy.titulo]}`}
+                  >
+                    {isProyectoProximamente(proy.titulo) 
+                      ? t.proyectos.proximamente 
+                      : t.proyectos.boton || 'Ver más'
+                    }
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Mensaje cuando no hay resultados */}
-        {!isLoading && proyectosFiltrados.length === 0 && (
+        {proyectosFiltrados.length === 0 && (
           <div className="sin-resultados">
             <div className="sin-resultados-icon">
               <MdSearch />
@@ -477,12 +454,8 @@ const TodosLosProyectos = () => {
             <button 
               className="limpiar-filtros-btn"
               onClick={() => {
-                setIsLoading(true);
-                setTimeout(() => {
-                  setFiltroActivo('todos');
-                  setUbicacionFiltro('todas');
-                  setIsLoading(false);
-                }, 200);
+                setFiltroActivo('todos');
+                setUbicacionFiltro('todas');
               }}
             >
               <MdClear />
@@ -493,7 +466,7 @@ const TodosLosProyectos = () => {
       </main>
 
       <div id="expertos" className="expertos-section-todos">
-        <Expertos />
+        <Expertos listaFiltrada={asesores} />
       </div>
       <ContactoCTA />
       <section id="contactanos" className="footer-section">
@@ -504,4 +477,4 @@ const TodosLosProyectos = () => {
   );
 };
 
-export default TodosLosProyectos; 
+export default TodosLosProyectos;

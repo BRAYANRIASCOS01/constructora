@@ -1,160 +1,434 @@
-/* === CONTENEDOR GENERAL === */
 .proyectos-marcha {
+  text-align: center;
+  margin: 0;
   width: 100%;
   max-width: 1200px;
-  margin: 0 auto;
-  
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.proyectos-grid-marcha {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-  width: 100%;
-}
-
-/* === TARJETA DE PROYECTO === */
-.proyecto-card-marcha {
-  position: relative;
-  background: #fff;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  box-shadow: 0 6px 30px rgba(255, 102, 0, 0.08);
-  transition: box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.proyecto-card-marcha:hover {
-  box-shadow: 0 8px 36px rgba(255, 102, 0, 0.12);
+.proyectos-titulo {
+  font-size: 2.7rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 0.3rem;
+  font-family: Georgia, serif;
 }
 
-/* Etiqueta */
-.contenedor-etiqueta {
+.proyectos-sub {
+  color: #444;
+  margin-bottom: 2.5rem;
+  font-size: 1.15rem;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.proyectos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+  justify-content: center;
+  align-items: stretch;
   width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 1rem;
+  max-width: 1200px;
 }
 
-.proyecto-etiqueta {
+.proyecto-ubicacion-marcha span{
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.proyecto-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 1px solid rgba(255, 102, 0, 0.1); /* se aplica primero */
+ 
+  border-top: 4px solid #ff6702;          /* sobrescribe solo left */
+  box-shadow: 0 6px 30px rgba(255, 102, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  padding: 1rem;
+}
+.contenedor-etiqueta-marcha{
+  
+   position: relative;
+   width: 100%;
+    display: flex;
+  justify-content: right;
+  align-items: center;
+}
+.proyecto-etiqueta-marcha{
+  
+   width: 150px;
+   border-radius: 30px;
+  padding: 0.4rem 0rem;
+}
+
+.proyecto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+ 
+  z-index: 1;
+}
+
+.proyecto-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(255, 102, 0, 0.15);
+  border-color: rgba(255, 102, 0, 0.2);
+}
+
+.proyecto-card .proyecto-etiqueta-marcha {
   background: linear-gradient(135deg, #ff6600 0%, #ff914d 100%);
   color: white;
-  font-weight: bold;
+  font-weight: 800;
   font-size: 0.85rem;
-  padding: 0.4em 1em;
-  border-radius: 25px;
+ 
   box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+  letter-spacing: 0.5px;
   text-transform: uppercase;
+  position: relative;
+  transition: all 0.3s ease;
 }
 
-/* Imagen */
-.proyecto-img-wrap-marcha {
+.proyecto-card:hover .proyecto-etiqueta-marcha {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(255, 102, 0, 0.4);
+}
+
+
+
+.proyecto-card .proyecto-img-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 102, 0, 0.1) 0%, 
+    rgba(255, 102, 0, 0.05) 50%, 
+    rgba(255, 102, 0, 0.15) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.proyecto-card:hover .proyecto-img-wrap::before {
+  opacity: 1;
+}
+
+
+.proyecto-card:hover .proyecto-img-marcha {
+  transform: scale(1.05);
+}
+
+.proyecto-card .proyecto-nombre {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.8rem;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.proyecto-card:hover .proyecto-nombre {
+  color: #ff6600;
+}
+
+
+
+.proyecto-card:hover .proyecto-desc-marcha {
+  color: #333;
+}
+
+
+.proyecto-card:hover .proyecto-ubicacion-marcha {
+  background: linear-gradient(135deg, #fff5f0 0%, #ffe8d6 100%);
+  border-color: rgba(255, 102, 0, 0.2);
+  color: #ff6600;
+  transform: translateY(-2px);
+}
+
+.proyecto-card .proyecto-ubicacion-icon {
+  transition: all 0.3s ease;
+}
+
+.proyecto-card:hover .proyecto-ubicacion-icon {
+  transform: scale(1.1);
+}
+
+.proyecto-card .ambito-btn {
+  background: linear-gradient(135deg, #ff6600 0%, #ff914d 100%);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.proyecto-card .ambito-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.proyecto-card .ambito-btn:hover::before {
+  left: 100%;
+}
+
+.proyecto-card .ambito-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
+  background: linear-gradient(135deg, #e65c00 0%, #ff6600 100%);
+}
+
+/* Badge "EN MARCHA" para proyectos en desarrollo */
+.proyecto-card::after {
+  display: none;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 2px 12px rgba(0, 123, 255, 0.5);
+  }
+  100% {
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+  }
+}
+
+.icono-circular {
+  position: absolute;
+  top: 0.7em;
+  right: 0.7em;
+  width: 90px;
+  height: 90px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.proyecto-img-wrap {
   width: 100%;
   display: flex;
+  align-items: center;
   justify-content: center;
-  margin-bottom: 1rem;
-  height: 300px;
-
+  position: relative;
+  padding: 0;
+  
+   height: 300px;
 }
 
 .proyecto-img-marcha {
-  width: 100%;
-  max-width: 300px;
-  height: auto;
-  object-fit: contain;
-  border-radius: 1rem;
-  transition: transform 0.3s ease;
+  height: 100%;
+  border-radius: 50px;
+  transition: transform 0.35s ease;
+ 
 }
 
-/* Información */
 .proyecto-info-marcha {
   width: 100%;
-  text-align: center;
-}
-
-.proyecto-titulo-row {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  margin-bottom: 0.8rem;
-}
-
-.icono-circular-titulo {
-  width: 44px;
-  height: 44px;
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.7em;
 }
 
 .proyecto-nombre {
-  font-size: 1.3rem;
+  font-size: 1.18rem;
   font-weight: bold;
+  margin-bottom: 0.5rem;
   color: #222;
   font-family: Georgia, serif;
 }
 
 .proyecto-desc-marcha {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   color: #444;
+ 
   font-family: 'Times New Roman', Times, serif;
-  margin-bottom: 1rem;
+  text-align: center;
   min-height: 50px;
 }
 
-/* Ubicación */
-.proyecto-ubicacion-marcha {
+.proyecto-ubicacion-marcha{
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 0.4em;
-  font-size: 0.9rem;
-  color: #ff6600;
+  font-size: 0.98rem;
+  color: #666;
   margin-bottom: 1.2rem;
-  background-color: #f0f0f0a8;
-  border-radius: 8px;
-  padding: 0.5rem 1rem;
   font-weight: 500;
+  text-align: center;
+  width: 60%;
+  background-color: #f0f0f0a8;
+  border-radius:30px ;
+  justify-content: center;
+  height: 40px;
+ 
 }
 
 .proyecto-ubicacion-icon {
   font-size: 1.2em;
 }
 
-/* === BOTÓN === */
+.proyecto-btn {
+  margin-top: 0.2rem;
+  min-width: 90px;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 2.5rem 0 2.5rem 0;
+  width: 100%;
+}
+
+.divider-line {
+  flex: 1;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #ff6600, transparent);
+}
+
+.divider-content {
+  display: flex;
+  align-items: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0 0.7em;
+  background: #fff;
+  border-radius: 2em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.divider-icon {
+  margin-right: 0.4em;
+  font-size: 1.2em;
+}
+
+.proyecto-titulo-row-marcha {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 100px;
+}
+
+.icono-circular-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  font-size: 1.7em;
+}
+
+@media (max-width: 768px) {
+  .proyectos-titulo {
+    font-size: 2rem;
+  }
+  
+  .proyectos-grid {
+    gap: 1.2rem;
+  }
+  .proyecto-card {
+    padding: 1.1rem 0.5rem 1.5rem 0.5rem;
+  }
+  
+  .section-divider {
+    gap: 0.5rem;
+    margin: 1.2rem 0 1.2rem 0;
+  }
+  .divider-content {
+    font-size: 1rem;
+    padding: 0 0.4em;
+  }
+
+}
+
+
 .button-container {
   position: relative;
   display: inline-block;
 }
 
-.ambito-btn {
+.tooltip-proximamente {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
   background: linear-gradient(135deg, #ff6600 0%, #ff914d 100%);
   color: white;
-  border: none;
-  padding: 0.8rem 2rem;
-  border-radius: 25px;
-  font-weight: bold;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  position: relative;
-  overflow: hidden;
-  pointer-events: auto;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+  z-index: 1000;
+  margin-bottom: 8px;
+  animation: tooltipFadeIn 0.3s ease;
 }
 
-.ambito-btn::before {
+.tooltip-proximamente::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #ff6600;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Botón deshabilitado para proyectos próximamente */
+.ambito-btn.proximamente {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%) !important;
+  color: #ffffff !important;
+  cursor: not-allowed !important;
+  opacity: 0.8;
+  position: relative;
+  overflow: hidden;
+}
+
+.ambito-btn.proximamente::before {
   content: '';
   position: absolute;
   top: 0;
@@ -163,81 +437,43 @@
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
   transition: left 0.5s ease;
-  pointer-events: none;
 }
 
-.ambito-btn:hover::before {
+.ambito-btn.proximamente:hover::before {
   left: 100%;
 }
 
-.ambito-btn.proximamente {
-  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
-  opacity: 0.8;
-  cursor: not-allowed;
-  pointer-events: none;
+.ambito-btn.proximamente:hover {
+  background: linear-gradient(135deg, #5a6268 0%, #343a40 100%) !important;
+  transform: none !important;
+  box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3) !important;
 }
 
-/* === TOOLTIP === */
-.tooltip-proximamente {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #ff6600 0%, #ff914d 100%);
-  color: white;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
-  z-index: 5;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+.ambito-btn.proximamente:active {
+  transform: none !important;
 }
 
-.tooltip-proximamente.visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* === RESPONSIVE === */
+/* Responsive para tooltip */
 @media (max-width: 768px) {
-  .proyectos-grid-marcha {
-    gap: 1.5rem;
-  }
-
-  .proyecto-card-marcha {
-    padding: 1.2rem;
-  }
-
-  .proyecto-nombre {
-    font-size: 1.15rem;
-  }
-
-  .proyecto-desc-marcha {
-    font-size: 0.9rem;
-  }
-
   .tooltip-proximamente {
     font-size: 0.8rem;
     padding: 6px 12px;
+    margin-bottom: 6px;
+  }
+  
+  .tooltip-proximamente::after {
+    border-width: 4px;
   }
 }
 
 @media (max-width: 480px) {
-  .proyecto-img-marcha {
-    max-width: 100%;
-  }
-
-  .proyecto-desc-marcha {
-    font-size: 0.85rem;
-  }
-
   .tooltip-proximamente {
     font-size: 0.75rem;
     padding: 5px 10px;
+    margin-bottom: 5px;
   }
-}
+} 
+
+
+
+ 

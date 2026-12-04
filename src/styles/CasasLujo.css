@@ -1,643 +1,719 @@
-/* Estilos para la página de Casas de Lujo */
+/* ========== CASAS DE LUJO - CSS ESPECÍFICO ========== */
 
-.casas-lujo-container {
-  min-height: 100vh;
-  background: #fff;
+/* Variables específicas para Casas de Lujo */
+:root {
+  --casas-lujo-primary: #ff6600;
+  --casas-lujo-primary-light: #ff914d;
+  --casas-lujo-secondary: #222;
+  --casas-lujo-text-muted: #666;
+  --casas-lujo-bg-light: #ffffff;
+  --casas-lujo-bg-gray: #f8f9fa;
+  --casas-lujo-border-light: #e0e0e0;
+  --casas-lujo-shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --casas-lujo-shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --casas-lujo-border-radius: 12px;
+  --casas-lujo-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Hero Slider Section */
-.hero-slider-section {
+/* ========== CONTENEDOR PRINCIPAL ========== */
+.casas-lujo-container {
+  min-height: 100vh;
+  background: var(--casas-lujo-bg-light);
+  overflow-x: hidden;
+}
+
+.casas-lujo-container-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+/* ========== HERO SECTION ========== */
+.casas-lujo-hero-section {
   position: relative;
-  height: 100vh;
-  min-height: 600px;
+  width: 100%;
+  min-height: 80vh;
+  background: linear-gradient(135deg, rgba(255, 102, 0, 0.1) 0%, rgba(255, 145, 77, 0.05) 100%);
+}
+
+.casas-lujo-hero-section .slider-container {
+  height: 100%;
+  min-height: 80vh;
+  width: 100%;
   overflow: hidden;
 }
 
-/* Estilos específicos para el slider de Casas de Lujo */
-.hero-slider-section .slider-container {
-  height: 100vh;
-  min-height: 600px;
-}
-
-.hero-slider-section .swiper-slide {
-  height: 100vh;
-  min-height: 600px;
-}
-
-.hero-slider-section .slide-image {
+.casas-lujo-hero-section .slider-container img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  display: block;
 }
 
-.hero-slider-section .slide-overlay {
-  background: linear-gradient(
-    135deg,
-    rgba(0, 0, 0, 0.4) 0%,
-    rgba(0, 0, 0, 0.2) 50%,
-    rgba(0, 0, 0, 0.6) 100%
-  );
+/* Responsive para el slider */
+@media (max-width: 768px) {
+  .casas-lujo-hero-section {
+    min-height: 60vh;
+  }
+  
+  .casas-lujo-hero-section .slider-container {
+    min-height: 60vh;
+  }
 }
 
-.hero-slider-section .slide-content {
-  max-width: 900px;
-  padding: 0 30px;
-  text-align: center;
+@media (max-width: 480px) {
+  .casas-lujo-hero-section {
+    min-height: 50vh;
+  }
+  
+  .casas-lujo-hero-section .slider-container {
+    min-height: 50vh;
+  }
 }
 
-.hero-slider-section .slide-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+/* ========== INFO SECTION ========== */
+.casas-lujo-info-section {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  background: var(--casas-lujo-bg-light);
+}
+
+/* Responsive para secciones */
+@media (max-width: 768px) {
+  .casas-lujo-info-section,
+  .casas-lujo-servicios-section,
+  .casas-lujo-galeria-section,
+  .casas-lujo-expertos-section {
+    padding: clamp(2rem, 6vw, 4rem) 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .casas-lujo-info-section,
+  .casas-lujo-servicios-section,
+  .casas-lujo-galeria-section,
+  .casas-lujo-expertos-section {
+    padding: clamp(1.5rem, 5vw, 3rem) 0;
+  }
+}
+
+.casas-lujo-info-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.casas-lujo-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.casas-lujo-info-title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: 700;
+  color: var(--casas-lujo-secondary);
   font-family: 'Georgia', serif;
-  color: #fff;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  margin-bottom: 16px;
+  margin: 0;
   line-height: 1.2;
 }
 
-.hero-slider-section .slide-subtitle {
-  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-  font-weight: 400;
-  color: #ff6600;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-  margin-bottom: 20px;
-  line-height: 1.3;
+.casas-lujo-info-description {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--casas-lujo-text-muted);
+  line-height: 1.7;
+  margin: 0;
 }
 
-.hero-slider-section .slide-description {
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  margin-bottom: 32px;
+.casas-lujo-info-image {
+  position: relative;
+  border-radius: var(--casas-lujo-border-radius);
+  overflow: hidden;
+  box-shadow: var(--casas-lujo-shadow-medium);
+  aspect-ratio: 4/3;
+  width: 100%;
+  max-width: 100%;
+}
+
+.casas-lujo-info-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: var(--casas-lujo-transition);
+  display: block;
+}
+
+.casas-lujo-info-image:hover img {
+  transform: scale(1.05);
+}
+
+/* ========== FEATURES ========== */
+.casas-lujo-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.casas-lujo-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--casas-lujo-border-light);
+  transition: var(--casas-lujo-transition);
+  box-shadow: var(--casas-lujo-shadow-soft);
+}
+
+.casas-lujo-feature-item:hover {
+  background: var(--casas-lujo-bg-gray);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-color: var(--casas-lujo-primary);
+}
+
+.casas-lujo-feature-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--casas-lujo-primary), var(--casas-lujo-primary-light));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+  transition: var(--casas-lujo-transition);
+  flex-shrink: 0;
+}
+
+.casas-lujo-feature-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.casas-lujo-feature-item:hover .casas-lujo-feature-icon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 25px rgba(255, 102, 0, 0.4);
+}
+
+.casas-lujo-feature-content h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 0.75rem 0;
+  font-family: 'Georgia', serif;
+}
+
+.casas-lujo-feature-content p {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
   line-height: 1.6;
-  color: #f0f0f0;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-  max-width: 700px;
+}
+
+/* ========== SECTION HEADERS ========== */
+.casas-lujo-section-header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  position: relative;
+  width: 100%;
+  max-width: 800px;
   margin-left: auto;
   margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.hero-slider-section .slide-cta {
-  background: linear-gradient(135deg, #ff6600 0%, #ff8533 100%);
-  color: white;
-  border: none;
-  padding: 16px 32px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
-  text-decoration: none;
-  display: inline-block;
+.casas-lujo-section-title {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--casas-lujo-secondary);
+  margin: 0 auto 1rem auto;
+  font-family: 'Georgia', serif;
+  position: relative;
+  text-align: center;
+  width: 100%;
+  display: block;
 }
 
-.hero-slider-section .slide-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
-  color: white;
-  text-decoration: none;
+.casas-lujo-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: var(--casas-lujo-primary);
+  border-radius: 2px;
 }
 
-/* Navegación del slider */
-.hero-slider-section .swiper-button-next,
-.hero-slider-section .swiper-button-prev {
-  color: #ff6600;
-  background: rgba(255, 255, 255, 0.9);
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  transition: all 0.3s ease;
+.casas-lujo-section-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--casas-lujo-text-muted);
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 400;
+  text-align: center;
+  width: 100%;
 }
 
-.hero-slider-section .swiper-button-next:hover,
-.hero-slider-section .swiper-button-prev:hover {
-  background: #ff6600;
-  color: white;
-  transform: scale(1.1);
+/* ========== SERVICIOS SECTION ========== */
+.casas-lujo-servicios-section {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  background: var(--casas-lujo-bg-light);
+  text-align: center;
 }
 
-.hero-slider-section .swiper-button-next::after,
-.hero-slider-section .swiper-button-prev::after {
-  font-size: 1.2rem;
-  font-weight: bold;
+.casas-lujo-servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5rem;
+  width: 100%;
+  margin-top: 3rem;
+  max-width: 1300px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
 }
 
-/* Paginación del slider */
-.hero-slider-section .swiper-pagination-bullet {
-  background: rgba(255, 255, 255, 0.7);
-  opacity: 0.7;
-  transition: all 0.3s ease;
-}
-
-.hero-slider-section .swiper-pagination-bullet-active {
-  background: #ff6600;
-  opacity: 1;
-  transform: scale(1.2);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Sección principal de características de lujo - PROMINENTE */
-.caracteristicas-lujo-section {
-  padding: 100px 0;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  color: #222;
+.casas-lujo-servicio-card {
+  background: white;
+  padding: 3rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: var(--casas-lujo-transition);
+  border: 1px solid var(--casas-lujo-border-light);
+  text-align: center;
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
   position: relative;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
-.caracteristicas-lujo-section::before {
+.casas-lujo-servicio-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  border-color: var(--casas-lujo-primary);
+}
+
+.casas-lujo-servicio-card::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(0,0,0,0.02)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-  opacity: 0.3;
+  height: 4px;
+  background: linear-gradient(135deg, var(--casas-lujo-primary), var(--casas-lujo-primary-light));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
 }
 
-.caracteristicas-lujo-header {
-  text-align: center;
-  margin-bottom: 80px;
-  position: relative;
-  z-index: 2;
+.casas-lujo-servicio-card:hover::before {
+  transform: scaleX(1);
 }
 
-.caracteristicas-lujo-header h2 {
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  font-weight: 700;
-  color: #222;
-  margin-bottom: 20px;
-  font-family: 'Georgia', serif;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.caracteristicas-lujo-header p {
-  font-size: 1.3rem;
-  color: #666;
-  max-width: 700px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
-
-.caracteristicas-lujo-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-  margin-top: 60px;
-  position: relative;
-  z-index: 2;
-}
-
-.caracteristicas-lujo-text h3 {
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: #222;
-  margin-bottom: 25px;
-  font-family: 'Georgia', serif;
-}
-
-.caracteristicas-lujo-text p {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: #666;
-  margin-bottom: 40px;
-}
-
-.lujo-features-prominent {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.lujo-features-prominent li {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  font-size: 1.2rem;
-  color: #444;
-  margin-bottom: 20px;
-  padding: 15px 0;
-  border-bottom: 1px solid rgba(255, 102, 0, 0.2);
-  transition: all 0.3s ease;
-}
-
-.lujo-features-prominent li:hover {
-  color: #222;
-  border-bottom-color: rgba(255, 102, 0, 0.4);
-  transform: translateX(10px);
-}
-
-.lujo-features-prominent li:last-child {
-  border-bottom: none;
-}
-
-.lujo-features-prominent li svg {
-  color: #ff6600;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
-}
-
-.caracteristicas-lujo-image {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
-  transform: perspective(1000px) rotateY(-5deg);
-  transition: all 0.5s ease;
-}
-
-.caracteristicas-lujo-image:hover {
-  transform: perspective(1000px) rotateY(0deg) scale(1.02);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-}
-
-.caracteristicas-lujo-optimized-image {
-  width: 100%;
-  height: 600px;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.5s ease;
-}
-
-.caracteristicas-lujo-image:hover .caracteristicas-lujo-optimized-image {
-  transform: scale(1.1);
-}
-
-/* Sección de características en cards - COMPLEMENTARIA */
-.caracteristicas-cards-section {
-  padding: 80px 0;
-  background: white;
-}
-
-.caracteristicas-cards-header {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.caracteristicas-cards-header h2 {
-  font-size: clamp(2rem, 3vw, 2.5rem);
-  font-weight: 700;
-  color: #222;
-  margin-bottom: 16px;
-  font-family: 'Georgia', serif;
-}
-
-.caracteristicas-cards-header p {
-  font-size: 1.2rem;
-  color: #666;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.caracteristicas-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 40px;
-  margin-top: 40px;
-}
-
-.caracteristica-card {
-  background: white;
-  padding: 40px 30px;
-  border-radius: 16px;
-  text-align: center;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-  border: 1px solid rgba(255, 102, 0, 0.1);
-}
-
-.caracteristica-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-}
-
-.caracteristica-icon {
+.casas-lujo-servicio-icon {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, rgba(255, 102, 0, 0.1) 0%, rgba(255, 102, 0, 0.05) 100%);
+  background: linear-gradient(135deg, var(--casas-lujo-primary), var(--casas-lujo-primary-light));
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 24px;
-  border: 2px solid rgba(255, 102, 0, 0.2);
+  margin: 0 auto 1.5rem;
+  color: white;
+  font-size: 2rem;
+  transition: var(--casas-lujo-transition);
+  flex-shrink: 0;
+  box-shadow: 0 8px 25px rgba(255, 102, 0, 0.3);
+  position: relative;
+  z-index: 1;
+  order: 1;
 }
 
-.caracteristica-card h3 {
-  font-size: 1.4rem;
+.casas-lujo-servicio-icon svg {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.casas-lujo-servicio-card:hover .casas-lujo-servicio-icon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 12px 35px rgba(255, 102, 0, 0.4);
+}
+
+.casas-lujo-servicio-card h3 {
+  font-size: 1.3rem;
   font-weight: 700;
-  color: #222;
-  margin-bottom: 16px;
+  color: #333;
+  margin: 0 0 1rem 0;
   font-family: 'Georgia', serif;
-}
-
-.caracteristica-card p {
-  color: #666;
-  line-height: 1.6;
-  font-size: 1rem;
-}
-
-/* Sección de interiores de lujo */
-.interiores-lujo-section {
-  padding: 100px 0;
-  background: white;
+  flex-shrink: 0;
   position: relative;
-}
-
-.interiores-lujo-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-
-.interiores-lujo-image {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-  transform: perspective(1000px) rotateY(5deg);
-  transition: all 0.5s ease;
-}
-
-.interiores-lujo-image:hover {
-  transform: perspective(1000px) rotateY(0deg) scale(1.02);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
-}
-
-.interiores-lujo-optimized-image {
+  z-index: 1;
+  order: 2;
   width: 100%;
-  height: 600px;
+}
+
+.casas-lujo-servicio-card p {
+  color: #666;
+  line-height: 1.7;
+  margin: 0;
+  font-size: 0.95rem;
+  flex-grow: 1;
+  display: flex;
+  align-items: flex-start;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  order: 3;
+  width: 100%;
+  justify-content: center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* ========== GALERÍA SECTION ========== */
+.casas-lujo-galeria-section {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  background: var(--casas-lujo-bg-gray);
+}
+
+.casas-lujo-galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  width: 100%;
+  margin-top: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.casas-lujo-galeria-item {
+  position: relative;
+  border-radius: var(--casas-lujo-border-radius);
+  overflow: hidden;
+  box-shadow: var(--casas-lujo-shadow-soft);
+  transition: var(--casas-lujo-transition);
+  aspect-ratio: 4/3;
+  width: 100%;
+  max-width: 100%;
+}
+
+.casas-lujo-galeria-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--casas-lujo-shadow-medium);
+}
+
+.casas-lujo-galeria-item img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.5s ease;
+  transition: var(--casas-lujo-transition);
+  display: block;
 }
 
-.interiores-lujo-image:hover .interiores-lujo-optimized-image {
+.casas-lujo-galeria-item:hover img {
   transform: scale(1.1);
 }
 
-.interiores-lujo-text {
-  padding-left: 20px;
+/* ========== EXPERTOS SECTION ========== */
+.casas-lujo-expertos-section {
+  background: var(--casas-lujo-bg-gray);
+  padding: clamp(3rem, 8vw, 6rem) 0;
 }
 
-.interiores-lujo-text h2 {
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  font-weight: 700;
-  color: #222;
-  margin-bottom: 25px;
-  font-family: 'Georgia', serif;
-}
-
-.interiores-lujo-text p {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: #666;
-  margin-bottom: 40px;
-}
-
-.interiores-lujo-text h3 {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #222;
-  margin-bottom: 25px;
-  font-family: 'Georgia', serif;
-}
-
-.interiores-features {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.interiores-features li {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  font-size: 1.2rem;
-  color: #444;
-  margin-bottom: 20px;
-  padding: 15px 0;
-  border-bottom: 1px solid rgba(255, 102, 0, 0.2);
-  transition: all 0.3s ease;
-}
-
-.interiores-features li:hover {
-  color: #222;
-  border-bottom-color: rgba(255, 102, 0, 0.4);
-  transform: translateX(10px);
-}
-
-.interiores-features li:last-child {
-  border-bottom: none;
-}
-
-.interiores-features li svg {
-  color: #ff6600;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
-}
-
-/* Sección de experiencia */
-.experiencia-section {
-  padding: 80px 0;
-  background: linear-gradient(135deg, #222 0%, #333 100%);
-  color: white;
-}
-
-.experiencia-content {
-  text-align: center;
-}
-
-.experiencia-text h2 {
-  font-size: clamp(2rem, 3vw, 2.5rem);
-  font-weight: 700;
-  margin-bottom: 24px;
-  font-family: 'Georgia', serif;
-  color: #ff6600;
-}
-
-.experiencia-text p {
-  font-size: 1.2rem;
-  line-height: 1.6;
-  margin-bottom: 40px;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-  color: #f0f0f0;
-}
-
-.experiencia-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 40px;
-  margin-top: 40px;
-}
-
-.stat {
-  text-align: center;
-}
-
-.stat-number {
-  display: block;
-  font-size: clamp(2.5rem, 4vw, 3rem);
-  font-weight: 700;
-  color: #ff6600;
-  margin-bottom: 8px;
-  font-family: 'Georgia', serif;
-}
-
-.stat-label {
-  font-size: 1rem;
-  color: #ccc;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-/* Sección de expertos - Estilos eliminados para evitar conflictos con ExpertosSection */
-
-/* Sección de expertos - Estilos específicos para Casas de Lujo */
-.section-expertos {
-  padding: 80px 0;
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  background: #ffffff;
-}
-
-.section-container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  position: relative;
-}
-
-/* Footer section */
+/* ========== FOOTER SECTION ========== */
 .footer-section {
-  background: #222;
+  width: 100%;
+  background: var(--casas-lujo-primary);
+  margin: 0;
+  padding: 0;
 }
 
-/* Responsive Design */
+.footer-section .footer {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 3rem 0 1.5rem 0;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Desktop grande */
+@media (min-width: 1200px) {
+  .casas-lujo-container-inner {
+    max-width: 1400px;
+  }
+  
+  .casas-lujo-info-content {
+    gap: 6rem;
+  }
+  
+  .casas-lujo-servicios-grid {
+    gap: 6rem;
+  }
+}
+
+/* Tablet y dispositivos medianos */
+@media (max-width: 1024px) {
+  .casas-lujo-info-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3rem;
+  }
+  
+  .casas-lujo-info-image {
+    order: -1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .casas-lujo-feature-item {
+    text-align: left;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .casas-lujo-servicios-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 800px;
+    padding: 0 1rem;
+  }
+  
+  .casas-lujo-galeria-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Tablet pequeña */
 @media (max-width: 768px) {
-  .hero-section {
-    height: 70vh;
-    min-height: 500px;
+  .casas-lujo-container-inner {
+    padding: 0 1.5rem;
   }
   
-  .caracteristicas-lujo-content {
+  .casas-lujo-info-content {
+    gap: 2.5rem;
+  }
+  
+  .casas-lujo-info-title {
+    font-size: clamp(1.8rem, 5vw, 2.2rem);
+  }
+  
+  .casas-lujo-info-description {
+    font-size: 1rem;
+  }
+  
+  .casas-lujo-feature-item {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  
+  .casas-lujo-feature-icon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .casas-lujo-feature-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .casas-lujo-servicios-grid {
     grid-template-columns: 1fr;
-    gap: 50px;
+    max-width: 500px;
+    gap: 2rem;
+    padding: 0 0.5rem;
   }
   
-  .caracteristicas-lujo-optimized-image {
-    height: 400px;
+  .casas-lujo-servicio-card {
+    padding: 2rem 1.5rem;
+    min-height: 280px;
+    width: 100%;
+    justify-content: space-between;
   }
   
-  .caracteristicas-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
+  .casas-lujo-servicio-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 1.6rem;
   }
   
-  .interiores-lujo-content {
-    grid-template-columns: 1fr;
-    gap: 50px;
+  .casas-lujo-servicio-icon svg {
+    width: 28px;
+    height: 28px;
   }
   
-  .interiores-lujo-optimized-image {
-    height: 400px;
-  }
-  
-  .experiencia-stats {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  
-  .caracteristica-card {
-    margin: 0 10px;
-  }
-  
-  .hero-text {
-    padding: 0 15px;
-  }
-  
-  .container {
-    padding: 0 15px;
+  .casas-lujo-galeria-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
 }
 
+/* Móviles grandes */
 @media (max-width: 480px) {
-  .hero-section {
-    height: 60vh;
-    min-height: 400px;
+  .casas-lujo-container-inner {
+    padding: 0 1rem;
   }
   
-  .caracteristicas-lujo-optimized-image {
-    height: 300px;
+  .casas-lujo-info-content {
+    gap: 2rem;
   }
   
-  .caracteristicas-lujo-text h3 {
-    font-size: 1.8rem;
+  .casas-lujo-info-title {
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
   }
   
-  .lujo-features-prominent li {
+  .casas-lujo-info-description {
+    font-size: 0.9rem;
+  }
+  
+  .casas-lujo-feature-item {
+    padding: 1.2rem;
+    gap: 0.75rem;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .casas-lujo-feature-icon {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .casas-lujo-feature-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .casas-lujo-feature-content h4 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .casas-lujo-feature-content p {
+    font-size: 0.85rem;
+  }
+  
+  .casas-lujo-servicios-grid {
+    max-width: 100%;
+    gap: 1.5rem;
+    padding: 0;
+  }
+  
+  .casas-lujo-servicio-card {
+    padding: 1.5rem 1rem;
+    width: 100%;
+    min-height: 260px;
+    justify-content: space-between;
+  }
+  
+  .casas-lujo-servicio-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.4rem;
+  }
+  
+  .casas-lujo-servicio-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .casas-lujo-servicio-card h3 {
     font-size: 1.1rem;
   }
   
-  .caracteristica-card {
-    padding: 30px 20px;
+  .casas-lujo-servicio-card p {
+    font-size: 0.85rem;
   }
   
-  .interiores-lujo-optimized-image {
-    height: 300px;
+  .casas-lujo-galeria-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
   
-  .interiores-lujo-text h2 {
-    font-size: 2rem;
+  .casas-lujo-galeria-item {
+    aspect-ratio: 4/3;
   }
-  
-  .interiores-features li {
-    font-size: 1.1rem;
-  }
-  
-
-  
-  .experiencia-section {
-    padding: 60px 0;
-  }
-  
-  .caracteristicas-lujo-section,
-  .caracteristicas-cards-section,
-  .interiores-lujo-section {
-    padding: 60px 0;
-  }
-  
-
 }
 
-/* Animaciones */
-@keyframes fadeInUp {
+/* Móviles pequeños */
+@media (max-width: 375px) {
+  .casas-lujo-container-inner {
+    padding: 0 0.8rem;
+  }
+  
+  .casas-lujo-info-title {
+    font-size: 1.6rem;
+  }
+  
+  .casas-lujo-info-description {
+    font-size: 0.85rem;
+  }
+  
+  .casas-lujo-feature-item {
+    padding: 1rem;
+  }
+  
+  .casas-lujo-feature-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .casas-lujo-feature-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .casas-lujo-servicios-grid {
+    gap: 1rem;
+    padding: 0;
+  }
+  
+  .casas-lujo-servicio-card {
+    padding: 1.2rem 0.8rem;
+    min-height: 240px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .casas-lujo-servicio-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+  
+  .casas-lujo-servicio-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .casas-lujo-servicio-card h3 {
+    font-size: 1rem;
+  }
+  
+  .casas-lujo-servicio-card p {
+    font-size: 0.8rem;
+  }
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes casasLujoFadeInUp {
   from {
     opacity: 0;
     transform: translateY(30px);
@@ -648,51 +724,294 @@
   }
 }
 
-.caracteristica-card,
-.caracteristicas-lujo-image,
-.interiores-lujo-image {
-  animation: fadeInUp 0.6s ease-out;
+.casas-lujo-servicio-card,
+.casas-lujo-galeria-item {
+  animation: casasLujoFadeInUp 0.6s ease-out;
 }
 
-.caracteristica-card:nth-child(2) {
-  animation-delay: 0.1s;
-}
-
-.caracteristica-card:nth-child(3) {
-  animation-delay: 0.2s;
-}
-
-.caracteristica-card:nth-child(4) {
-  animation-delay: 0.3s;
-}
-
-/* Optimizaciones de rendimiento */
-.hero-image,
-.caracteristicas-lujo-optimized-image,
-.interiores-lujo-optimized-image {
-  will-change: transform;
-}
-
-.caracteristica-card,
-.caracteristicas-lujo-image,
-.interiores-lujo-image {
-  will-change: transform;
-}
-
-/* Estados de carga */
-.hero-image.loading,
-.caracteristicas-lujo-optimized-image.loading,
-.interiores-lujo-optimized-image.loading {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-}
-
-@keyframes loading {
-  0% {
-    background-position: 200% 0;
+/* ========== ACCESSIBILITY ========== */
+@media (prefers-reduced-motion: reduce) {
+  .casas-lujo-info-image img,
+  .casas-lujo-galeria-item img,
+  .casas-lujo-servicio-icon {
+    transition: none;
   }
-  100% {
-    background-position: -200% 0;
+  
+  .casas-lujo-servicio-card:hover,
+  .casas-lujo-galeria-item:hover {
+    transform: none;
+  }
+}
+
+/* ========== ZIGZAG LAYOUT ========== */
+.casas-lujo-zigzag-container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 10vw, 8rem);
+  margin-top: clamp(3rem, 8vw, 5rem);
+}
+
+.casas-lujo-zigzag-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 5rem);
+  align-items: center;
+  min-height: 500px;
+  position: relative;
+}
+
+.casas-lujo-zigzag-item.reverse {
+  grid-template-areas: "image content";
+}
+
+.casas-lujo-zigzag-item:not(.reverse) {
+  grid-template-areas: "content image";
+}
+
+/* Asegurar que las áreas funcionen correctamente */
+
+
+.casas-lujo-zigzag-content {
+  grid-area: content;
+  padding: clamp(2rem, 5vw, 4rem);
+  position: relative;
+}
+
+.casas-lujo-zigzag-image {
+  grid-area: image;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--casas-lujo-border-radius);
+  box-shadow: var(--casas-lujo-shadow-medium);
+  height: 100%;
+  min-height: 400px;
+  transform: perspective(1000px) rotateY(-5deg);
+  transition: var(--casas-lujo-transition);
+}
+
+.casas-lujo-zigzag-content {
+  grid-area: content;
+  padding: clamp(2rem, 5vw, 4rem);
+  position: relative;
+}
+
+.casas-lujo-zigzag-number {
+  display: none;
+}
+
+.casas-lujo-zigzag-content h3 {
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 700;
+  color: var(--casas-lujo-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  position: relative;
+  z-index: 1;
+}
+
+.casas-lujo-zigzag-content p {
+  font-size: clamp(1.1rem, 2.8vw, 1.3rem);
+  line-height: 1.7;
+  color: var(--casas-lujo-text-muted);
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.casas-lujo-zigzag-features {
+  display: none;
+}
+
+.casas-lujo-zigzag-feature {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+
+.casas-lujo-zigzag-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--casas-lujo-primary);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.casas-lujo-zigzag-feature span:last-child {
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  color: var(--casas-lujo-secondary);
+  font-weight: 500;
+}
+
+.casas-lujo-zigzag-image {
+  grid-area: image;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--casas-lujo-border-radius);
+  box-shadow: var(--casas-lujo-shadow-medium);
+  height: 100%;
+  min-height: 400px;
+  transition: var(--casas-lujo-transition);
+}
+
+/* Solo aplicar transformación 3D en pantallas grandes */
+@media (min-width: 1025px) {
+  .casas-lujo-zigzag-image {
+    transform: perspective(1000px) rotateY(-5deg);
+  }
+  
+  .casas-lujo-zigzag-image:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.02);
+  }
+}
+
+/* En pantallas más pequeñas, usar transformación simple */
+@media (max-width: 1024px) {
+  .casas-lujo-zigzag-image:hover {
+    transform: scale(1.02);
+  }
+}
+
+.casas-lujo-zigzag-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: var(--casas-lujo-transition);
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.casas-lujo-zigzag-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 102, 0, 0.1) 0%, transparent 50%);
+  z-index: 1;
+  opacity: 0;
+  transition: var(--casas-lujo-transition);
+}
+
+.casas-lujo-zigzag-image:hover::before {
+  opacity: 1;
+}
+
+/* Responsive para zigzag */
+@media (max-width: 1024px) {
+  .casas-lujo-zigzag-container {
+    gap: clamp(3rem, 8vw, 6rem);
+  }
+  
+  .casas-lujo-zigzag-item {
+    grid-template-columns: 1fr;
+    grid-template-areas: "image" "content";
+    gap: clamp(2rem, 5vw, 3rem);
+    min-height: auto;
+  }
+  
+  /* Forzar que todas las imágenes aparezcan arriba en responsive */
+  .casas-lujo-zigzag-item.reverse,
+  .casas-lujo-zigzag-item:not(.reverse) {
+    grid-template-areas: "image" "content";
+  }
+  
+  .casas-lujo-zigzag-image {
+    min-height: 300px;
+    aspect-ratio: 4/3;
+  }
+  
+  .casas-lujo-zigzag-image:hover {
+    transform: scale(1.02);
+  }
+  
+  .casas-lujo-zigzag-image img {
+    object-fit: cover;
+    object-position: center;
+  }
+  
+  .casas-lujo-zigzag-number {
+    top: -0.5rem;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .casas-lujo-zigzag-container {
+    gap: clamp(2.5rem, 7vw, 5rem);
+  }
+  
+  .casas-lujo-zigzag-content {
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  
+  .casas-lujo-zigzag-content h3 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  
+  .casas-lujo-zigzag-content p {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+  }
+  
+  .casas-lujo-zigzag-feature span:last-child {
+    font-size: clamp(0.9rem, 2.2vw, 1rem);
+  }
+  
+  .casas-lujo-zigzag-image {
+    min-height: 250px;
+    aspect-ratio: 16/9;
+  }
+  
+  .casas-lujo-zigzag-image img {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .casas-lujo-zigzag-container {
+    gap: clamp(2rem, 6vw, 4rem);
+  }
+  
+  .casas-lujo-zigzag-content {
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+  
+  .casas-lujo-zigzag-content h3 {
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+  }
+  
+  .casas-lujo-zigzag-content p {
+    font-size: clamp(0.95rem, 2.3vw, 1.1rem);
+  }
+  
+  .casas-lujo-zigzag-feature span:last-child {
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+  }
+  
+  .casas-lujo-zigzag-image {
+    min-height: 200px;
+    aspect-ratio: 3/2;
+  }
+  
+  .casas-lujo-zigzag-image img {
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .casas-lujo-zigzag-number {
+    top: -0.25rem;
+    font-size: clamp(2rem, 5vw, 3rem);
   }
 } 

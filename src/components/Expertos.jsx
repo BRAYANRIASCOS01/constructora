@@ -21,20 +21,27 @@ const Expertos = ({ listaFiltrada = null }) => {
               src={asesor.imagen}
               alt={t.expertos[asesor.clave] || asesor.clave}
               className="experto-img"
+              loading="lazy"
+              decoding="async"
             />
             <div className="experto-info">
               <div className="experto-nombre">
                 {asesor.nombre}
               </div>
               <div className="experto-cargo">
-                {t.expertos[asesor.especialidadClave] || asesor.especialidadClave}
+                {asesor.cargo || t.expertos[asesor.especialidadClave] || asesor.especialidadClave}
               </div>
               <div className="experto-desc">
-                {t.expertos.atencion} {asesor.telefono}
+                {t.expertos?.atencion || 'Atención directa:'} 
               </div>
-               <div className="experto-tel">
-                {expertos.telefono}
+              <div className="experto-tel">
+                {asesor.telefono}
               </div>
+              {asesor.telefono2 && (
+                <div className="experto-tel">
+                  {asesor.telefono2}
+                </div>
+              )}
             </div>
           </div>
         ))}

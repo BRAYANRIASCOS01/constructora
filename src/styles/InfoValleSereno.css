@@ -1,0 +1,9 @@
+.valle-sereno-portada .slider-swiper-slider,
+.valle-sereno-portada .slider-bg-slider {
+  height: clamp(24rem, 65vh, 36rem);
+}
+
+.info-valle-sereno .detalle-proyecto .logo-proyecto img {
+  aspect-ratio: 15 / 8;
+  object-fit: cover;
+}

@@ -54,7 +54,11 @@
 
 /* ========== Logo ========== */
 .header__logo {
-  height: 80px;
+  display: block;
+  height: 38px;
+  width: auto;
+  flex-shrink: 0;
+  object-fit: contain;
   cursor: pointer;
   transition: transform 0.3s ease;
 }
@@ -233,7 +237,7 @@
   }
 
   .header__logo {
-    height: 60px;
+    height: 32px;
     order: 2;
   }
 
@@ -308,7 +312,7 @@
   }
 
   .nav-items li a:hover {
-   
+    background: #ff6600;
     color: white;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
@@ -349,7 +353,7 @@
   }
 
   .header__logo {
-    height: 60px;
+    height: 28px;
   }
 
   .header__lang-select select {
@@ -398,7 +402,7 @@
   }
 
   .header__logo {
-    height: 30px;
+    height: 26px;
   }
 
   .header__lang-select select {

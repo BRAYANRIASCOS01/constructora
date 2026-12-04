@@ -1,13 +1,15 @@
-import lina from '../assets/expertos/LINA.webp';
-import ludi from '../assets/expertos/LUDI.webp';
-import sofia from '../assets/expertos/SOFIA.webp';
+import lina from '../assets/expertos/linaR.webp';
+import ludi from '../assets/expertos/ludiR.webp';
+import sofia from '../assets/expertos/sofiaR.webp';
+import yulei from '../assets/expertos/yuleiV.webp';
+import wiliam from '../assets/expertos/wiliam.webp';
 const expertos = [
   {
     clave: 'sofia',
     nombre:'Sofía Saavedra',
     especialidadClave: 'dirComercialCYL',
     atencion:'atencion',
-    telefono:'3234708860',
+    telefono:'+57 3234708860',
     imagen: sofia
   },
   {
@@ -15,7 +17,7 @@ const expertos = [
     nombre:'Ludivia Guapacha',
     especialidadClave: 'ejecComQuintas',
     atencion:'atencion',
-    telefono:'3332488488',
+    telefono:'+57 3332488488',
     imagen: ludi
   },
   {
@@ -23,9 +25,27 @@ const expertos = [
     nombre:'Lina Encizo',
     especialidadClave: 'ejecComSanMiguel',
     atencion:'atencion',
-    telefono:'3244414141',
+    telefono:'+57 3244414141',
     imagen: lina
+  },
+   {
+    clave: 'yulei',
+    nombre:'Yuley Vásquez',
+    especialidadClave: '',
+    atencion:'atencion',
+    telefono:'+1(239)291-2018',
+    imagen: yulei
+  },
+    {
+    clave: 'wiliam',
+    nombre:'Freddy William Benavides',
+    especialidadClave: '',
+    atencion:'atencion',
+    telefono:'+1 (786) 819-9976',
+    telefono2:'+57 316 6912324',
+    imagen: wiliam
   }
+  
 ];
 
 export default expertos; 

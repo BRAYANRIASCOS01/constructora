@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import logo from "../assets/CYL_SAS_LLC.webp";
+import logoNavbar from "../assets/logo_CYL_navbar.png";
+import logoNavbar3x from "../assets/logo_CYL_navbar_3x.png";
 import "../styles/Header.css";
 import { flags, languages } from "../utils/idiomas";
 import { useIdioma } from "../context/IdiomaContext";
@@ -195,8 +196,11 @@ const Header = ({
         </button>
 
         <img
-          src={logo}
-          alt="Logo Constructora"
+          src={logoNavbar}
+          srcSet={`${logoNavbar} 1x, ${logoNavbar3x} 2x`}
+          alt="Constructora Casas & Lotes S.A.S. - L.L.C."
+          width={77}
+          height={38}
           className={`header__logo ${menuAbierto ? "hidden" : ""}`}
           onClick={handleLogoClick}
         />
