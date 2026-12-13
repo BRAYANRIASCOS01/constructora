@@ -1,12 +1,21 @@
-:root {
+.mapeo-preview-page {
+  margin: 0;
   background: #f5f2e9;
+}
+
+.mapeo-preview,
+.panorama-demo {
   color: #192f29;
   font: 15px/1.5 system-ui, sans-serif;
 }
 
-* { box-sizing: border-box; }
+.mapeo-preview *,
+.panorama-demo * { box-sizing: border-box; }
 
-body { margin: 0; }
+.mapeo-preview--embedded {
+  scroll-margin-top: 100px;
+  background: #f5f2e9;
+}
 
 .mapeo-preview {
   max-width: 1150px;
@@ -25,6 +34,11 @@ body { margin: 0; }
 .mapeo-preview__header h1 {
   margin: 9px 0;
   font: 400 clamp(38px, 5vw, 60px)/1 Georgia, serif;
+}
+
+.mapeo-preview__header h2 {
+  margin: 0;
+  font: 400 clamp(32px, 5vw, 48px)/1.1 Georgia, serif;
 }
 
 .mapeo-preview__header p { margin: 0; }
