@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useIdioma } from '../../src/context/IdiomaContext';
 import MapaInteractivo from '../../src/features/mapeo/MapaInteractivo';
 import photo from './foto-aerea.jpg';
@@ -18,6 +18,7 @@ const zones = [
 const texts = {
   es: {
     pageTitle: 'Valle Sereno | Mapa preliminar',
+    embeddedTitle: 'Mapa interactivo de Valle Sereno',
     explorer: 'Explorador del terreno',
     language: 'Idioma',
     status: 'Vista preliminar',
@@ -84,6 +85,7 @@ const texts = {
   },
   en: {
     pageTitle: 'Valle Sereno | Preliminary map',
+    embeddedTitle: 'Valle Sereno interactive map',
     explorer: 'Land explorer',
     language: 'Language',
     status: 'Preliminary view',
@@ -150,10 +152,12 @@ const texts = {
   },
 };
 
-export default function ValleSerenoPreview() {
+export default function ValleSerenoPreview({ embedded = false }) {
   const { idioma, setIdioma } = useIdioma();
   const copy = texts[idioma];
   const [panoramaOpen, setPanoramaOpen] = useState(false);
+  const mapSection = useRef(null);
+  const Container = embedded ? 'section' : 'main';
   const layers = [
     {
       ...copy.lots,
@@ -173,28 +177,47 @@ export default function ValleSerenoPreview() {
   ];
 
   useEffect(() => {
-    document.documentElement.lang = idioma;
-    document.title = copy.pageTitle;
-  }, [idioma, copy.pageTitle]);
+    if (!embedded) {
+      document.documentElement.lang = idioma;
+      document.title = copy.pageTitle;
+    }
+  }, [idioma, copy.pageTitle, embedded]);
+
+  useEffect(() => {
+    if (embedded && window.location.hash === '#mapa-interactivo') {
+      mapSection.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [embedded]);
 
   return (
-    <main className="mapeo-preview">
+    <Container
+      ref={mapSection}
+      className={embedded ? 'mapeo-preview mapeo-preview--embedded' : 'mapeo-preview'}
+      id={embedded ? 'mapa-interactivo' : undefined}
+      aria-labelledby={embedded ? 'mapa-interactivo-titulo' : undefined}
+    >
       <header className="mapeo-preview__header">
-        <div>
-          <p className="mapeo-preview__context">Casas &amp; Lotes · {copy.explorer}</p>
-          <h1>Valle Sereno</h1>
-          <p>Jamundí, Valle del Cauca</p>
-        </div>
+        {embedded ? (
+          <h2 id="mapa-interactivo-titulo">{copy.embeddedTitle}</h2>
+        ) : (
+          <div>
+            <p className="mapeo-preview__context">Casas &amp; Lotes · {copy.explorer}</p>
+            <h1>Valle Sereno</h1>
+            <p>Jamundí, Valle del Cauca</p>
+          </div>
+        )}
         <div className="mapeo-preview__options">
           <span>{copy.status}</span>
-          <div className="mapeo-preview__language" role="group" aria-label={copy.language}>
-            <button type="button" lang="es" aria-pressed={idioma === 'es'} onClick={() => setIdioma('es')}>
-              Español
-            </button>
-            <button type="button" lang="en" aria-pressed={idioma === 'en'} onClick={() => setIdioma('en')}>
-              English
-            </button>
-          </div>
+          {!embedded && (
+            <div className="mapeo-preview__language" role="group" aria-label={copy.language}>
+              <button type="button" lang="es" aria-pressed={idioma === 'es'} onClick={() => setIdioma('es')}>
+                Español
+              </button>
+              <button type="button" lang="en" aria-pressed={idioma === 'en'} onClick={() => setIdioma('en')}>
+                English
+              </button>
+            </div>
+          )}
         </div>
       </header>
 
@@ -202,6 +225,6 @@ export default function ValleSerenoPreview() {
       {panoramaOpen && (
         <PanoramaDePrueba copy={copy.panorama} onDismiss={() => setPanoramaOpen(false)} />
       )}
-    </main>
+    </Container>
   );
 }
