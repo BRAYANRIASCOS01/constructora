@@ -15,6 +15,19 @@ const zones = [
   { id: 'C', points: '340,310 413,209 469,217 448,343', labelX: 418, labelY: 282 },
 ];
 
+const planViewBox = '0 0 600 600';
+const planRows = { C: 96, B: 244, A: 392 };
+const lotsOnPlan = lotesDeEjemplo.map(({ id, zone }, index) => {
+  const x = 160 + (index % 2) * 164;
+  const y = planRows[zone] + (Math.floor(index / 2) % 2) * 60;
+  return {
+    id,
+    points: `${x},${y} ${x + 164},${y} ${x + 164},${y + 60} ${x},${y + 60}`,
+    labelX: x + 82,
+    labelY: y + 30,
+  };
+});
+
 const texts = {
   es: {
     pageTitle: 'Valle Sereno | Mapa preliminar',
@@ -33,6 +46,7 @@ const texts = {
     photoLabel: 'Fotografía aérea de Valle Sereno',
     selectItem: (name) => `Seleccionar ${name}`,
     clearSelection: 'Quitar selección',
+    closeDetails: 'Cerrar ficha del lote',
     note: 'La distribución definitiva requiere el plano oficial de lotización.',
     panorama: {
       openLabel: 'Ver panorama 360° de prueba',
@@ -46,7 +60,15 @@ const texts = {
       scenes: { interior: 'Interior', trail: 'Sendero', entrance: 'Acceso' },
     },
     lots: {
-      label: 'Lotes ficticios',
+      label: 'Foto aérea',
+      itemListLabel: 'Lotes ficticios',
+      plan: {
+        label: 'Plano de prueba',
+        mapLabel: 'Plano esquemático de Valle Sereno con doce lotes ficticios',
+        legend: 'Plano esquemático de prueba. Los linderos y la vía son ilustrativos.',
+        access: 'Acceso ilustrativo',
+        zone: 'Zona',
+      },
       mapLabel: 'Fotografía aérea de Valle Sereno con doce lotes ficticios',
       legend: 'Los contornos de los lotes, las medidas y la disponibilidad son ficticios.',
       emptyTitle: 'Selecciona un lote',
@@ -54,7 +76,6 @@ const texts = {
       itemName: (id) => `Lote ${id}`,
       description: () => 'Datos simulados',
       overviewLabel: 'Ver todos los lotes',
-      detailLink: (id) => `Ver ficha del lote ${id}`,
       details: ({ frontage, depth, status }) => [
         ['Área', `${frontage * depth} m²`],
         ['Disponibilidad', { available: 'Disponible', reserved: 'Reservado', sold: 'Vendido' }[status]],
@@ -100,6 +121,7 @@ const texts = {
     photoLabel: 'Aerial photograph of Valle Sereno',
     selectItem: (name) => `Select ${name}`,
     clearSelection: 'Clear selection',
+    closeDetails: 'Close lot details',
     note: 'The final layout requires the official subdivision plan.',
     panorama: {
       openLabel: 'Open sample 360° panorama',
@@ -113,7 +135,15 @@ const texts = {
       scenes: { interior: 'Inside', trail: 'Trail', entrance: 'Entrance' },
     },
     lots: {
-      label: 'Sample lots',
+      label: 'Aerial photo',
+      itemListLabel: 'Sample lots',
+      plan: {
+        label: 'Sample plan',
+        mapLabel: 'Schematic plan of Valle Sereno with twelve fictional lots',
+        legend: 'Illustrative plan for testing. The boundaries and road are simulated.',
+        access: 'Illustrative access',
+        zone: 'Zone',
+      },
       mapLabel: 'Aerial photograph of Valle Sereno with twelve fictional lots',
       legend: 'The lot outlines, dimensions, and availability are fictional.',
       emptyTitle: 'Select a lot',
@@ -121,7 +151,6 @@ const texts = {
       itemName: (id) => `Lot ${id}`,
       description: () => 'Simulated data',
       overviewLabel: 'View all lots',
-      detailLink: (id) => `View lot ${id} details`,
       details: ({ frontage, depth, status }) => [
         ['Area', `${frontage * depth} m²`],
         ['Availability', { available: 'Available', reserved: 'Reserved', sold: 'Sold' }[status]],
@@ -163,8 +192,26 @@ export default function ValleSerenoPreview({ embedded = false }) {
       ...copy.lots,
       id: 'lots',
       items: lotesDeEjemplo,
+      plan: {
+        ...copy.lots.plan,
+        viewBox: planViewBox,
+        items: lotsOnPlan,
+        background: (
+          <g className="valle-sereno-plan" aria-hidden="true">
+            <rect width="600" height="600" fill="#f5f2e9" />
+            <rect x="146" y="80" width="356" height="448" rx="10" className="valle-sereno-plan__boundary" />
+            <path d="M109 74 V522 Q109 554 141 554 H488" className="valle-sereno-plan__road" />
+            <path d="M109 74 V522 Q109 554 141 554 H488" className="valle-sereno-plan__road-line" />
+            <text x="112" y="298" transform="rotate(-90 112 298)">{copy.lots.plan.access}</text>
+            {Object.entries(planRows).map(([zone, y]) => (
+              <text key={zone} x="170" y={y - 6}>{copy.lots.plan.zone} {zone}</text>
+            ))}
+          </g>
+        ),
+      },
       shortChoices: true,
       focusSelection: true,
+      mobileSheet: true,
       summaryCards: true,
       panorama: {
         lotId: '09',
