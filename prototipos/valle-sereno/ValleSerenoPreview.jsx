@@ -184,7 +184,7 @@ const texts = {
 export default function ValleSerenoPreview({ embedded = false }) {
   const { idioma, setIdioma } = useIdioma();
   const copy = texts[idioma];
-  const [panoramaOpen, setPanoramaOpen] = useState(false);
+  const [panoramaEntry, setPanoramaEntry] = useState(null);
   const mapSection = useRef(null);
   const Container = embedded ? 'section' : 'main';
   const layers = [
@@ -216,7 +216,7 @@ export default function ValleSerenoPreview({ embedded = false }) {
       panorama: {
         lotId: '09',
         openLabel: copy.panorama.openLabel,
-        onOpen: () => setPanoramaOpen(true),
+        onOpen: setPanoramaEntry,
       },
       details: (lot) => lot ? copy.lots.details(lot) : [],
     },
@@ -269,8 +269,15 @@ export default function ValleSerenoPreview({ embedded = false }) {
       </header>
 
       <MapaInteractivo image={image} viewBox={viewBox} layers={layers} copy={copy} />
-      {panoramaOpen && (
-        <PanoramaDePrueba copy={copy.panorama} onDismiss={() => setPanoramaOpen(false)} />
+      {panoramaEntry && (
+        <PanoramaDePrueba
+          copy={copy.panorama}
+          entry={panoramaEntry}
+          onDismiss={() => {
+            panoramaEntry.restoreMap?.();
+            setPanoramaEntry(null);
+          }}
+        />
       )}
     </Container>
   );

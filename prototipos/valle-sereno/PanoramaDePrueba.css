@@ -90,7 +90,63 @@
 .panorama-demo__viewer {
   position: absolute;
   inset: 0;
+  z-index: 0;
   border-radius: inherit;
+}
+
+.panorama-demo__arrival {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #344b3d;
+  pointer-events: none;
+}
+
+.panorama-demo__arrival[data-finished] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.panorama-demo__arrival svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.panorama-demo__arrival polygon {
+  fill: #c55d1655;
+  stroke: #fff8e5;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.panorama-demo__arrival-status {
+  position: absolute;
+  inset: auto 12px 12px;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #192f29;
+  color: #fff;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panorama-demo[data-aerial-entry][open],
+  .panorama-demo[data-aerial-entry][open]::backdrop {
+    animation: panorama-demo-fade-in 180ms ease-out both;
+  }
+
+  .panorama-demo__arrival[data-finished] {
+    transition: opacity 320ms ease-out, visibility 0s linear 320ms;
+  }
+
+  @keyframes panorama-demo-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 
 .panorama-demo__fallback {
