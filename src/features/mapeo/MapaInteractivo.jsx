@@ -5,6 +5,8 @@ import './MapaInteractivo.css';
 const zoomLevels = [1, 1.25, 1.5, 2, 2.5, 3];
 const preferredLotZoom = 2;
 const lotViewportShare = 0.68;
+const cameraMarkerOffset = 19;
+const panoramaApproachScale = 1.35;
 const mobileLayout = '(max-width: 690px)';
 
 function getBounds(points) {
@@ -16,15 +18,19 @@ function getBounds(points) {
   return { x, y, width: Math.max(...xCoords) - x, height: Math.max(...yCoords) - y };
 }
 
-function AerialDetail({ image, item, copy }) {
+function getAerialCrop(item, paddingRatio) {
   const bounds = getBounds(item.points);
-  const padding = Math.max(bounds.width, bounds.height) * 0.22;
-  const crop = [
+  const padding = Math.max(bounds.width, bounds.height) * paddingRatio;
+  return [
     bounds.x - padding,
     bounds.y - padding,
     bounds.width + padding * 2,
     bounds.height + padding * 2,
   ].join(' ');
+}
+
+function AerialDetail({ image, item, copy }) {
+  const crop = getAerialCrop(item, 0.22);
 
   return (
     <details className="mapa-interactivo__extra">
@@ -46,6 +52,12 @@ function centerMap(viewport, x, y) {
   viewport.scrollTop = viewport.scrollHeight * y - viewport.clientHeight / 2;
 }
 
+function getApproachOffset(anchor, size, frameStart, frameEnd, focus) {
+  const min = frameEnd - anchor - (size - anchor) * panoramaApproachScale;
+  const max = frameStart + anchor * (panoramaApproachScale - 1);
+  return Math.max(min, Math.min(max, focus - anchor));
+}
+
 export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   const [layerId, setLayerId] = useState(layers[0].id);
   const [mode, setMode] = useState('overlay');
@@ -56,6 +68,8 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   const detailPanel = useRef(null);
   const detailHeadingId = useId();
   const mapViewport = useRef(null);
+  const mapContent = useRef(null);
+  const panoramaApproach = useRef(null);
   const nextCenter = useRef(null);
   const dragStart = useRef(null);
   const layer = layers.find(({ id }) => id === layerId);
@@ -100,7 +114,15 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
     if (Math.abs(offset) > 1) window.scrollBy({ top: offset, behavior: 'instant' });
   }, [mode, selectedId, showMobileSheet]);
 
+  useLayoutEffect(() => () => panoramaApproach.current?.cancel(), []);
+
+  function cancelPanoramaApproach() {
+    panoramaApproach.current?.cancel();
+    panoramaApproach.current = null;
+  }
+
   function setMapView(index, center, afterRender = false) {
+    cancelPanoramaApproach();
     if (index === zoomIndex && !afterRender) {
       centerMap(mapViewport.current, ...center);
       return;
@@ -172,6 +194,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   }
 
   function selectLayer(nextLayer, nextMode = 'overlay') {
+    cancelPanoramaApproach();
     if (nextLayer.id !== layerId) setSelectedId(null);
     setLayerId(nextLayer.id);
     setMode(nextMode);
@@ -189,6 +212,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   }
 
   function selectItem(id) {
+    cancelPanoramaApproach();
     if (mode === 'photo') setMode('overlay');
     setSelectedId(id);
   }
@@ -230,11 +254,73 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
     selectItem(null);
   }
 
+  function openPanorama(event) {
+    if (panoramaApproach.current) return;
+
+    const entry = {
+      trigger: event.currentTarget,
+      aerial: plan ? null : { image, crop: getAerialCrop(selected, 0.65), points: selected.points },
+    };
+    const content = mapContent.current;
+    if (!entry.aerial || !content.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panorama.onOpen(entry);
+      return;
+    }
+
+    const viewport = mapViewport.current;
+    const frame = viewport.getBoundingClientRect();
+    const art = content.ownerSVGElement.getBoundingClientRect();
+    const sheetTop = showMobileSheet && window.matchMedia(mobileLayout).matches
+      ? detailPanel.current.getBoundingClientRect().top
+      : window.innerHeight;
+    const headerHeight = parseFloat(getComputedStyle(viewport).scrollMarginTop) || 0;
+    const left = Math.max(frame.left, 0);
+    const right = Math.min(frame.left + viewport.clientWidth, window.innerWidth);
+    const top = Math.max(frame.top, headerHeight);
+    const bottom = Math.min(frame.top + viewport.clientHeight, sheetTop, window.innerHeight);
+
+    if (left >= right || top >= bottom || !art.width || !art.height) {
+      panorama.onOpen(entry);
+      return;
+    }
+
+    const cameraX = selectedGeometry.labelX - mapX;
+    const cameraY = selectedGeometry.labelY + cameraMarkerOffset - mapY;
+    const toMapX = (x) => (x - art.left) * mapWidth / art.width;
+    const toMapY = (y) => (y - art.top) * mapHeight / art.height;
+    const x = getApproachOffset(
+      cameraX, mapWidth, toMapX(frame.left), toMapX(frame.left + viewport.clientWidth), toMapX((left + right) / 2),
+    );
+    const y = getApproachOffset(
+      cameraY, mapHeight, toMapY(frame.top), toMapY(frame.top + viewport.clientHeight), toMapY((top + bottom) / 2),
+    );
+
+    // Animate the artwork without changing the zoom or scroll position of the map.
+    const transformOrigin = `${cameraX}px ${cameraY}px`;
+    const animation = content.animate([
+      { transformOrigin, transform: 'none' },
+      { transformOrigin, transform: `translate(${x}px, ${y}px) scale(${panoramaApproachScale})` },
+    ], { duration: 440, easing: 'cubic-bezier(.2, .65, .25, 1)', fill: 'forwards' });
+    panoramaApproach.current = animation;
+    animation.onfinish = () => {
+      if (panoramaApproach.current === animation) {
+        panorama.onOpen({ ...entry, restoreMap: cancelPanoramaApproach });
+      }
+    };
+  }
+
   return (
     <section
       className="mapa-interactivo"
       aria-label={copy.explorer}
       data-dense={layer.items.length > 3 || undefined}
+      onKeyDownCapture={(event) => {
+        if (event.key === 'Escape' && panoramaApproach.current) {
+          event.preventDefault();
+          event.stopPropagation();
+          cancelPanoramaApproach();
+        }
+      }}
     >
       <div className="mapa-interactivo__card">
         <div className="mapa-interactivo__bar">
@@ -296,6 +382,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
           tabIndex={isZoomed ? 0 : undefined}
           data-zoomed={isZoomed || undefined}
           style={{ aspectRatio: mapWidth / mapHeight }}
+          onScroll={cancelPanoramaApproach}
           onPointerDown={startPan}
           onPointerMove={panMap}
           onPointerUp={endPan}
@@ -313,62 +400,64 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
             role={showOverlay ? 'group' : 'img'}
             aria-label={plan?.mapLabel ?? (showOverlay ? layer.mapLabel : copy.photoLabel)}
           >
-            {plan ? plan.background : (
-              <image
-                href={image.src}
-                width={image.width}
-                height={image.height}
-                preserveAspectRatio="none"
-              />
-            )}
-            {showOverlay && mapItems.map((item) => (
-              <g
-                className="mapa-interactivo__zone"
-                key={item.id}
-                ref={selectedId === item.id ? selectedLot : null}
-                role="button"
-                tabIndex={0}
-                aria-label={copy.selectItem(layer.itemName(item.id))}
-                aria-pressed={selectedId === item.id}
-                onClick={(event) => {
-                  selectAndLocateItem(item.id);
-                  if (!layer.mobileSheet && event.detail > 0 && window.matchMedia(mobileLayout).matches) {
-                    detailPanel.current?.scrollIntoView({ block: 'start' });
-                  }
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
+            <g className="mapa-interactivo__content" ref={mapContent}>
+              {plan ? plan.background : (
+                <image
+                  href={image.src}
+                  width={image.width}
+                  height={image.height}
+                  preserveAspectRatio="none"
+                />
+              )}
+              {showOverlay && mapItems.map((item) => (
+                <g
+                  className="mapa-interactivo__zone"
+                  key={item.id}
+                  ref={selectedId === item.id ? selectedLot : null}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={copy.selectItem(layer.itemName(item.id))}
+                  aria-pressed={selectedId === item.id}
+                  onClick={(event) => {
                     selectAndLocateItem(item.id);
-                    focusMobileDetails();
-                  }
-                }}
-              >
-                <polygon points={item.points} />
-                <text x={item.labelX} y={item.labelY} aria-hidden="true">{item.id}</text>
-              </g>
-            ))}
-            {showOverlay && panorama && (
-              <g
-                className="mapa-interactivo__camera"
-                transform={`translate(${selectedGeometry.labelX} ${selectedGeometry.labelY + 19})`}
-                role="button"
-                tabIndex={0}
-                aria-label={panorama.openLabel}
-                aria-haspopup="dialog"
-                onClick={panorama.onOpen}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    panorama.onOpen();
-                  }
-                }}
-              >
-                <rect x="-11" y="-10" width="22" height="22" rx="7" fill="transparent" />
-                <circle r="7.5" />
-                <FiCamera x={-5} y={-5} size={10} color="#fff" aria-hidden="true" />
-              </g>
-            )}
+                    if (!layer.mobileSheet && event.detail > 0 && window.matchMedia(mobileLayout).matches) {
+                      detailPanel.current?.scrollIntoView({ block: 'start' });
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      selectAndLocateItem(item.id);
+                      focusMobileDetails();
+                    }
+                  }}
+                >
+                  <polygon points={item.points} />
+                  <text x={item.labelX} y={item.labelY} aria-hidden="true">{item.id}</text>
+                </g>
+              ))}
+              {showOverlay && panorama && (
+                <g
+                  className="mapa-interactivo__camera"
+                  transform={`translate(${selectedGeometry.labelX} ${selectedGeometry.labelY + cameraMarkerOffset})`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={panorama.openLabel}
+                  aria-haspopup="dialog"
+                  onClick={openPanorama}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      openPanorama(event);
+                    }
+                  }}
+                >
+                  <rect x="-11" y="-10" width="22" height="22" rx="7" fill="transparent" />
+                  <circle r="7.5" />
+                  <FiCamera x={-5} y={-5} size={10} color="#fff" aria-hidden="true" />
+                </g>
+              )}
+            </g>
           </svg>
         </div>
 
@@ -420,7 +509,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
             className="mapa-interactivo__media-button"
             type="button"
             aria-haspopup="dialog"
-            onClick={panorama.onOpen}
+            onClick={openPanorama}
           >
             <FiCamera size={17} aria-hidden="true" />
             {panorama.openLabel}

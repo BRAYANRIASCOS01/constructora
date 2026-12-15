@@ -17,25 +17,26 @@ const sceneConfig = Object.fromEntries(scenes.map(({ id, src }) => [
   { panorama: src },
 ]));
 
-export default function PanoramaDePrueba({ copy, onDismiss }) {
+export default function PanoramaDePrueba({ copy, entry, onDismiss }) {
   const dialog = useRef(null);
   const host = useRef(null);
   const viewerRef = useRef(null);
   const titleId = useId();
   const helpId = useId();
   const [sceneId, setSceneId] = useState(scenes[0].id);
-  const [status, setStatus] = useState('loading');
+  const [status, setStatus] = useState('opening');
   const scene = scenes.find(({ id }) => id === sceneId);
+  const isLoading = status === 'opening' || status === 'loading';
+  const { aerial, trigger } = entry;
 
   useLayoutEffect(() => {
     const modal = dialog.current;
-    const trigger = document.activeElement;
     modal.showModal();
     return () => {
       modal.close();
       trigger?.focus({ preventScroll: true });
     };
-  }, []);
+  }, [trigger]);
 
   useEffect(() => {
     let disposed = false;
@@ -77,7 +78,7 @@ export default function PanoramaDePrueba({ copy, onDismiss }) {
   }, [copy.loading]);
 
   function chooseScene(id) {
-    if (id === sceneId || status === 'loading') return;
+    if (id === sceneId || isLoading) return;
     setSceneId(id);
     if (viewerRef.current) {
       setStatus('loading');
@@ -89,6 +90,7 @@ export default function PanoramaDePrueba({ copy, onDismiss }) {
     <dialog
       className="panorama-demo"
       ref={dialog}
+      data-aerial-entry={Boolean(aerial) || undefined}
       aria-labelledby={titleId}
       onKeyDownCapture={(event) => {
         if (event.key === 'Escape') {
@@ -116,14 +118,14 @@ export default function PanoramaDePrueba({ copy, onDismiss }) {
               key={id}
               type="button"
               aria-pressed={sceneId === id}
-              aria-disabled={status === 'loading' || undefined}
+              aria-disabled={isLoading || undefined}
               onClick={() => chooseScene(id)}
             >
               {copy.scenes[id]}
             </button>
           ))}
         </div>
-        <div className="panorama-demo__stage" aria-busy={status === 'loading'}>
+        <div className="panorama-demo__stage" aria-busy={isLoading}>
           <div
             className="panorama-demo__viewer"
             ref={host}
@@ -138,6 +140,24 @@ export default function PanoramaDePrueba({ copy, onDismiss }) {
               <img src={scene.src} alt={copy.scenes[sceneId]} />
               <figcaption role="status">{copy.fallback}</figcaption>
             </figure>
+          )}
+          {aerial && (
+            <div
+              className="panorama-demo__arrival"
+              data-finished={status !== 'opening' || undefined}
+            >
+              <svg viewBox={aerial.crop} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <image
+                  href={aerial.image.src}
+                  width={aerial.image.width}
+                  height={aerial.image.height}
+                />
+                <polygon points={aerial.points} />
+              </svg>
+              {status === 'opening' && (
+                <span className="panorama-demo__arrival-status" role="status">{copy.loading}</span>
+              )}
+            </div>
           )}
         </div>
         <div className="panorama-demo__footer">

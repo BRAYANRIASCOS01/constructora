@@ -125,10 +125,13 @@
 
 .mapa-interactivo__view {
   display: block;
+  overflow: hidden;
   width: 100%;
   height: auto;
   background: #344b3d;
 }
+
+.mapa-interactivo__content { transform-box: view-box; }
 
 .mapa-interactivo__zone { cursor: pointer; }
 
