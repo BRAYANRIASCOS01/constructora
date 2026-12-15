@@ -307,7 +307,11 @@
   font-weight: 700;
 }
 
-.mapa-interactivo .mapa-interactivo__sheet-close {
+.mapa-interactivo .mapa-interactivo__sheet-close,
+.mapa-interactivo .mapa-interactivo__sheet-toggle,
+.mapa-interactivo__sheet-summary,
+.mapa-interactivo__sheet-extra,
+.mapa-interactivo__media-label-mobile {
   display: none;
 }
 
@@ -377,6 +381,40 @@
   vector-effect: non-scaling-stroke;
 }
 
+.mapa-interactivo__dimensions line {
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.mapa-interactivo__dimension-halo {
+  stroke: #192f29;
+  stroke-width: 5;
+}
+
+.mapa-interactivo__front-edge {
+  stroke: #ff9c49;
+  stroke-width: 3;
+}
+
+.mapa-interactivo__depth-arrow {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.mapa-interactivo__dimensions text {
+  fill: #fff;
+  stroke: #192f29;
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.mapa-interactivo__dimensions .mapa-interactivo__front-label { fill: #ffd4a8; }
+
 .mapa-interactivo__extra figcaption {
   margin-top: 6px;
   color: var(--mapa-texto-secundario);
@@ -427,10 +465,10 @@
     position: fixed;
     inset: auto 0 0;
     z-index: 1001;
-    max-height: 47dvh;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    padding: 12px 16px calc(8px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    max-height: clamp(160px, 44dvh, 336px);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     border-radius: 18px 18px 0 0;
     box-shadow: 0 -8px 30px #192f292b;
   }
@@ -440,8 +478,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 2px 10px;
-    min-height: 36px;
-    padding-right: 46px;
+    padding-right: 44px;
   }
 
   .mapa-interactivo__panel[data-mobile-sheet] h2 {
@@ -460,22 +497,64 @@
     place-items: center;
   }
 
-  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__details {
+  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__sheet-summary {
+    display: block;
+    margin-top: 3px;
+    color: var(--mapa-verde);
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__sheet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 9px;
+  }
+
+  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__sheet-toggle,
+  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__media-button {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
     gap: 6px;
-    margin-top: 4px;
+    width: auto;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
   }
 
-  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__details div { padding: 4px 10px; }
-
-  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__details dd {
-    margin-top: 0;
-    font-size: 15px;
+  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__sheet-toggle {
+    border-color: var(--mapa-borde);
+    border-radius: 8px;
   }
 
-  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__media-button { margin-top: 8px; }
+  .mapa-interactivo__sheet-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 
-  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__extra { margin-top: 2px; }
+  .mapa-interactivo__media-label-mobile { display: inline; }
 
+  .mapa-interactivo__panel[data-sheet-expanded] .mapa-interactivo__sheet-extra {
+    display: block;
+    min-height: 0;
+    margin-top: 9px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .mapa-interactivo__sheet-extra:focus-visible {
+    outline: 2px solid var(--mapa-naranja);
+    outline-offset: -2px;
+  }
+
+  .mapa-interactivo__sheet-extra .mapa-interactivo__details { margin-top: 0; }
+  .mapa-interactivo__sheet-extra .mapa-interactivo__details div { padding: 7px 0; }
+  .mapa-interactivo__sheet-extra .mapa-interactivo__extra svg { max-height: 140px; }
+
+  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__full-details,
+  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__desktop-extra,
+  .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__media-label-desktop,
   .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__choices,
   .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__reset,
   .mapa-interactivo__panel[data-mobile-sheet] .mapa-interactivo__note { display: none; }

@@ -47,9 +47,13 @@ const texts = {
     selectItem: (name) => `Seleccionar ${name}`,
     clearSelection: 'Quitar selección',
     closeDetails: 'Cerrar ficha del lote',
+    expandDetails: 'Ver más detalles',
+    collapseDetails: 'Ocultar detalles',
+    lotDetails: 'Detalles del lote',
     note: 'La distribución definitiva requiere el plano oficial de lotización.',
     panorama: {
       openLabel: 'Ver panorama 360° de prueba',
+      mobileOpenLabel: 'Ver 360°',
       title: 'Panorama 360° · Lote 09',
       notice: 'Fotos de otros lugares para probar el visor.',
       close: 'Cerrar panorama',
@@ -87,6 +91,11 @@ const texts = {
         imageLabel: 'Recorte de la fotografía aérea con el contorno ilustrativo',
         caption: (zone) => `Vista aérea · Zona de prueba ${zone}`,
         reference: 'Identificación oficial pendiente de confirmación.',
+        dimensionLabels: ({ frontage, depth }) => ({
+          frontage: `Frente · ${frontage} m`,
+          depth: `Fondo · ${depth} m`,
+          reference: 'Orientación y medidas ilustrativas, pendientes de confirmar con el plano oficial.',
+        }),
       },
     },
     zones: {
@@ -122,9 +131,13 @@ const texts = {
     selectItem: (name) => `Select ${name}`,
     clearSelection: 'Clear selection',
     closeDetails: 'Close lot details',
+    expandDetails: 'View more details',
+    collapseDetails: 'Hide details',
+    lotDetails: 'Lot details',
     note: 'The final layout requires the official subdivision plan.',
     panorama: {
       openLabel: 'Open sample 360° panorama',
+      mobileOpenLabel: 'View 360°',
       title: '360° panorama · Lot 09',
       notice: 'Photos from other locations for testing the viewer.',
       close: 'Close panorama',
@@ -162,6 +175,11 @@ const texts = {
         imageLabel: 'Aerial photo crop with the illustrative outline',
         caption: (zone) => `Aerial view · Test zone ${zone}`,
         reference: 'Official lot identification is pending confirmation.',
+        dimensionLabels: ({ frontage, depth }) => ({
+          frontage: `Frontage · ${frontage} m`,
+          depth: `Depth · ${depth} m`,
+          reference: 'Illustrative orientation and measurements, pending confirmation against the official plan.',
+        }),
       },
     },
     zones: {
@@ -216,6 +234,7 @@ export default function ValleSerenoPreview({ embedded = false }) {
       panorama: {
         lotId: '09',
         openLabel: copy.panorama.openLabel,
+        mobileOpenLabel: copy.panorama.mobileOpenLabel,
         onOpen: setPanoramaEntry,
       },
       details: (lot) => lot ? copy.lots.details(lot) : [],
