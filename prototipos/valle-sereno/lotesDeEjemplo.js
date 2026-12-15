@@ -35,6 +35,12 @@ export const lotesDeEjemplo = [
   {
     id: '09', zone: 'C', frontage: 11, depth: 26, status: 'sold',
     points: '413,209 441,213 417.5,269.75 376.5,259.5', labelX: 412, labelY: 237.8,
+    illustrativeDimensions: {
+      frontEdge: [0, 3],
+      rearEdge: [1, 2],
+      frontLabel: [368, 224],
+      depthLabel: [439, 254],
+    },
   },
   {
     id: '10', zone: 'C', frontage: 12, depth: 28, status: 'available',

@@ -1,5 +1,5 @@
 import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
-import { FiCamera, FiX } from 'react-icons/fi';
+import { FiCamera, FiChevronDown, FiX } from 'react-icons/fi';
 import './MapaInteractivo.css';
 
 const zoomLevels = [1, 1.25, 1.5, 2, 2.5, 3];
@@ -9,8 +9,12 @@ const cameraMarkerOffset = 19;
 const panoramaApproachScale = 1.35;
 const mobileLayout = '(max-width: 690px)';
 
+function getVertices(points) {
+  return points.trim().split(/\s+/).map((vertex) => vertex.split(',').map(Number));
+}
+
 function getBounds(points) {
-  const vertices = points.trim().split(/\s+/).map((vertex) => vertex.split(',').map(Number));
+  const vertices = getVertices(points);
   const xCoords = vertices.map(([x]) => x);
   const yCoords = vertices.map(([, y]) => y);
   const x = Math.min(...xCoords);
@@ -18,32 +22,94 @@ function getBounds(points) {
   return { x, y, width: Math.max(...xCoords) - x, height: Math.max(...yCoords) - y };
 }
 
-function getAerialCrop(item, paddingRatio) {
+function getAerialCrop(item, paddingRatio, horizontalPaddingRatio = paddingRatio) {
   const bounds = getBounds(item.points);
-  const padding = Math.max(bounds.width, bounds.height) * paddingRatio;
+  const size = Math.max(bounds.width, bounds.height);
+  const paddingX = size * horizontalPaddingRatio;
+  const paddingY = size * paddingRatio;
   return [
-    bounds.x - padding,
-    bounds.y - padding,
-    bounds.width + padding * 2,
-    bounds.height + padding * 2,
+    bounds.x - paddingX,
+    bounds.y - paddingY,
+    bounds.width + paddingX * 2,
+    bounds.height + paddingY * 2,
   ].join(' ');
 }
 
-function AerialDetail({ image, item, copy }) {
-  const crop = getAerialCrop(item, 0.22);
+function AerialDimensions({ item, labels }) {
+  const arrowId = useId();
+  const vertices = getVertices(item.points);
+  const { frontEdge, rearEdge, frontLabel, depthLabel } = item.illustrativeDimensions;
+  const [[frontX1, frontY1], [frontX2, frontY2]] = frontEdge.map((index) => vertices[index]);
+  const [[rearX1, rearY1], [rearX2, rearY2]] = rearEdge.map((index) => vertices[index]);
+  const frontLine = { x1: frontX1, y1: frontY1, x2: frontX2, y2: frontY2 };
+  const depthLine = {
+    x1: (frontX1 + frontX2) / 2,
+    y1: (frontY1 + frontY2) / 2,
+    x2: (rearX1 + rearX2) / 2,
+    y2: (rearY1 + rearY2) / 2,
+  };
+  const arrow = `url(#${arrowId})`;
 
   return (
-    <details className="mapa-interactivo__extra">
-      <summary>{copy.title}</summary>
+    <g className="mapa-interactivo__dimensions" aria-hidden="true">
+      <defs>
+        <marker
+          id={arrowId}
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="6"
+          markerHeight="6"
+          markerUnits="userSpaceOnUse"
+          orient="auto-start-reverse"
+        >
+          <path d="M1 1 L7 4 L1 7 Z" fill="#fff" stroke="#192f29" strokeWidth="1" />
+        </marker>
+      </defs>
+      <line {...frontLine} className="mapa-interactivo__dimension-halo" />
+      <line {...frontLine} className="mapa-interactivo__front-edge" />
+      <line {...depthLine} className="mapa-interactivo__dimension-halo" />
+      <line {...depthLine} className="mapa-interactivo__depth-arrow" markerStart={arrow} markerEnd={arrow} />
+      <text x={frontLabel[0]} y={frontLabel[1]} className="mapa-interactivo__front-label">{labels.frontage}</text>
+      <text x={depthLabel[0]} y={depthLabel[1]}>{labels.depth}</text>
+    </g>
+  );
+}
+
+function AerialDetail({ image, item, copy }) {
+  const dimensions = item.illustrativeDimensions && copy.dimensionLabels?.(item);
+  const crop = getAerialCrop(item, 0.22, dimensions ? 0.65 : 0.22);
+  const imageLabel = dimensions
+    ? `${copy.imageLabel}. ${dimensions.frontage}. ${dimensions.depth}.`
+    : copy.imageLabel;
+
+  return (
+    <>
       <figure>
-        <svg viewBox={crop} role="img" aria-label={copy.imageLabel}>
+        <svg viewBox={crop} role="img" aria-label={imageLabel}>
           <image href={image.src} width={image.width} height={image.height} preserveAspectRatio="none" />
           <polygon points={item.points} />
+          {dimensions && <AerialDimensions item={item} labels={dimensions} />}
         </svg>
         <figcaption>{copy.caption(item.zone)}</figcaption>
       </figure>
-      <p>{copy.reference}</p>
-    </details>
+      <p>{dimensions?.reference ?? copy.reference}</p>
+    </>
+  );
+}
+
+function DetailList({ rows, className, summaryCards }) {
+  if (!rows.length) return null;
+
+  return (
+    <dl className={`mapa-interactivo__details ${className}`} data-summary={summaryCards || undefined}>
+      {rows.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -63,10 +129,12 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   const [mode, setMode] = useState('overlay');
   const [selectedId, setSelectedId] = useState(null);
   const [zoomIndex, setZoomIndex] = useState(0);
+  const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
   const selectedChoice = useRef(null);
   const selectedLot = useRef(null);
   const detailPanel = useRef(null);
   const detailHeadingId = useId();
+  const mobileDetailsId = useId();
   const mapViewport = useRef(null);
   const mapContent = useRef(null);
   const panoramaApproach = useRef(null);
@@ -81,6 +149,9 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   const selectedGeometry = mapItems.find(({ id }) => id === selectedId);
   const showMobileSheet = Boolean(selected && layer.mobileSheet);
   const details = layer.details(selected);
+  const aerialDetail = selected && layer.aerialDetail && (
+    <AerialDetail image={image} item={selected} copy={layer.aerialDetail} />
+  );
   const panorama = selected && layer.panorama?.lotId === selected.id ? layer.panorama : null;
   const [mapX, mapY, mapWidth, mapHeight] = activeViewBox.trim().split(/[\s,]+/).map(Number);
   const zoom = zoomLevels[zoomIndex];
@@ -112,7 +183,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
       : top - Math.max(visibleTop, Math.min(top, visibleBottom - height));
 
     if (Math.abs(offset) > 1) window.scrollBy({ top: offset, behavior: 'instant' });
-  }, [mode, selectedId, showMobileSheet]);
+  }, [mode, selectedId, showMobileSheet, mobileDetailsOpen]);
 
   useLayoutEffect(() => () => panoramaApproach.current?.cancel(), []);
 
@@ -195,7 +266,10 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
 
   function selectLayer(nextLayer, nextMode = 'overlay') {
     cancelPanoramaApproach();
-    if (nextLayer.id !== layerId) setSelectedId(null);
+    if (nextLayer.id !== layerId) {
+      setSelectedId(null);
+      setMobileDetailsOpen(false);
+    }
     setLayerId(nextLayer.id);
     setMode(nextMode);
 
@@ -214,6 +288,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   function selectItem(id) {
     cancelPanoramaApproach();
     if (mode === 'photo') setMode('overlay');
+    if (id !== selectedId) setMobileDetailsOpen(false);
     setSelectedId(id);
   }
 
@@ -470,6 +545,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
         tabIndex={-1}
         aria-labelledby={detailHeadingId}
         data-mobile-sheet={showMobileSheet || undefined}
+        data-sheet-expanded={showMobileSheet && mobileDetailsOpen || undefined}
         onKeyDown={(event) => {
           if (event.key === 'Escape' && showMobileSheet && window.matchMedia(mobileLayout).matches) {
             event.preventDefault();
@@ -492,32 +568,73 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
             <h2 id={detailHeadingId}>{selected ? layer.itemName(selected.id) : layer.emptyTitle}</h2>
             <p>{selected ? layer.description(selected) : layer.emptyDescription}</p>
           </div>
-          {details.length > 0 && (
-            <dl className="mapa-interactivo__details" data-summary={layer.summaryCards || undefined}>
-              {details.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
+          <DetailList rows={details} className="mapa-interactivo__full-details" summaryCards={layer.summaryCards} />
+          {showMobileSheet && (
+            <p className="mapa-interactivo__sheet-summary">
+              {details.slice(0, 2).map(([, value]) => value).join(' · ')}
+            </p>
           )}
         </div>
 
-        {panorama && (
-          <button
-            className="mapa-interactivo__media-button"
-            type="button"
-            aria-haspopup="dialog"
-            onClick={openPanorama}
-          >
-            <FiCamera size={17} aria-hidden="true" />
-            {panorama.openLabel}
-          </button>
+        {(showMobileSheet || panorama) && (
+          <div className="mapa-interactivo__sheet-actions">
+            {showMobileSheet && (
+              <button
+                className="mapa-interactivo__sheet-toggle"
+                type="button"
+                aria-expanded={mobileDetailsOpen}
+                aria-controls={mobileDetailsId}
+                onClick={() => {
+                  cancelPanoramaApproach();
+                  setMobileDetailsOpen((open) => !open);
+                }}
+              >
+                {mobileDetailsOpen ? copy.collapseDetails : copy.expandDetails}
+                <FiChevronDown size={16} aria-hidden="true" />
+              </button>
+            )}
+            {panorama && (
+              <button
+                className="mapa-interactivo__media-button"
+                type="button"
+                aria-haspopup="dialog"
+                onClick={openPanorama}
+              >
+                <FiCamera size={17} aria-hidden="true" />
+                <span className={showMobileSheet ? 'mapa-interactivo__media-label-desktop' : undefined}>
+                  {panorama.openLabel}
+                </span>
+                {showMobileSheet && (
+                  <span className="mapa-interactivo__media-label-mobile">
+                    {panorama.mobileOpenLabel ?? panorama.openLabel}
+                  </span>
+                )}
+              </button>
+            )}
+          </div>
         )}
 
-        {selected && layer.aerialDetail && (
-          <AerialDetail key={selected.id} image={image} item={selected} copy={layer.aerialDetail} />
+        {showMobileSheet && (
+          <div
+            className="mapa-interactivo__sheet-extra"
+            key={`mobile-${selected.id}`}
+            id={mobileDetailsId}
+            role="region"
+            aria-label={copy.lotDetails}
+            tabIndex={0}
+          >
+            <DetailList rows={details.slice(2)} className="mapa-interactivo__sheet-dimensions" />
+            {aerialDetail && (
+              <div className="mapa-interactivo__extra">{aerialDetail}</div>
+            )}
+          </div>
+        )}
+
+        {aerialDetail && (
+          <details className="mapa-interactivo__extra mapa-interactivo__desktop-extra" key={selected.id}>
+            <summary>{layer.aerialDetail.title}</summary>
+            {aerialDetail}
+          </details>
         )}
 
         <div className="mapa-interactivo__choices" role="group" aria-label={layer.itemListLabel ?? layer.label}>
