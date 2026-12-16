@@ -17,7 +17,23 @@ const sceneConfig = Object.fromEntries(scenes.map(({ id, src }) => [
   { panorama: src },
 ]));
 
-export default function PanoramaDePrueba({ copy, entry, onDismiss }) {
+function PanoramaMinimap({ map, label }) {
+  const { image, viewBox, lots, lotId, caption } = map;
+
+  return (
+    <figure className="panorama-demo__minimap" aria-label={label}>
+      <svg viewBox={viewBox} aria-hidden="true">
+        <image href={image.src} width={image.width} height={image.height} preserveAspectRatio="none" />
+        {lots.map(({ id, points }) => (
+          <polygon key={id} points={points} data-lot-highlight={id === lotId || undefined} />
+        ))}
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+export default function PanoramaDePrueba({ copy, entry, minimap, onDismiss }) {
   const dialog = useRef(null);
   const host = useRef(null);
   const viewerRef = useRef(null);
@@ -140,6 +156,9 @@ export default function PanoramaDePrueba({ copy, entry, onDismiss }) {
               <img src={scene.src} alt={copy.scenes[sceneId]} />
               <figcaption role="status">{copy.fallback}</figcaption>
             </figure>
+          )}
+          {status !== 'opening' && status !== 'error' && (
+            <PanoramaMinimap map={minimap} label={copy.minimapLabel(minimap.caption)} />
           )}
           {aerial && (
             <div

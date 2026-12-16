@@ -9,6 +9,13 @@ import './preview.css';
 // Coordenadas del SVG del prototipo V0.1 de Dot en el encuadre original.
 const viewBox = '0 150 600 600';
 const image = { src: photo, width: 600, height: 800 };
+const panoramaLotId = '09';
+const panoramaMinimap = {
+  image,
+  viewBox: '60 180 520 520',
+  lots: lotesDeEjemplo,
+  lotId: panoramaLotId,
+};
 const zones = [
   { id: 'A', points: '147,570 265,411 426,463 390,643 337,676', labelX: 299, labelY: 540 },
   { id: 'B', points: '265,411 340,310 448,343 426,463', labelX: 364, labelY: 383 },
@@ -59,6 +66,7 @@ const texts = {
       close: 'Cerrar panorama',
       viewpoints: 'Vistas de prueba',
       loading: 'Cargando panorama…',
+      minimapLabel: (name) => `Ubicación ilustrativa de ${name} en Valle Sereno`,
       controls: 'Arrastra o usa las flechas del teclado para mirar alrededor.',
       fallback: 'El visor interactivo no está disponible. Aquí puedes ver la foto panorámica.',
       scenes: { interior: 'Interior', trail: 'Sendero', entrance: 'Acceso' },
@@ -143,6 +151,7 @@ const texts = {
       close: 'Close panorama',
       viewpoints: 'Sample viewpoints',
       loading: 'Loading panorama…',
+      minimapLabel: (name) => `Illustrative location of ${name} in Valle Sereno`,
       controls: 'Drag or use the arrow keys to look around.',
       fallback: 'The interactive viewer is unavailable. You can still see the panoramic photo here.',
       scenes: { interior: 'Inside', trail: 'Trail', entrance: 'Entrance' },
@@ -232,7 +241,7 @@ export default function ValleSerenoPreview({ embedded = false }) {
       mobileSheet: true,
       summaryCards: true,
       panorama: {
-        lotId: '09',
+        lotId: panoramaLotId,
         openLabel: copy.panorama.openLabel,
         mobileOpenLabel: copy.panorama.mobileOpenLabel,
         onOpen: setPanoramaEntry,
@@ -292,6 +301,7 @@ export default function ValleSerenoPreview({ embedded = false }) {
         <PanoramaDePrueba
           copy={copy.panorama}
           entry={panoramaEntry}
+          minimap={{ ...panoramaMinimap, caption: copy.lots.itemName(panoramaLotId) }}
           onDismiss={() => {
             panoramaEntry.restoreMap?.();
             setPanoramaEntry(null);
