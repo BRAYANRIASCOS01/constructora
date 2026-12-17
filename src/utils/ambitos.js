@@ -1,26 +1,29 @@
-import imgColombia from '../assets/Colombia.webp';
-import imgUSA from '../assets/Usa.webp';
-import imgLujo from '../assets/Casas_de_Lujo/IMG_20200130_115403.webp';
+import colombia from '../assets/portafolio/colombia.jpg';
+import estadosUnidos from '../assets/portafolio/estados-unidos.jpg';
+import inmuebles from '../assets/Casas_de_Lujo/IMG_20200130_115403.webp';
 
 const ambitos = [
   {
-    img: imgColombia,
-    title: 'colombia_title',
-    desc: 'colombia_desc',
-    bgPosition: 'center 35%'
+    key: 'colombia',
+    image: colombia,
+    route: '/proyectos-colombia',
+    openCrop: '50% 58%',
+    closedCrop: '40% 50%',
   },
   {
-    img: imgUSA,
-    title: 'usa_title',
-    desc: 'usa_desc',
-    bgPosition: 'center 35%'
+    key: 'estadosUnidos',
+    image: estadosUnidos,
+    route: '/proyectos-usa',
+    openCrop: '50% 60%',
+    closedCrop: '12% 50%',
   },
   {
-    img: imgLujo,
-    title: 'lujo_title',
-    desc: 'lujo_desc',
-    bgPosition: 'center 0%'
-  }
+    key: 'inmobiliarios',
+    image: inmuebles,
+    route: '/todos-los-proyectos',
+    openCrop: '50% 68%',
+    closedCrop: '58% 50%',
+  },
 ];
 
-export default ambitos; 
+export default ambitos;

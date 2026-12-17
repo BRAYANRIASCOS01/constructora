@@ -649,15 +649,27 @@ imagenes_add:{
     
   },
   ambito: {
-    titulo: 'Nuestros Servicios',
-    sub: 'Casas de lujo, urbanizaciones, condominios campestres,\nComplejos comerciales, Estaciones de servicio.',
-    colombia_title: 'Proyectos Colombia',
-    colombia_desc: 'Proyectos exclusivos que combinan lujo y confort en cada rincón.',
-    usa_title: 'Proyectos U.S.A',
-    usa_desc: 'Proyectos que marcan la diferencia en el mercado inmobiliario actual.',
-    lujo_title: 'Casas de Lujo',
-    lujo_desc: 'Exclusividad que redefine el confort.',
-    boton: 'Ver más'
+    title: 'Explora nuestro portafolio',
+    intro: 'Descubre proyectos y propiedades en cada uno de nuestros mercados.',
+    categoriesLabel: 'Explorar categorías del portafolio',
+    colombia: {
+      name: 'Colombia',
+      eyebrow: 'Proyectos nacionales',
+      description: 'Lotes, urbanizaciones y condominios campestres.',
+      action: 'Ver proyectos en Colombia',
+    },
+    estadosUnidos: {
+      name: 'Estados Unidos',
+      eyebrow: 'Proyectos internacionales',
+      description: 'Casas, terrenos y proyectos comerciales en Florida.',
+      action: 'Ver proyectos en Estados Unidos',
+    },
+    inmobiliarios: {
+      name: 'Inmobiliarios',
+      eyebrow: 'Propiedades disponibles',
+      description: 'Casas de lujo, apartamentos, lotes y locales comerciales.',
+      action: 'Ver inmuebles',
+    },
   },
   slider: {
     home: {

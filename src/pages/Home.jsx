@@ -88,16 +88,7 @@ export default function Home() {
 
      
 
-      {/* Services Section */}
-      <section 
-        id="ambito" 
-        className="section-ambito"
-        aria-label="Nuestros servicios"
-      >
-        <div className="section-container">
-          <AmbitoAccion />
-        </div>
-      </section>
+      <AmbitoAccion />
 
       <OngoingProjects />
 

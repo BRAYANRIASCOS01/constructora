@@ -613,15 +613,27 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     copy: '© 2025 Casas y Lotes. All rights reserved.'
   },
   ambito: {
-    titulo: 'Our Services',
-    sub: 'Luxury homes, urbanizations, country condominiums,\nCommercial complexes, Service stations.',
-    colombia_title: 'Projects in Colombia',
-    colombia_desc: 'Exclusive projects that combine luxury and comfort in every corner.',
-    usa_title: 'Projects in U.S.A',
-    usa_desc: 'Projects that make a difference in today\'s real estate market.',
-    lujo_title: 'Luxury Homes',
-    lujo_desc: 'Exclusivity that redefines comfort.',
-    boton: 'View more'
+    title: 'Explore our portfolio',
+    intro: 'Discover projects and properties in each of our markets.',
+    categoriesLabel: 'Explore portfolio categories',
+    colombia: {
+      name: 'Colombia',
+      eyebrow: 'Domestic projects',
+      description: 'Lots, residential developments, and country condominiums.',
+      action: 'View projects in Colombia',
+    },
+    estadosUnidos: {
+      name: 'United States',
+      eyebrow: 'International projects',
+      description: 'Homes, land, and commercial projects in Florida.',
+      action: 'View projects in the United States',
+    },
+    inmobiliarios: {
+      name: 'Real Estate',
+      eyebrow: 'Available properties',
+      description: 'Luxury homes, apartments, lots, and commercial units.',
+      action: 'View properties',
+    },
   },
   slider: {
     home: {
