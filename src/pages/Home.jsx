@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import Slider from '../components/Slider';
 import SearchFilters from '../components/SearchFilters';
 import AmbitoAccion from '../components/AmbitoAccion';
+import OngoingProjects from '../components/OngoingProjects';
 import ProyectosEnMarcha from '../components/ProyectosEnMarcha';
 import RendersDestacados from '../components/RendersDestacados';
 import ProyectosEntregados from '../components/ProyectosEntregados';
@@ -26,18 +27,10 @@ export default function Home() {
     const asesores = agentes.filter(({ clave }) =>
     nombresDeseados.includes(clave)
     );
-  // Memoized filtered projects for better performance
-  const { proyectosEnMarcha, proyectosEntregados } = useMemo(() => {
-    const titulosEnMarcha = ['valle_sereno_titulo', 'rincon_titulo', 'coral_titulo', 'marbella_titulo', 'sanmiguel_titulo'];
+  const proyectosEntregados = useMemo(() => {
     const titulosEntregados = ['cana_title', 'palmeras_title', 'caña_dulce_title', 'puertas_sol_title'];
-    
-   
-    return {
-      proyectosEnMarcha: proyectos.filter(p => titulosEnMarcha.includes(p.titulo)),
-      proyectosEntregados: proyectos.filter(p => titulosEntregados.includes(p.titulo)),
-     
-    };
-  }, [proyectos]);
+    return proyectos.filter(p => titulosEntregados.includes(p.titulo));
+  }, []);
 
   // Optimized scroll handling with useCallback
   const handleScrollToSection = useCallback((sectionId) => {
@@ -106,27 +99,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Active Projects Section */}
-      <section 
-        id="proyectos" 
-        className="section-proyectos"
-        aria-label="Proyectos en marcha"
-      >
-        <div className="section-container">
-          <div className="section-header">
-            <SectionDivider 
-              textKey="proyectos" 
-              icon={<i className="fas fa-building" aria-hidden="true"></i>} 
-              variant="accent" 
-            />
-            <div className="section-title-container">
-              <h2 className="section-title">{t.proyectos.titulo}</h2>
-              <p className="section-subtitle">{t.proyectos.subtitulo}</p>
-            </div>
-          </div>
-          <ProyectosEnMarcha proyectosFiltrados={proyectosEnMarcha} />
-        </div>
-      </section>
+      <OngoingProjects />
 
       {/* Statistics Section */}
       <section 

@@ -76,6 +76,12 @@ const es = {
     proximamente: 'Próximamente',
   },
 
+  proyectos_en_marcha: {
+    intro: 'Conoce nuestros proyectos en desarrollo.',
+    countryCondominium: 'Condominio campestre',
+    viewMoreAbout: 'Ver más sobre',
+  },
+
   todos_proyectos: {
     hero_titulo: 'NUESTROS PROYECTOS',
     hero_subtitulo: 'Descubre todas nuestras opciones',

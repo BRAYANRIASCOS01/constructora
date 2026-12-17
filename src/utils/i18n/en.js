@@ -73,6 +73,12 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     proximamente: 'Coming Soon',
   },
 
+  proyectos_en_marcha: {
+    intro: 'Discover our projects in development.',
+    countryCondominium: 'Country condominium',
+    viewMoreAbout: 'View more about',
+  },
+
   todos_proyectos: {
     hero_titulo: 'OUR PROJECTS',
     hero_subtitulo: 'Discover all our options',
