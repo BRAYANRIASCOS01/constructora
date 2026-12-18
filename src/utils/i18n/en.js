@@ -1,4 +1,19 @@
 const es = { // Should remain 'es' if you are keeping original variable names or 'en' if you decide to change this variable name to 'en' in your actual code.
+  slider_portada: {
+    etiqueta: 'Real estate projects',
+    titulo: 'Land with',
+    titulo_destacado: 'flexible\npayments.',
+    descripcion: 'Flexible installments directly with our construction company.',
+    whatsapp: 'Ask us on WhatsApp',
+    destacado: 'Featured project',
+    galeria: 'Featured projects gallery',
+    vista_aerea: 'Aerial view of',
+    anterior: 'Previous project',
+    siguiente: 'Next project',
+    pausar: 'Pause slideshow',
+    reproducir: 'Play slideshow',
+  },
+
   header: {
     casas_lujo: 'Luxury Homes',
     todos_proyectos: 'All Projects',

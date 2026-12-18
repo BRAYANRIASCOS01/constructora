@@ -1,4 +1,19 @@
 const es = {
+  slider_portada: {
+    etiqueta: 'Proyectos inmobiliarios',
+    titulo: 'Lotes con',
+    titulo_destacado: 'facilidad\nde pago.',
+    descripcion: 'Cuotas flexibles directamente con nuestra constructora.',
+    whatsapp: 'Consultar por WhatsApp',
+    destacado: 'Proyecto destacado',
+    galeria: 'Galería de proyectos destacados',
+    vista_aerea: 'Vista aérea de',
+    anterior: 'Proyecto anterior',
+    siguiente: 'Proyecto siguiente',
+    pausar: 'Pausar reproducción',
+    reproducir: 'Reproducir galería',
+  },
+
   header: {
     casas_lujo: 'Casas de lujo',
     todos_proyectos: 'Todos los proyectos',

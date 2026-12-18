@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useCallback } from 'react';
 import { useLocation } from "react-router-dom";
 import Header from '../components/Header';
-import Slider from '../components/Slider';
+import HomeHero from '../components/HomeHero';
 import SearchFilters from '../components/SearchFilters';
 import AmbitoAccion from '../components/AmbitoAccion';
 import OngoingProjects from '../components/OngoingProjects';
@@ -13,7 +13,6 @@ import Footer from '../components/Footer';
 import WhatsAppFloat from '../components/WhatsAppFloat';
 import StatsSection from '../components/StatsSection';
 import SectionDivider from '../components/SectionDivider';
-import slides from '../utils/slides';
 import proyectos from '../utils/proyectos';
 import { useIdioma } from '../context/IdiomaContext';
 import '../styles/Home.css';
@@ -77,14 +76,7 @@ export default function Home() {
       {/* Header */}
       <Header />
       
-      {/* Hero Section with Slider */}
-      <section 
-        id="inicio" 
-        className="hero-section"
-        aria-label="Sección principal con presentación"
-      >
-        <Slider contenido={slides} namespace="home" />
-      </section>
+      <HomeHero />
 
      
 
