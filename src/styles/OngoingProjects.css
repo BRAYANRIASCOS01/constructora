@@ -411,3 +411,19 @@
   .ongoing-projects__card--featured .ongoing-projects__meta { font-size: 12px; }
   .ongoing-projects__card--featured .ongoing-projects__link { justify-self: start; }
 }
+
+
+/* The completed projects use the same cards in an equal-sized grid. */
+.ongoing-projects--completed .ongoing-projects__layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container ongoing-projects (min-width: 1121px) {
+  .ongoing-projects--completed .ongoing-projects__secondary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ongoing-projects--completed .ongoing-projects__card {
+    min-height: 273px;
+  }
+}

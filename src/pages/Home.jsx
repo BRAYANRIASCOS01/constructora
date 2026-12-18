@@ -1,35 +1,27 @@
-import React, { useEffect, useMemo, useCallback } from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { useLocation } from "react-router-dom";
 import Header from '../components/Header';
 import HomeHero from '../components/HomeHero';
 import SearchFilters from '../components/SearchFilters';
 import AmbitoAccion from '../components/AmbitoAccion';
-import OngoingProjects from '../components/OngoingProjects';
-import ProyectosEnMarcha from '../components/ProyectosEnMarcha';
+import OngoingProjects, { CompletedProjects } from '../components/OngoingProjects';
+import '../styles/ProyectosEnMarcha.css';
 import RendersDestacados from '../components/RendersDestacados';
 import ProyectosEntregados from '../components/ProyectosEntregados';
 import Expertos from '../components/Expertos';
 import Footer from '../components/Footer';
 import WhatsAppFloat from '../components/WhatsAppFloat';
 import StatsSection from '../components/StatsSection';
-import SectionDivider from '../components/SectionDivider';
-import proyectos from '../utils/proyectos';
-import { useIdioma } from '../context/IdiomaContext';
 import '../styles/Home.css';
 import agentes from '../utils/expertos';
 
 export default function Home() {
-  const { t } = useIdioma();
   const location = useLocation();
    const nombresDeseados = ['ludivia','lina','sofia'];
 
     const asesores = agentes.filter(({ clave }) =>
     nombresDeseados.includes(clave)
     );
-  const proyectosEntregados = useMemo(() => {
-    const titulosEntregados = ['cana_title', 'palmeras_title', 'caña_dulce_title', 'puertas_sol_title'];
-    return proyectos.filter(p => titulosEntregados.includes(p.titulo));
-  }, []);
 
   // Optimized scroll handling with useCallback
   const handleScrollToSection = useCallback((sectionId) => {
@@ -93,28 +85,7 @@ export default function Home() {
         <StatsSection />
       </section>
 
-      {/* Completed Projects Section */}
-      <section 
-        id="proyectos-entregados" 
-        className="section-entregados"
-        aria-label="Proyectos finalizados"
-      >
-        <div className="section-container">
-          <div className="section-header">
-            <SectionDivider 
-              textKey="proyectos" 
-              variant="subtle" 
-            />
-            <div className="section-title-container">
-              <h2 className="section-title">{t.entregados.titulo}</h2>
-              <p className="section-subtitle">
-                {t.entregados.subtitulo || 'Proyectos finalizados con éxito'}
-              </p>
-            </div>
-          </div>
-          <ProyectosEnMarcha proyectosFiltrados={proyectosEntregados} />
-        </div>
-      </section>
+      <CompletedProjects />
 
       {/* Experts Section */}
       <section 

@@ -11,6 +11,7 @@ import marbellaPhoto from '../assets/proyectos-en-marcha/quintas-marbella-foto.w
 import marbellaLogo from '../assets/proyectos-en-marcha/quintas-marbella-logo.png';
 import coralPhoto from '../assets/proyectos-en-marcha/coral-mall-foto.webp';
 import coralLogo from '../assets/proyectos-en-marcha/coral-mall-logo.png';
+import { catalogProjects } from '../utils/projectCatalog';
 import '../styles/OngoingProjects.css';
 
 const featured = {
@@ -171,10 +172,19 @@ function ProjectCard({ project, type, linkText, linkPrefix, featured = false }) 
   );
 }
 
-export default function OngoingProjects() {
+function ProjectShowcase({ completed = false }) {
   const { t } = useIdioma();
   const { intro, countryCondominium, viewMoreAbout } = t.proyectos_en_marcha;
   const headingRef = useRef(null);
+  const headingId = completed ? 'completed-projects-heading' : 'ongoing-projects-heading';
+  const cards = completed
+    ? catalogProjects.filter(project => project.status === 'finished').map(project => ({
+        ...project,
+        route: project.to,
+        location: t.catalogo.locations[project.location],
+        crop: '50% 50%',
+      }))
+    : secondary;
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
@@ -190,30 +200,36 @@ export default function OngoingProjects() {
   }, []);
 
   return (
-    <section id="proyectos" className="ongoing-projects" aria-labelledby="ongoing-projects-heading">
+    <section
+      id={completed ? 'proyectos-entregados' : 'proyectos'}
+      className={completed ? 'ongoing-projects ongoing-projects--completed' : 'ongoing-projects'}
+      aria-labelledby={headingId}
+    >
       <div className="ongoing-projects__content">
         <header className="ongoing-projects__heading" ref={headingRef}>
           <HeadingSpine />
           <div className="ongoing-projects__heading-copy">
             <p className="ongoing-projects__eyebrow">Casas &amp; Lotes</p>
-            <h2 id="ongoing-projects-heading">{t.proyectos.titulo}</h2>
-            <p className="ongoing-projects__intro">{intro}</p>
+            <h2 id={headingId}>{completed ? t.entregados.titulo : t.proyectos.titulo}</h2>
+            <p className="ongoing-projects__intro">{completed ? t.entregados.subtitulo : intro}</p>
           </div>
         </header>
         <div className="ongoing-projects__layout">
-          <ProjectCard
-            project={featured}
-            type={t.proyectos[featured.type]}
-            linkText={t.proyectos.boton}
-            linkPrefix={viewMoreAbout}
-            featured
-          />
+          {!completed && (
+            <ProjectCard
+              project={featured}
+              type={t.proyectos[featured.type]}
+              linkText={t.proyectos.boton}
+              linkPrefix={viewMoreAbout}
+              featured
+            />
+          )}
           <div className="ongoing-projects__secondary">
-            {secondary.map((project) => (
+            {cards.map((project) => (
               <ProjectCard
                 key={project.route}
                 project={project}
-                type={project.type ? t.proyectos[project.type] : countryCondominium}
+                type={completed ? t.catalogo.types[project.type] : project.type ? t.proyectos[project.type] : countryCondominium}
                 linkText={t.proyectos.boton}
                 linkPrefix={viewMoreAbout}
               />
@@ -223,4 +239,12 @@ export default function OngoingProjects() {
       </div>
     </section>
   );
+}
+
+export function CompletedProjects() {
+  return <ProjectShowcase completed />;
+}
+
+export default function OngoingProjects() {
+  return <ProjectShowcase />;
 }
