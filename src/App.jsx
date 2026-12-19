@@ -24,6 +24,7 @@ import InfoMarbella from "./pages/InfoMarbella";
 import TerrenosFuturos from "./pages/TerrenosFuturos";
 import Nosotros from "./pages/Nosotros";
 import Propiedades from "./pages/Propiedades";
+import PropiedadCategoria from "./pages/PropiedadCategoria";
 import { valleSereno } from './utils/proyectos';
 
 export default function App() {
@@ -58,6 +59,8 @@ export default function App() {
         <Route path="/casa-usa-segunda" element={<CasaUsaSegunda/>} />
         <Route path="/casas-lujo" element={<CasasLujo/>} />
         <Route path="/propiedades" element={<Propiedades />} />
+        <Route path="/propiedades/apartamentos" element={<PropiedadCategoria categorySlug="apartamentos" />} />
+        <Route path="/propiedades/lotes" element={<PropiedadCategoria categorySlug="lotes" />} />
         <Route path="/quintas-marbella" element={<InfoMarbella/>} />
         <Route path="/terrenos-construccion" element={<TerrenosFuturos/>} />
         <Route path="/nosotros" element={<Nosotros />} />

@@ -1,6 +1,6 @@
 import { Children, cloneElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { LuBuilding2, LuChevronDown, LuGlobe, LuGrid2X2, LuHouse, LuMapPin } from 'react-icons/lu';
+import { LuBuilding2, LuChevronDown, LuGlobe, LuGrid2X2, LuHouse, LuMap, LuMapPin } from 'react-icons/lu';
 import logo from '../assets/logo-navegacion.webp';
 import { useIdioma } from '../context/IdiomaContext';
 import { getNavigationMarker } from '../utils/navigation';
@@ -23,8 +23,9 @@ const projectLinks = [
   ['/proyectos-usa', 'proyectos_usa', LuGlobe],
 ];
 const propertyLinks = [
-  ['/propiedades', 'todas_propiedades', LuBuilding2],
   ['/casas-lujo', 'casas_lujo', LuHouse],
+  ['/propiedades/apartamentos', 'apartamentos', LuBuilding2],
+  ['/propiedades/lotes', 'lotes', LuMap],
 ];
 
 function HeaderOutline() {
@@ -321,10 +322,12 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
     setOpenDropdown(activeDropdown === menu ? null : { key: location.key, menu });
   }
 
-  const propertiesActive = ['/propiedades', '/casas-lujo'].includes(location.pathname);
+  const propertiesActive = location.pathname === '/casas-lujo'
+    || location.pathname === '/propiedades'
+    || location.pathname.startsWith('/propiedades/');
   const projectsActive = isHome
     ? activeHomeSection === 'proyectos'
-    : !['/casas-lujo', '/propiedades', '/nosotros'].includes(location.pathname);
+    : !(propertiesActive || location.pathname === '/nosotros');
   const customItems = customNavItems && Children.toArray(customNavItems.props.children);
   const customContact = customItems?.find((item) => item.props['data-header-contact']);
   const contactLink = customContact?.props.children;

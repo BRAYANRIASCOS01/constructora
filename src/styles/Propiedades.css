@@ -204,8 +204,187 @@
   font: 400 15px/1.6 var(--cyl-sans, 'Manrope', Arial, sans-serif);
 }
 
+/* Próximas categorías en /propiedades */
+.propiedades-upcoming {
+  margin-top: clamp(44px, 5vw, 64px);
+}
+
+.propiedades-upcoming__header {
+  margin-bottom: 24px;
+}
+
+.propiedades-upcoming__header h2 {
+  margin: 0 0 6px;
+  color: var(--prop-green);
+  font: 500 clamp(26px, 2.6vw, 34px)/1.1 var(--cyl-serif, 'Cormorant Garamond', Georgia, serif);
+}
+
+.propiedades-upcoming__header p {
+  margin: 0;
+  color: var(--prop-stone);
+  font: 400 15px/1.55 var(--cyl-sans, 'Manrope', Arial, sans-serif);
+}
+
+.propiedades-upcoming__grid,
+.propiedades-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.propiedades-mini-card,
+.propiedades-item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid var(--prop-sand);
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(25 47 41 / 5%);
+}
+
+.propiedades-item-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.propiedades-item-card__media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--prop-beige);
+}
+
+.propiedades-item-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.propiedades-item-card__body {
+  padding: 24px;
+}
+
+.propiedades-mini-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.propiedades-mini-card__icon,
+.propiedades-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--prop-beige);
+  color: var(--prop-green);
+  font-size: 22px;
+}
+
+.propiedades-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--prop-sand);
+  border-radius: 999px;
+  background: var(--prop-paper);
+  color: var(--prop-orange);
+  font: 700 11px/1 var(--cyl-sans, 'Manrope', Arial, sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.propiedades-mini-card h3,
+.propiedades-item-card h3 {
+  margin: 0 0 10px;
+  color: var(--prop-green);
+  font: 500 clamp(26px, 2.5vw, 32px)/1.1 var(--cyl-serif, 'Cormorant Garamond', Georgia, serif);
+}
+
+.propiedades-mini-card__desc {
+  margin: 0 0 22px;
+  color: var(--prop-stone);
+  font: 400 14.5px/1.6 var(--cyl-sans, 'Manrope', Arial, sans-serif);
+  flex: 1 1 auto;
+}
+
+.propiedades-text-link,
+.propiedades-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--prop-green);
+  font: 700 13.5px/1.2 var(--cyl-sans, 'Manrope', Arial, sans-serif);
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1.5px solid var(--prop-orange);
+}
+
+.propiedades-text-link:hover,
+.propiedades-back-link:hover {
+  color: var(--prop-orange);
+}
+
+.propiedades-text-link:focus-visible,
+.propiedades-back-link:focus-visible {
+  outline: 2px solid var(--prop-green);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Estado vacío (Próximamente) en /propiedades/apartamentos y /propiedades/lotes */
+.propiedades-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 56px);
+  border: 1px dashed #cfc9bc;
+  border-radius: 28px;
+  background: #ffffff;
+}
+
+.propiedades-empty__icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  font-size: 26px;
+  margin-bottom: 18px;
+}
+
+.propiedades-empty h2 {
+  margin: 18px 0 12px;
+  max-width: 24ch;
+  color: var(--prop-green);
+  font: 500 clamp(28px, 3.2vw, 42px)/1.08 var(--cyl-serif, 'Cormorant Garamond', Georgia, serif);
+}
+
+.propiedades-empty p {
+  margin: 0 0 28px;
+  max-width: 56ch;
+  color: var(--prop-stone);
+  font: 400 15.5px/1.65 var(--cyl-sans, 'Manrope', Arial, sans-serif);
+}
+
+.propiedades-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .propiedades-cta {
+  .propiedades-cta,
+  .propiedades-text-link,
+  .propiedades-back-link {
     transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
   }
 }
@@ -222,13 +401,25 @@
   }
 }
 
+@media (max-width: 768px) {
+  .propiedades-upcoming__grid,
+  .propiedades-items-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 480px) {
-  .propiedades-card {
+  .propiedades-card,
+  .propiedades-empty {
     border-radius: 20px;
   }
 
   .propiedades-cta {
     width: 100%;
     justify-content: center;
+  }
+
+  .propiedades-empty__actions {
+    width: 100%;
   }
 }
