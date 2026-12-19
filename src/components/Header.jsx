@@ -1,6 +1,6 @@
 import { Children, cloneElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { LuChevronDown, LuGlobe, LuGrid2X2, LuMap, LuMapPin } from 'react-icons/lu';
+import { LuBuilding2, LuChevronDown, LuGlobe, LuGrid2X2, LuHouse, LuMapPin } from 'react-icons/lu';
 import logo from '../assets/logo-navegacion.webp';
 import { useIdioma } from '../context/IdiomaContext';
 import { getNavigationMarker } from '../utils/navigation';
@@ -21,7 +21,10 @@ const projectLinks = [
   [catalog, 'todos_proyectos', LuGrid2X2],
   ['/proyectos-colombia', 'proyectos_colombia', LuMapPin],
   ['/proyectos-usa', 'proyectos_usa', LuGlobe],
-  ['/terrenos-construccion', 'terrenos', LuMap],
+];
+const propertyLinks = [
+  ['/propiedades', 'todas_propiedades', LuBuilding2],
+  ['/casas-lujo', 'casas_lujo', LuHouse],
 ];
 
 function HeaderOutline() {
@@ -161,7 +164,7 @@ function LanguageSwitch() {
   );
 }
 
-function ProjectMenu({ active, expanded, onToggle, listRef }) {
+function DropdownMenu({ label, links, active, expanded, onToggle, listRef }) {
   const menuId = useId();
   const { t } = useIdioma();
 
@@ -174,17 +177,17 @@ function ProjectMenu({ active, expanded, onToggle, listRef }) {
         aria-controls={menuId}
         onClick={onToggle}
       >
-        {t.header.proyectos}<LuChevronDown aria-hidden="true" />
+        {label}<LuChevronDown aria-hidden="true" />
       </button>
       <div id={menuId} className="header__project-menu" inert={!expanded}>
         <ul className="header__project-links">
-          {projectLinks.map(([to, label, icon]) => {
+          {links.map(([to, key, icon]) => {
             const Icon = icon;
             return (
               <li key={to}>
                 <NavLink to={to} state={{ scrollToTop: true }}>
                   <Icon aria-hidden="true" />
-                  <span>{t.header[label]}</span>
+                  <span>{t.header[key]}</span>
                 </NavLink>
               </li>
             );
@@ -203,12 +206,15 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
   const panelRef = useRef(null);
   const toggleRef = useRef(null);
   const desktopProjectsRef = useRef(null);
+  const desktopPropertiesRef = useRef(null);
   const [openMenuFor, setOpenMenuFor] = useState(null);
-  const [openProjectsFor, setOpenProjectsFor] = useState(null);
+  const [openDropdown, setOpenDropdown] = useState(null);
   const [activeHomeSection, setActiveHomeSection] = useState('inicio');
   const isHome = location.pathname === '/';
   const menuOpen = openMenuFor === location.key;
-  const projectsOpen = openProjectsFor === location.key;
+  const activeDropdown = openDropdown?.key === location.key ? openDropdown.menu : null;
+  const projectsOpen = activeDropdown === 'projects';
+  const propertiesOpen = activeDropdown === 'properties';
   const showNavigation = Boolean(customNavItems || showDefaultNav);
 
   useEffect(() => {
@@ -233,7 +239,7 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
 
   const closeMenus = useCallback(() => {
     setOpenMenuFor(null);
-    setOpenProjectsFor(null);
+    setOpenDropdown(null);
   }, []);
 
   const closeMobile = useCallback(() => {
@@ -269,11 +275,12 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
 
   useEffect(() => {
     const mobile = window.matchMedia(mobileQuery);
+    const activeDesktopRef = activeDropdown === 'properties' ? desktopPropertiesRef : desktopProjectsRef;
     const closeOutside = (event) => {
       if (menuOpen) {
         if (!headerRef.current.contains(event.target)) closeMenus();
-      } else if (projectsOpen && !desktopProjectsRef.current?.contains(event.target)) {
-        setOpenProjectsFor(null);
+      } else if (activeDropdown && !activeDesktopRef.current?.contains(event.target)) {
+        setOpenDropdown(null);
       }
     };
 
@@ -282,10 +289,10 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
       if (menuOpen) {
         event.preventDefault();
         closeMobile();
-      } else if (projectsOpen) {
+      } else if (activeDropdown) {
         event.preventDefault();
-        setOpenProjectsFor(null);
-        desktopProjectsRef.current?.querySelector('button')?.focus({ preventScroll: true });
+        setOpenDropdown(null);
+        activeDesktopRef.current?.querySelector('button')?.focus({ preventScroll: true });
       }
     };
 
@@ -299,18 +306,25 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
       document.removeEventListener('focusin', closeOutside);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [closeMenus, closeMobile, menuOpen, projectsOpen]);
+  }, [activeDropdown, closeMenus, closeMobile, menuOpen]);
 
   function toggleMobile() {
     if (menuOpen) {
       closeMobile();
     } else {
-      setOpenProjectsFor(null);
+      setOpenDropdown(null);
       setOpenMenuFor(location.key);
     }
   }
 
-  const projectsActive = isHome ? activeHomeSection === 'proyectos' : !['/casas-lujo', '/nosotros'].includes(location.pathname);
+  function toggleDropdown(menu) {
+    setOpenDropdown(activeDropdown === menu ? null : { key: location.key, menu });
+  }
+
+  const propertiesActive = ['/propiedades', '/casas-lujo'].includes(location.pathname);
+  const projectsActive = isHome
+    ? activeHomeSection === 'proyectos'
+    : !['/casas-lujo', '/propiedades', '/nosotros'].includes(location.pathname);
   const customItems = customNavItems && Children.toArray(customNavItems.props.children);
   const customContact = customItems?.find((item) => item.props['data-header-contact']);
   const contactLink = customContact?.props.children;
@@ -320,7 +334,6 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
         {t.header.inicio}
       </Link>
     </li>,
-    <li key="casas-lujo"><NavLink to="/casas-lujo">{t.header.casas_lujo}</NavLink></li>,
     <li key="nosotros">
       <Link
         to="/"
@@ -334,15 +347,28 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
 
   function navigationItems(isMobile) {
     const projects = (
-      <ProjectMenu
+      <DropdownMenu
         key="catalogo"
+        label={t.header.proyectos}
+        links={projectLinks}
         active={projectsActive}
         expanded={projectsOpen && isMobile === menuOpen}
         listRef={isMobile ? undefined : desktopProjectsRef}
-        onToggle={() => setOpenProjectsFor(projectsOpen ? null : location.key)}
+        onToggle={() => toggleDropdown('projects')}
       />
     );
-    return [...items.slice(0, 1), projects, ...items.slice(1)];
+    const properties = (
+      <DropdownMenu
+        key="propiedades"
+        label={t.header.propiedades}
+        links={propertyLinks}
+        active={propertiesActive}
+        expanded={propertiesOpen && isMobile === menuOpen}
+        listRef={isMobile ? undefined : desktopPropertiesRef}
+        onToggle={() => toggleDropdown('properties')}
+      />
+    );
+    return [...items.slice(0, 1), projects, properties, ...items.slice(1)];
   }
 
   const logoImage = <img src={logo} alt="Constructora Casas & Lotes S.A.S. - L.L.C." width="231" height="114" />;

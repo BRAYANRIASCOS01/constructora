@@ -67,9 +67,10 @@ export default function Footer() {
 
   const navLinks = [
     { label: copy.nav_inicio || 'Inicio', to: '/', state: { scrollToTop: true } },
+    { label: copy.nav_todos || 'Todos los proyectos', to: '/todos-los-proyectos', state: { scrollToTop: true } },
     { label: copy.nav_colombia || 'Proyectos Colombia', to: '/proyectos-colombia', state: { scrollToTop: true } },
     { label: copy.nav_usa || 'Proyectos USA', to: '/proyectos-usa', state: { scrollToTop: true } },
-    { label: copy.nav_casas_lujo || 'Casas de lujo', to: '/casas-lujo', state: { scrollToTop: true } },
+    { label: copy.nav_propiedades || 'Propiedades', to: '/propiedades', state: { scrollToTop: true } },
   ];
 
   const whatsappHref = `https://wa.me/${PHONE_DIGITS}?text=${encodeURIComponent(

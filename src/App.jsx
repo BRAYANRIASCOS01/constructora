@@ -23,6 +23,7 @@ import anuncioValleSereno from './assets/anuncios/valle-sereno.webp';
 import InfoMarbella from "./pages/InfoMarbella";
 import TerrenosFuturos from "./pages/TerrenosFuturos";
 import Nosotros from "./pages/Nosotros";
+import Propiedades from "./pages/Propiedades";
 import { valleSereno } from './utils/proyectos';
 
 export default function App() {
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="/casa-usa-primera" element={<CasaUsaPrimera/>} />
         <Route path="/casa-usa-segunda" element={<CasaUsaSegunda/>} />
         <Route path="/casas-lujo" element={<CasasLujo/>} />
+        <Route path="/propiedades" element={<Propiedades />} />
         <Route path="/quintas-marbella" element={<InfoMarbella/>} />
         <Route path="/terrenos-construccion" element={<TerrenosFuturos/>} />
         <Route path="/nosotros" element={<Nosotros />} />

@@ -240,7 +240,7 @@
 
 .catalog-identity, .catalog-description, .catalog-facts, .catalog-status, .catalog-cta { min-width: 0; margin-inline: var(--catalog-padding); }
 .catalog-identity { display: flex; align-items: center; gap: 16px; min-height: 80px; margin-top: var(--catalog-padding); margin-bottom: 12px; }
-.project-catalog .catalog-identity h2 { flex: 1; min-width: 0; margin: 0; color: var(--catalog-green); font: 500 36px/1.08 var(--catalog-serif); letter-spacing: -.03em; overflow-wrap: break-word; }
+.project-catalog .catalog-identity h2 { flex: 1; min-width: 0; margin: 0; color: var(--catalog-green); font: 500 clamp(26px, 2.25vw, 34px)/1.08 var(--catalog-serif); letter-spacing: -.025em; overflow-wrap: normal; }
 .catalog-brand { display: flex; align-items: center; justify-content: center; width: 108px; height: 68px; padding: 10px; flex: none; }
 .catalog-brand img { display: block; width: 100%; height: 100%; object-fit: contain; }
 

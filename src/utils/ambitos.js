@@ -18,9 +18,9 @@ const ambitos = [
     closedCrop: '12% 50%',
   },
   {
-    key: 'inmobiliarios',
+    key: 'propiedades',
     image: inmuebles,
-    route: '/todos-los-proyectos',
+    route: '/propiedades',
     openCrop: '50% 68%',
     closedCrop: '58% 50%',
   },

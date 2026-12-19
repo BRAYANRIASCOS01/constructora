@@ -83,15 +83,16 @@ export function filterCatalog(query, copy, language) {
   return result;
 }
 
-export function initialCatalogQuery(navigationFilters) {
+export function initialCatalogQuery(navigationFilters, lockedCountry = '') {
   const location = navigationFilters?.ubicacion;
   const type = navigationFilters?.tipoProyecto;
   const types = ['urbanizacion', 'condominio', 'casas', 'locales', 'terrenos', 'lotes', 'residencial', 'comercial'];
   const validLocation = Object.hasOwn(catalogLocations, location) ? location : '';
+  const locationMatchesCountry = !lockedCountry || !validLocation || catalogLocations[validLocation] === lockedCountry;
   return {
-    country: '',
+    country: lockedCountry || '',
     type: types.includes(type) ? (type === 'locales' ? 'comercial' : type) : '',
-    location: validLocation,
+    location: locationMatchesCountry ? validLocation : '',
     status: '',
     order: 'recommended',
   };

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { LuArrowRight, LuCalendarCheck, LuGlobe, LuHouse, LuMapPin, LuSearchX } from 'react-icons/lu';
 import { useIdioma } from '../context/IdiomaContext';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { catalogLocations, catalogName, filterCatalog, initialCatalogQuery } from '../utils/projectCatalog';
+import { catalogLocations, catalogName, catalogProjects, filterCatalog, initialCatalogQuery, matchesCatalogType } from '../utils/projectCatalog';
 import CatalogDropdown from './CatalogDropdown';
 import '../styles/ProjectCatalog.css';
 
@@ -24,7 +24,7 @@ function CardEdge({ position }) {
   );
 }
 
-function ProjectCard({ project, copy, translations, leaving, index }) {
+function ProjectCard({ project, copy, translations, leaving, index, previousPath }) {
   const name = catalogName(project, copy);
   const description = project.id === 'coral_titulo'
     ? translations.coral_detalle.descripcion
@@ -63,7 +63,7 @@ function ProjectCard({ project, copy, translations, leaving, index }) {
       <Link
         className="catalog-cta"
         to={project.to}
-        state={{ previousPath: '/todos-los-proyectos' }}
+        state={{ previousPath }}
         aria-label={copy.viewProject + ' ' + name}
         onClick={(event) => {
           if (!event.defaultPrevented && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
@@ -78,7 +78,7 @@ function ProjectCard({ project, copy, translations, leaving, index }) {
   );
 }
 
-function CatalogGrid({ projects, targetIds, busy, copy, translations, onClear, reducedMotion }) {
+function CatalogGrid({ projects, targetIds, busy, copy, translations, onClear, reducedMotion, previousPath }) {
   const gridRef = useRef(null);
   const previousRects = useRef(new Map());
   const initialized = useRef(false);
@@ -163,7 +163,7 @@ function CatalogGrid({ projects, targetIds, busy, copy, translations, onClear, r
       {rows.map((row, index) => (
         <div key={index} className="catalog-row" data-count={row.length}>
           {row.map((project, cardIndex) => (
-            <ProjectCard key={project.id} project={project} copy={copy} translations={translations} leaving={!targetIds.has(project.id)} index={cardIndex} />
+            <ProjectCard key={project.id} project={project} copy={copy} translations={translations} leaving={!targetIds.has(project.id)} index={cardIndex} previousPath={previousPath} />
           ))}
         </div>
       ))}
@@ -194,11 +194,17 @@ function optionsFor(ids, names, all) {
   return [{ value: '', label: all }, ...ids.map(value => ({ value, label: names[value] }))];
 }
 
-export default function ProjectCatalog({ navigationFilters }) {
+export default function ProjectCatalog({
+  navigationFilters,
+  lockedCountry = '',
+  headingCopy = null,
+  previousPath = '/todos-los-proyectos',
+}) {
   const { t, idioma } = useIdioma();
   const copy = t.catalogo;
+  const heading = headingCopy || { eyebrow: copy.eyebrow, title: copy.title, intro: copy.intro };
   const reducedMotion = useReducedMotion();
-  const [query, setQuery] = useState(() => initialCatalogQuery(navigationFilters));
+  const [query, setQuery] = useState(() => initialCatalogQuery(navigationFilters, lockedCountry));
   const [shownQuery, setShownQuery] = useState(query);
   const [openField, setOpenField] = useState(null);
   const catalogRef = useRef(null);
@@ -207,12 +213,29 @@ export default function ProjectCatalog({ navigationFilters }) {
   const projects = useMemo(() => filterCatalog(query, copy, idioma), [query, copy, idioma]);
   const shownProjects = useMemo(() => filterCatalog(shownQuery, copy, idioma), [shownQuery, copy, idioma]);
   const targetIds = new Set(projects.map(project => project.id));
+
+  const countryProjects = useMemo(
+    () => (lockedCountry ? catalogProjects.filter(project => project.country === lockedCountry) : catalogProjects),
+    [lockedCountry]
+  );
+  const visibleFields = useMemo(
+    () => (lockedCountry ? fields.filter(field => field.id !== 'country') : fields),
+    [lockedCountry]
+  );
+  const availableTypes = useMemo(
+    () => types.filter(type => countryProjects.some(project => matchesCatalogType(project, type))),
+    [countryProjects]
+  );
+  const availableStatuses = useMemo(
+    () => statuses.filter(status => countryProjects.some(project => project.status === status)),
+    [countryProjects]
+  );
   const locations = Object.keys(catalogLocations).filter(location => !query.country || catalogLocations[location] === query.country);
   const filterOptions = {
     country: optionsFor(countries, copy.countries, copy.all.country),
-    type: optionsFor(types, copy.types, copy.all.type),
+    type: optionsFor(availableTypes, copy.types, copy.all.type),
     location: optionsFor(locations, copy.locations, copy.all.location),
-    status: optionsFor(statuses, copy.statuses, copy.all.status),
+    status: optionsFor(availableStatuses, copy.statuses, copy.all.status),
   };
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -238,25 +261,25 @@ export default function ProjectCatalog({ navigationFilters }) {
   }
 
   function clearAll() {
-    apply({ ...initialCatalogQuery(), order: query.order });
+    apply({ ...initialCatalogQuery(undefined, lockedCountry), order: query.order });
     setOpenField(null);
     catalogRef.current.querySelector('.catalog-trigger')?.focus();
   }
 
-  const activeCount = fields.filter(field => query[field.id]).length;
+  const activeCount = visibleFields.filter(field => query[field.id]).length;
 
   return (
     <main id="inicio" className="project-catalog" ref={catalogRef}>
       <div className="catalog-heading">
         <div>
-          <div className="catalog-eyebrow">{copy.eyebrow}</div>
-          <h1>{copy.title}</h1>
+          <div className="catalog-eyebrow">{heading.eyebrow}</div>
+          <h1>{heading.title}</h1>
         </div>
-        <p className="catalog-intro">{copy.intro}</p>
+        <p className="catalog-intro">{heading.intro}</p>
       </div>
       <section className="catalog-content" aria-label={copy.catalogLabel}>
         <div className="catalog-filters">
-          {fields.map(({ id, icon }) => (
+          {visibleFields.map(({ id, icon }) => (
             <CatalogDropdown
               key={id}
               label={copy.fields[id]}
@@ -292,7 +315,16 @@ export default function ProjectCatalog({ navigationFilters }) {
             onSelect={value => apply({ ...query, order: value })}
           />
         </div>
-        <CatalogGrid projects={shownProjects} targetIds={targetIds} busy={query !== shownQuery} copy={copy} translations={t} onClear={clearAll} reducedMotion={reducedMotion} />
+        <CatalogGrid
+          projects={shownProjects}
+          targetIds={targetIds}
+          busy={query !== shownQuery}
+          copy={copy}
+          translations={t}
+          onClear={clearAll}
+          reducedMotion={reducedMotion}
+          previousPath={previousPath}
+        />
       </section>
     </main>
   );
