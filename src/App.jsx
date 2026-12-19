@@ -1,4 +1,4 @@
-import { Link, Routes, Route } from "react-router-dom";
+import { Link, Routes, Route, useLocation } from "react-router-dom";
 import { FiArrowRight } from 'react-icons/fi';
 import Home from './pages/Home';
 import ProyectosColombia from './pages/ProyectosColombia';
@@ -26,10 +26,15 @@ import { valleSereno } from './utils/proyectos';
 
 export default function App() {
   const { t } = useIdioma();
+  const { pathname, hash } = useLocation();
+  const isDirectMapLink = import.meta.env.VITE_VALLE_SERENO_MAP_IN_PROJECT
+    && pathname.replace(/\/$/, '') === '/valle-sereno'
+    && hash === '#mapa-interactivo';
   const anuncio = t.anuncio_valle_sereno;
   const announcementModal = useAnnouncementModal('valle-sereno', {
     imageUrl: anuncioValleSereno,
     oncePerSession: true,
+    showOnFirstVisit: !isDirectMapLink,
   });
 
   return (
@@ -56,7 +61,7 @@ export default function App() {
       </Routes>
       
       <AnnouncementModal
-        isOpen={announcementModal.isOpen}
+        isOpen={announcementModal.isOpen && !isDirectMapLink}
         onClose={announcementModal.closeModal}
         title=""
         message=""

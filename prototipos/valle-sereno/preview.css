@@ -1,0 +1,123 @@
+.mapeo-preview-page {
+  margin: 0;
+  background: #f5f2e9;
+}
+
+.mapeo-preview,
+.panorama-demo {
+  color: #192f29;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+.mapeo-preview *,
+.panorama-demo * { box-sizing: border-box; }
+
+.mapeo-preview--embedded {
+  scroll-margin-top: 100px;
+  background: #f5f2e9;
+}
+
+.mapeo-preview {
+  max-width: 1150px;
+  margin: auto;
+  padding: 32px 28px 24px;
+}
+
+.mapeo-preview__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mapeo-preview__header h1 {
+  margin: 9px 0;
+  font: 400 clamp(38px, 5vw, 60px)/1 Georgia, serif;
+}
+
+.mapeo-preview__header h2 {
+  margin: 0;
+  font: 400 clamp(32px, 5vw, 48px)/1.1 Georgia, serif;
+}
+
+.mapeo-preview__header p { margin: 0; }
+
+.mapeo-preview__context {
+  color: #b5480b;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.mapeo-preview__options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  color: #684c36;
+  font-size: 13px;
+}
+
+.mapeo-preview__language { display: flex; gap: 4px; }
+
+.mapeo-preview__language button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #dcdcd1;
+  border-radius: 6px;
+  background: #fff;
+  color: #192f29;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mapeo-preview__language button[aria-pressed="true"] {
+  border-color: #192f29;
+  background: #192f29;
+  color: #fff;
+}
+
+.mapeo-preview__language button:focus-visible {
+  outline: 3px solid #b5480b;
+  outline-offset: 2px;
+}
+
+.valle-sereno-plan__boundary {
+  fill: #fffcf3;
+  stroke: #aab8a7;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.valle-sereno-plan__road {
+  fill: none;
+  stroke: #deddd2;
+  stroke-width: 34;
+  stroke-linecap: round;
+}
+
+.valle-sereno-plan__road-line {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+}
+
+.valle-sereno-plan text {
+  fill: #4f6359;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 690px) {
+  .mapeo-preview { padding: 20px 15px; }
+  .mapeo-preview--embedded .mapa-interactivo__viewport { scroll-margin-top: 80px; }
+  .mapeo-preview__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+}
