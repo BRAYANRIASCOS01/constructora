@@ -310,7 +310,7 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
     }
   }
 
-  const projectsActive = isHome ? activeHomeSection === 'proyectos' : location.pathname !== '/casas-lujo';
+  const projectsActive = isHome ? activeHomeSection === 'proyectos' : !['/casas-lujo', '/nosotros'].includes(location.pathname);
   const customItems = customNavItems && Children.toArray(customNavItems.props.children);
   const customContact = customItems?.find((item) => item.props['data-header-contact']);
   const contactLink = customContact?.props.children;
@@ -322,7 +322,11 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
     </li>,
     <li key="casas-lujo"><NavLink to="/casas-lujo">{t.header.casas_lujo}</NavLink></li>,
     <li key="nosotros">
-      <Link to="/" state={{ seccionDestino: 'stats' }} aria-current={isHome && activeHomeSection === 'nosotros' ? 'location' : undefined}>
+      <Link
+        to="/"
+        state={{ seccionDestino: 'stats' }}
+        aria-current={location.pathname === '/nosotros' ? 'page' : isHome && activeHomeSection === 'nosotros' ? 'location' : undefined}
+      >
         {t.header.nosotros}
       </Link>
     </li>,

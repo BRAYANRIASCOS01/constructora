@@ -17,11 +17,11 @@ import agentes from '../utils/expertos';
 
 export default function Home() {
   const location = useLocation();
-   const nombresDeseados = ['ludivia','lina','sofia'];
+   const nombresDeseados = ['lina', 'ludivia', 'sofia'];
 
-    const asesores = agentes.filter(({ clave }) =>
-    nombresDeseados.includes(clave)
-    );
+    const asesores = nombresDeseados
+      .map((clave) => agentes.find((agente) => agente.clave === clave))
+      .filter(Boolean);
 
   // Optimized scroll handling with useCallback
   const handleScrollToSection = useCallback((sectionId) => {
@@ -88,25 +88,12 @@ export default function Home() {
       <CompletedProjects />
 
       {/* Experts Section */}
-      <section 
-        id="expertos" 
-        className="section-expertos"
-        aria-label="Nuestro equipo de expertos"
-      >
-        <div className="section-container">
-          <Expertos  listaFiltrada={asesores} />
-        </div>
-      </section>
+      <Expertos listaFiltrada={asesores} sectionId="expertos" />
 
       {/* Footer Section */}
-      <footer 
-        id="contactanos" 
-        className="footer-section"
-        role="contentinfo"
-        aria-label="Información de contacto y pie de página"
-      >
+      <div id="contactanos" className="footer-section">
         <Footer />
-      </footer>
+      </div>
 
       {/* Floating WhatsApp Button */}
       <WhatsAppFloat />

@@ -1,5 +1,31 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./assets/fonts/cormorant-garamond.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/manrope.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --header-clearance: 124px;
+  --cyl-green: #192f29;
+  --cyl-paper: #f5f2e9;
+  --cyl-orange: #b5480b;
+  --cyl-orange-dark: #963c09;
+  --cyl-accent: #ff6600;
+  --cyl-stone: #53645b;
+  --cyl-white: #ffffff;
+  --cyl-sand: #dcd8cd;
+  --cyl-charcoal: #292623;
+  --cyl-beige: #eae5db;
+  --cyl-serif: 'Cormorant Garamond', Georgia, serif;
+  --cyl-sans: 'Manrope', Arial, sans-serif;
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;

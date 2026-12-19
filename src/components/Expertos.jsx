@@ -1,50 +1,142 @@
-import React from "react";
-import "../styles/Expertos.css";
+import { FaWhatsapp } from 'react-icons/fa';
 import { useIdioma } from '../context/IdiomaContext';
-import expertos from '../utils/expertos'; // este array debe tener especialidadClave, nombreClave, etc.
-import SectionDivider from './SectionDivider';
+import expertos from '../utils/expertos';
+import '../styles/Expertos.css';
 
-const Expertos = ({ listaFiltrada = null }) => {
-  const { t } = useIdioma();
- const asesores = listaFiltrada || expertos;
+function toWhatsAppDigits(phone) {
+  return String(phone || '').replace(/\D/g, '');
+}
+
+function WhatsAppPill({ phone, name, copy }) {
+  const digits = toWhatsAppDigits(phone);
+  if (!digits) return null;
+
+  const message = (copy.whatsapp_msg || 'Hola {name}, me gustaría recibir información sobre los proyectos de Casas & Lotes.')
+    .replace('{name}', name);
+  const href = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  const ariaLabel = (copy.whatsapp_aria || 'Escribir por WhatsApp a {name} al {phone}')
+    .replace('{name}', name)
+    .replace('{phone}', phone);
+
   return (
-    <section className="expertos-tarjetas-section" id="expertos">
-      <h2>
-        {t.expertos?.titulo || "Nuestro equipo de"} 
-        <span className="expertos-highlight">{t.expertos?.highlight || "Expertos"}</span>
-      </h2>
+    <a
+      className="experto-whatsapp"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={ariaLabel}
+    >
+      <span className="experto-whatsapp__icon" aria-hidden="true">
+        <FaWhatsapp />
+      </span>
+      <span className="experto-whatsapp__number">{phone}</span>
+    </a>
+  );
+}
 
-      <div className={`expertos-grid ${asesores.length === 1 ? 'una-columna' : 'multi-columna'}`}>
-        {asesores.map((asesor, idx) => (
-          <div className="experto-card" key={idx}>
-            <img
-              src={asesor.imagen}
-              alt={t.expertos[asesor.clave] || asesor.clave}
-              className="experto-img"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="experto-info">
-              <div className="experto-nombre">
-                {asesor.nombre}
-              </div>
-              <div className="experto-cargo">
-                {asesor.cargo || t.expertos[asesor.especialidadClave] || asesor.especialidadClave}
-              </div>
-              <div className="experto-desc">
-                {t.expertos?.atencion || 'Atención directa:'} 
-              </div>
-              <div className="experto-tel">
-                {asesor.telefono}
-              </div>
-              {asesor.telefono2 && (
-                <div className="experto-tel">
-                  {asesor.telefono2}
-                </div>
-              )}
-            </div>
+const Expertos = ({ listaFiltrada = null, sectionId = 'expertos' }) => {
+  const { t } = useIdioma();
+  const copy = t.expertos || {};
+  const asesores = listaFiltrada || expertos;
+
+  const countClass =
+    asesores.length === 1
+      ? 'expertos-grid--single'
+      : asesores.length === 2
+        ? 'expertos-grid--double'
+        : 'expertos-grid--multi';
+
+  return (
+    <section
+      className="expertos-section"
+      id={sectionId || undefined}
+      aria-labelledby={sectionId ? `${sectionId}-heading` : undefined}
+    >
+      <svg
+        className="expertos-decor expertos-decor--top-left"
+        viewBox="0 0 260 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M-20 190C18 118 82 58 190 22C212 14 234 7 254 2" stroke="#192F29" strokeWidth="1.2" opacity="0.55" />
+        <path d="M-16 142C24 86 92 42 208 4" stroke="#2D5A3D" strokeWidth="1" opacity="0.45" />
+        <path d="M-10 98C34 54 98 22 170 -6" stroke="#192F29" strokeWidth="0.9" opacity="0.35" />
+      </svg>
+
+      <svg
+        className="expertos-decor expertos-decor--bottom-right"
+        viewBox="0 0 260 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M280 30C242 102 178 162 70 198C48 206 26 213 6 218" stroke="#192F29" strokeWidth="1.2" opacity="0.55" />
+        <path d="M276 78C236 134 168 178 52 216" stroke="#2D5A3D" strokeWidth="1" opacity="0.45" />
+        <path d="M270 122C226 166 162 198 90 226" stroke="#192F29" strokeWidth="0.9" opacity="0.35" />
+      </svg>
+
+      <div className="expertos-inner">
+        <header className="expertos-header">
+          <div className="expertos-eyebrow">
+            <span className="expertos-eyebrow__line" aria-hidden="true" />
+            <span>{copy.eyebrow || 'Nuestro equipo'}</span>
+            <span className="expertos-eyebrow__line" aria-hidden="true" />
           </div>
-        ))}
+
+          <h2 id={sectionId ? `${sectionId}-heading` : undefined} className="expertos-title">
+            {copy.titulo_inicio || 'Un equipo de'}{' '}
+            <em>{copy.titulo_enfasis || 'expertos'}</em>{' '}
+            {copy.titulo_fin || 'a tu lado'}
+          </h2>
+
+          <p className="expertos-subtitle">
+            {copy.subtitulo || 'Profesionales comprometidos en acompañarte en cada etapa del proceso, con experiencia, confianza y conocimiento del mercado inmobiliario.'}
+          </p>
+        </header>
+
+        <div className={`expertos-grid ${countClass}`}>
+          {asesores.map((asesor) => {
+            const roleText = asesor.roleKey ? copy[asesor.roleKey] : null;
+            const projectText = asesor.projectKey ? copy[asesor.projectKey] : null;
+            const legacyRole = asesor.cargo || (asesor.especialidadClave ? (copy[asesor.especialidadClave] || asesor.especialidadClave) : '');
+            const displayName = asesor.nombre || copy[asesor.clave] || asesor.clave;
+
+            return (
+              <article className="experto-card" key={asesor.clave || displayName}>
+                <div className="experto-media">
+                  <img
+                    src={asesor.imagen}
+                    alt={displayName}
+                    className="experto-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+
+                <div className="experto-info">
+                  <h3 className="experto-nombre">{displayName}</h3>
+
+                  {roleText && projectText ? (
+                    <p className="experto-cargo">
+                      <span>{roleText}</span>
+                      <span>{projectText}</span>
+                    </p>
+                  ) : legacyRole ? (
+                    <p className="experto-cargo">{legacyRole}</p>
+                  ) : null}
+
+                  <span className="experto-divider" aria-hidden="true" />
+
+                  <div className="experto-actions">
+                    <WhatsAppPill phone={asesor.telefono} name={displayName} copy={copy} />
+                    {asesor.telefono2 && (
+                      <WhatsAppPill phone={asesor.telefono2} name={displayName} copy={copy} />
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

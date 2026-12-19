@@ -5,28 +5,34 @@ import yulei from '../assets/expertos/yuleiV.webp';
 import wiliam from '../assets/expertos/wiliam.webp';
 const expertos = [
   {
-    clave: 'sofia',
-    nombre:'Sofía Saavedra',
-    especialidadClave: 'dirComercialCYL',
-    atencion:'atencion',
-    telefono:'+57 3234708860',
-    imagen: sofia
+    clave: 'lina',
+    nombre: 'Lina Encizo',
+    roleKey: 'ejecutiva_comercial',
+    projectKey: 'san_miguel',
+    especialidadClave: 'ejecComSanMiguel',
+    atencion: 'atencion',
+    telefono: '+57 324 441 4141',
+    imagen: lina,
   },
   {
     clave: 'ludivia',
-    nombre:'Ludivia Guapacha',
+    nombre: 'Ludivia Guapacha',
+    roleKey: 'ejecutiva_comercial',
+    projectKey: 'quintas_marbella',
     especialidadClave: 'ejecComQuintas',
-    atencion:'atencion',
-    telefono:'+57 3332488488',
-    imagen: ludi
+    atencion: 'atencion',
+    telefono: '+57 333 248 8488',
+    imagen: ludi,
   },
   {
-    clave: 'lina',
-    nombre:'Lina Encizo',
-    especialidadClave: 'ejecComSanMiguel',
-    atencion:'atencion',
-    telefono:'+57 3244414141',
-    imagen: lina
+    clave: 'sofia',
+    nombre: 'Sofía Saavedra',
+    roleKey: 'directora_comercial',
+    projectKey: 'casas_lotes_sas',
+    especialidadClave: 'dirComercialCYL',
+    atencion: 'atencion',
+    telefono: '+57 323 470 8860',
+    imagen: sofia,
   },
    {
     clave: 'yulei',
