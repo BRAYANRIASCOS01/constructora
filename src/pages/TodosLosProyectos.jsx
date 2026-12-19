@@ -23,9 +23,7 @@ export default function TodosLosProyectos() {
   return (
     <div className="todos-proyectos-container catalog-page">
       <Header />
-      <div className="catalog-breadcrumb">
-        <BreadcrumbSimple />
-      </div>
+      <BreadcrumbSimple />
       <ProjectCatalog key={location.key} navigationFilters={location.state?.filtros} />
       <Expertos listaFiltrada={advisors} sectionId="expertos" />
       <div id="contactanos" className="footer-section">

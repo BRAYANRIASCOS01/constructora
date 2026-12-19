@@ -25,9 +25,7 @@ export default function ProyectosColombia() {
   return (
     <div className="todos-proyectos-container catalog-page">
       <Header />
-      <div className="catalog-breadcrumb">
-        <BreadcrumbSimple />
-      </div>
+      <BreadcrumbSimple />
       <ProjectCatalog
         key={location.key}
         lockedCountry="colombia"

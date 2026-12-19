@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 
-function drawFrame(width, height, logoStart, logoEnd, mobile, expanded) {
+function drawFrame(width, height, logoStart, logoEnd, compact, mobile, expanded) {
   const edge = 0.5;
   const radius = mobile ? 19 : 27;
   const depth = expanded * (mobile ? 40 : 46);
@@ -11,7 +11,7 @@ function drawFrame(width, height, logoStart, logoEnd, mobile, expanded) {
   const rise = 'C ' + bend + ' ' + lower + ' ' + bend + ' ' + edge + ' ' + upperEnd + ' ' + edge;
 
   let top;
-  if (mobile) {
+  if (compact) {
     const left = Math.min(flatEnd, Math.max(radius, logoStart + 17));
     top = 'M .5 ' + (radius + depth) + ' Q .5 ' + lower + ' ' + left + ' ' + lower + ' H ' + flatEnd + ' ' + rise;
   } else {
@@ -43,7 +43,7 @@ function drawFrame(width, height, logoStart, logoEnd, mobile, expanded) {
   return { frame, accent };
 }
 
-export default function HomeHeroOutline({ mobile, reducedMotion }) {
+export default function HomeHeroOutline({ compact = false, mobile = false, reducedMotion }) {
   const outlineRef = useRef(null);
   const frameRef = useRef(null);
   const accentRef = useRef(null);
@@ -63,7 +63,7 @@ export default function HomeHeroOutline({ mobile, reducedMotion }) {
 
     function draw() {
       if (!width || !height) return;
-      const paths = drawFrame(width, height, logoStart, logoEnd, mobile, expanded);
+      const paths = drawFrame(width, height, logoStart, logoEnd, compact, mobile, expanded);
       frame.setAttribute('d', paths.frame);
       accent.setAttribute('d', paths.accent);
     }
@@ -112,7 +112,7 @@ export default function HomeHeroOutline({ mobile, reducedMotion }) {
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', onScroll);
     };
-  }, [mobile, reducedMotion]);
+  }, [compact, mobile, reducedMotion]);
 
   return (
     <svg ref={outlineRef} className="home-hero__outline" aria-hidden="true" focusable="false">

@@ -36,9 +36,7 @@ export default function PropiedadCategoria({ categorySlug }) {
   return (
     <div className="propiedades-route">
       <Header />
-      <div className="catalog-breadcrumb">
-        <BreadcrumbSimple />
-      </div>
+      <BreadcrumbSimple />
 
       <main className="propiedades-page">
         <section className="propiedades-hero">

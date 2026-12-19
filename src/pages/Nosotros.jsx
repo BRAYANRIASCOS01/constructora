@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Header from '../components/Header';
+import Breadcrumb from '../components/Breadcrumb';
 import NosotrosSection from '../components/NosotrosSection';
 import Footer from '../components/Footer';
 import WhatsAppFloat from '../components/WhatsAppFloat';
@@ -13,6 +14,7 @@ export default function Nosotros() {
     <div className="nosotros-route">
       <Header />
       <main className="nosotros-page">
+        <Breadcrumb />
         <NosotrosSection asPage />
       </main>
       <Footer />

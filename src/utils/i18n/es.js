@@ -230,6 +230,8 @@ const es = {
     inicio: 'Inicio',
     ubicacion_actual: 'Ubicación actual',
     navegacion: 'Navegación',
+    aria_label: 'Ruta de navegación',
+    mostrar_niveles: 'Mostrar niveles anteriores',
   },
 
   search: {

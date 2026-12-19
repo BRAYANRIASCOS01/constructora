@@ -1,185 +1,322 @@
-import React from 'react';
-import { useLocation, Link } from 'react-router-dom';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useIdioma } from '../context/IdiomaContext';
-import { MdHome, MdChevronRight, MdLocationOn } from 'react-icons/md';
+import { catalogName, catalogProjects } from '../utils/projectCatalog';
+import '../styles/Breadcrumb.css';
 
-const Breadcrumb = ({ customPath = null }) => {
+function HomeIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="m3 10 9-7 9 7v10H3z" />
+      <path d="M9 20v-7h6v7" />
+    </svg>
+  );
+}
+
+function ChevronIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="m6 3 5 5-5 5" />
+    </svg>
+  );
+}
+
+function MoreIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+      <circle cx="4" cy="10" r="1.4" />
+      <circle cx="10" cy="10" r="1.4" />
+      <circle cx="16" cy="10" r="1.4" />
+    </svg>
+  );
+}
+
+function normalizePath(pathname) {
+  if (!pathname || pathname === '/') return '/';
+  return pathname.replace(/\/+$/, '') || '/';
+}
+
+function buildRoute(pathname, previousPath, t) {
+  const path = normalizePath(pathname);
+  if (path === '/') return [];
+
+  const homeLabel = t.breadcrumb?.inicio || t.header?.inicio || 'Inicio';
+  const home = { label: homeLabel, href: '/' };
+
+  if (path === '/todos-los-proyectos') {
+    return [home, { label: t.header?.todos_proyectos || 'Todos los proyectos', href: path }];
+  }
+  if (path === '/proyectos-colombia') {
+    return [home, { label: t.header?.proyectos_colombia || 'Proyectos Colombia', href: path }];
+  }
+  if (path === '/proyectos-usa') {
+    return [home, { label: t.header?.proyectos_usa || 'Proyectos USA', href: path }];
+  }
+
+  const project = catalogProjects.find((item) => normalizePath(item.to) === path);
+  if (project) {
+    const fromAll = normalizePath(previousPath) === '/todos-los-proyectos';
+    const parent = fromAll
+      ? { label: t.header?.todos_proyectos || 'Todos los proyectos', href: '/todos-los-proyectos' }
+      : project.country === 'usa'
+        ? { label: t.header?.proyectos_usa || 'Proyectos USA', href: '/proyectos-usa' }
+        : { label: t.header?.proyectos_colombia || 'Proyectos Colombia', href: '/proyectos-colombia' };
+
+    return [home, parent, { label: catalogName(project, t.catalogo), href: project.to }];
+  }
+
+  const properties = { label: t.header?.propiedades || 'Propiedades', href: '/propiedades' };
+
+  if (path === '/propiedades') {
+    return [home, properties];
+  }
+  if (path === '/casas-lujo') {
+    return [home, properties, { label: t.header?.casas_lujo || 'Casas de lujo', href: path }];
+  }
+  if (path === '/propiedades/apartamentos') {
+    return [home, properties, { label: t.header?.apartamentos || 'Apartamentos', href: path }];
+  }
+  if (path === '/propiedades/lotes') {
+    return [home, properties, { label: t.header?.lotes || 'Lotes', href: path }];
+  }
+  if (path === '/nosotros') {
+    return [home, { label: t.header?.nosotros || 'Nosotros', href: path }];
+  }
+
+  return [home];
+}
+
+function normalizeCustomItems(items) {
+  return items.map((item) => ({
+    label: item.label,
+    href: item.href ?? item.path ?? '/',
+  }));
+}
+
+export default function Breadcrumb({ items = null, customPath = null, bare = false }) {
   const { t } = useIdioma();
   const location = useLocation();
+  const menuId = useId();
+  const navRef = useRef(null);
+  const listRef = useRef(null);
+  const measureRef = useRef(null);
+  const toggleRef = useRef(null);
+  const shouldRestoreFocusRef = useRef(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // Función para generar el path basado en la ubicación actual
-  const generateBreadcrumbPath = () => {
-    if (customPath) return customPath;
+  const previousPath = location.state?.previousPath || null;
 
-    const pathname = location.pathname;
-    const segments = pathname.split('/').filter(segment => segment !== '');
+  const route = useMemo(() => {
+    const custom = items ?? customPath;
+    if (Array.isArray(custom) && custom.length > 0) {
+      return normalizeCustomItems(custom);
+    }
+    return buildRoute(location.pathname, previousPath, t);
+  }, [items, customPath, location.pathname, previousPath, t]);
 
-    const breadcrumbMap = {
-      'proyectos-colombia': {
-        label: t.proyectos?.colombia || 'Colombia',
-        path: '/proyectos-colombia'
-      },
-      'proyectos-usa': {
-        label: t.proyectos?.usa || 'Estados Unidos',
-        path: '/proyectos-usa'
-      },
-      'todos-los-proyectos': {
-        label: t.todos_proyectos?.hero_titulo || 'Nuestros Proyectos',
-        path: '/todos-los-proyectos'
-      },
-      'rincon-del-lago': {
-        label: t.rincon_detalle?.titulo || 'Rincón del Lago',
-        path: '/rincon-del-lago'
-      },
-      'valle-sereno': {
-        label: t.valle_sereno_detalle?.titulo || 'Valle Sereno',
-        path: '/valle-sereno'
-      },
-      'coral-mall': {
-        label: t.coral_detalle?.titulo || 'Coral Mall',
-        path: '/coral-mall'
+  const routeKey = route.map((item) => `${item.href}:${item.label}`).join('|');
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, routeKey]);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const measure = measureRef.current;
+    if (!nav || !measure || route.length <= 1) {
+      setCollapsed(false);
+      return undefined;
+    }
+
+    let frame = 0;
+
+    function update() {
+      const nextCollapsed = route.length > 2 && measure.scrollWidth > nav.clientWidth + 1;
+      if (collapsed === nextCollapsed) return;
+      const focusedItem = document.activeElement;
+      if (listRef.current?.contains(focusedItem) && !focusedItem.matches('.breadcrumb__home')) {
+        shouldRestoreFocusRef.current = true;
       }
-    };
+      setMenuOpen(false);
+      setCollapsed(nextCollapsed);
+    }
 
-    const breadcrumbs = [
-      {
-        label: t.header?.inicio || 'Inicio',
-        path: '/',
-        icon: <MdHome />
-      }
-    ];
+    function schedule() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    }
 
-    let currentPath = '';
-    segments.forEach((segment, index) => {
-      currentPath += `/${segment}`;
-      
-      if (breadcrumbMap[segment]) {
-        breadcrumbs.push({
-          label: breadcrumbMap[segment].label,
-          path: currentPath,
-          icon: <MdLocationOn />
-        });
-      }
+    update();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(nav);
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) schedule();
     });
 
-    return breadcrumbs;
-  };
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [route.length, routeKey, collapsed]);
 
-  const breadcrumbs = generateBreadcrumbPath();
+  useLayoutEffect(() => {
+    if (!shouldRestoreFocusRef.current) return;
+    shouldRestoreFocusRef.current = false;
+    if (collapsed) {
+      toggleRef.current?.focus();
+    } else {
+      const firstLevel = listRef.current?.querySelector('a:not(.breadcrumb__home)');
+      (firstLevel || listRef.current?.querySelector('a'))?.focus();
+    }
+  }, [collapsed]);
 
-  console.log('Breadcrumb component rendering:', {
-    pathname: location.pathname,
-    breadcrumbsLength: breadcrumbs.length,
-    breadcrumbs: breadcrumbs
-  });
+  useEffect(() => {
+    if (!menuOpen) return undefined;
 
-  // No mostrar breadcrumb en la página principal
-  if (breadcrumbs.length <= 1) {
-    console.log('Breadcrumb not showing - only home page');
+    function handleClickOutside(event) {
+      if (!navRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    }
+
+    document.addEventListener('click', handleClickOutside);
+    return () => document.removeEventListener('click', handleClickOutside);
+  }, [menuOpen]);
+
+  if (route.length <= 1) {
     return null;
   }
 
-  return (
-    <div style={{
-      background: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)',
-      borderBottom: '1px solid #e2e8f0',
-      padding: '12px 0',
-      position: 'relative',
-      zIndex: 10,
-      width: '100%',
-      marginTop: '90px' // Ajustar para el header fijo
-    }}>
-      <div style={{
-        maxWidth: '1200px',
-        margin: '0 auto',
-        padding: '0 1rem'
-      }}>
-        <nav style={{
-          display: 'flex',
-          alignItems: 'center',
-          listStyle: 'none',
-          margin: 0,
-          padding: 0,
-          fontSize: '14px',
-          color: '#64748b',
-          overflowX: 'auto'
-        }}>
-          {breadcrumbs.map((breadcrumb, index) => (
-            <div key={index} style={{
-              display: 'flex',
-              alignItems: 'center',
-              flexShrink: 0
-            }}>
-              {index === breadcrumbs.length - 1 ? (
-                // Último elemento (página actual)
-                <span style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '8px 12px',
-                  color: '#ffffff',
-                  fontWeight: '600',
-                  background: 'linear-gradient(135deg, #ff6600 0%, #ff8533 100%)',
-                  borderRadius: '8px',
-                  fontSize: '14px'
-                }}>
-                  <span style={{ display: 'flex', alignItems: 'center' }}>
-                    {breadcrumb.icon}
-                  </span>
-                  <span>{breadcrumb.label}</span>
-                </span>
-              ) : (
-                // Elementos navegables
-                <Link 
-                  to={breadcrumb.path} 
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    padding: '8px 12px',
-                    color: '#64748b',
-                    textDecoration: 'none',
-                    borderRadius: '8px',
-                    transition: 'all 0.2s ease',
-                    fontSize: '14px'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.target.style.color = '#ff6600';
-                    e.target.style.background = 'rgba(255, 102, 0, 0.05)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.target.style.color = '#64748b';
-                    e.target.style.background = 'transparent';
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center' }}>
-                    {breadcrumb.icon}
-                  </span>
-                  <span>{breadcrumb.label}</span>
-                </Link>
-              )}
-              
-              {/* Separador */}
-              {index < breadcrumbs.length - 1 && (
-                <span style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '24px',
-                  height: '24px',
-                  color: '#94a3b8',
-                  margin: '0 4px',
-                  fontSize: '16px'
-                }}>
-                  <MdChevronRight />
-                </span>
-              )}
-            </div>
-          ))}
-        </nav>
-      </div>
-    </div>
-  );
-};
+  const lastIndex = route.length - 1;
+  const homeItem = route[0];
+  const middleItems = route.slice(1, lastIndex);
+  const currentItem = route[lastIndex];
+  const navLabel = t.breadcrumb?.aria_label || 'Ruta de navegación';
+  const showLevelsLabel = t.breadcrumb?.mostrar_niveles || 'Mostrar niveles anteriores';
 
-export default Breadcrumb; 
+  function handleKeyDown(event) {
+    if (event.key === 'Escape' && menuOpen) {
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    }
+  }
+
+  const navElement = (
+    <nav
+      ref={navRef}
+      className="breadcrumb"
+      aria-label={navLabel}
+      onKeyDown={handleKeyDown}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+      }}
+    >
+      <ol ref={measureRef} className="breadcrumb__list breadcrumb__measure" aria-hidden="true" inert>
+        <li>
+          <span className="breadcrumb__link breadcrumb__home">
+            <HomeIcon />
+          </span>
+        </li>
+        {middleItems.map((item) => (
+          <li key={`${item.href}-${item.label}`}>
+            <span className="breadcrumb__separator">
+              <ChevronIcon />
+            </span>
+            <span className="breadcrumb__link">{item.label}</span>
+          </li>
+        ))}
+        <li>
+          <span className="breadcrumb__separator">
+            <ChevronIcon />
+          </span>
+          <span className="breadcrumb__current">{currentItem.label}</span>
+        </li>
+      </ol>
+
+      <ol ref={listRef} className="breadcrumb__list">
+        <li>
+          <Link
+            to={homeItem.href}
+            className="breadcrumb__link breadcrumb__home"
+            aria-label={homeItem.label}
+            title={homeItem.label}
+          >
+            <HomeIcon />
+          </Link>
+        </li>
+
+        {collapsed ? (
+          <li className="breadcrumb__overflow">
+            <span className="breadcrumb__separator" aria-hidden="true">
+              <ChevronIcon />
+            </span>
+            <button
+              ref={toggleRef}
+              type="button"
+              className="breadcrumb__toggle"
+              aria-expanded={menuOpen}
+              aria-controls={menuId}
+              aria-label={showLevelsLabel}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <MoreIcon />
+            </button>
+            <ul id={menuId} className="breadcrumb__menu" hidden={!menuOpen}>
+              {middleItems.map((item) => (
+                <li key={`${item.href}-${item.label}`}>
+                  <Link to={item.href} onClick={() => setMenuOpen(false)}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          middleItems.map((item) => (
+            <li key={`${item.href}-${item.label}`}>
+              <span className="breadcrumb__separator" aria-hidden="true">
+                <ChevronIcon />
+              </span>
+              <Link to={item.href} className="breadcrumb__link">
+                {item.label}
+              </Link>
+            </li>
+          ))
+        )}
+
+        <li>
+          <span className="breadcrumb__separator" aria-hidden="true">
+            <ChevronIcon />
+          </span>
+          <span className="breadcrumb__current" aria-current="page" title={currentItem.label}>
+            {currentItem.label}
+          </span>
+        </li>
+      </ol>
+    </nav>
+  );
+
+  if (bare) return navElement;
+  return <div className="breadcrumb-shell">{navElement}</div>;
+}

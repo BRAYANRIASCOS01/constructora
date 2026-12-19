@@ -25,42 +25,6 @@ const SOCIAL_LINKS = [
   },
 ];
 
-function ArchitecturalLineArt() {
-  return (
-    <svg
-      className="site-footer__art"
-      viewBox="0 0 460 190"
-      fill="none"
-      aria-hidden="true"
-    >
-      {/* Left building */}
-      <path d="M98 158V86L180 62V158" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M98 86L180 62" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M180 62L236 74V158" stroke="currentColor" strokeWidth="1.1" />
-      <path d="M108 106H172M108 124H172M108 142H172" stroke="currentColor" strokeWidth="0.9" opacity="0.7" />
-      <path d="M126 80V158M148 73V158M170 66V158" stroke="currentColor" strokeWidth="0.9" opacity="0.65" />
-      {/* Main modern building */}
-      <path d="M196 158V48L362 18V158" stroke="currentColor" strokeWidth="1.35" />
-      <path d="M196 58L362 28M196 68L362 38" stroke="currentColor" strokeWidth="1" opacity="0.85" />
-      <path d="M362 18L406 44V158" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M362 32L406 56M362 46L406 68" stroke="currentColor" strokeWidth="0.9" opacity="0.75" />
-      {/* Vertical mullions */}
-      <path d="M226 53V158M244 50V158M256 48V158M268 46V158M280 44V158M292 42V158M318 37V158M340 33V158" stroke="currentColor" strokeWidth="0.95" opacity="0.72" />
-      {/* Horizontal slabs */}
-      <path d="M196 102H362M196 112H362M292 128H362" stroke="currentColor" strokeWidth="1" opacity="0.8" />
-      {/* Stylized trees */}
-      <circle cx="58" cy="128" r="18" stroke="currentColor" strokeWidth="0.95" opacity="0.55" />
-      <path d="M58 128V160" stroke="currentColor" strokeWidth="0.95" opacity="0.55" />
-      <circle cx="80" cy="118" r="22" stroke="currentColor" strokeWidth="0.95" opacity="0.6" />
-      <path d="M80 118V160M80 132L70 124M80 138L90 128" stroke="currentColor" strokeWidth="0.9" opacity="0.55" />
-      <circle cx="424" cy="122" r="20" stroke="currentColor" strokeWidth="0.95" opacity="0.6" />
-      <path d="M424 122V160M424 134L416 126M424 138L434 130" stroke="currentColor" strokeWidth="0.9" opacity="0.55" />
-      {/* Base wave */}
-      <path d="M0 164C120 148 250 176 460 152" stroke="currentColor" strokeWidth="1.2" opacity="0.75" />
-    </svg>
-  );
-}
-
 export default function Footer() {
   const { t } = useIdioma();
   const copy = t.footer || {};
@@ -174,7 +138,6 @@ export default function Footer() {
           </div>
         </div>
 
-        <ArchitecturalLineArt />
         <div className="site-footer__bottom-wave" aria-hidden="true">
           <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
             <path d="M0 18C280 56 540 2 840 30C1100 54 1280 12 1440 24" fill="none" stroke="#f5f2e9" strokeWidth="2.4" opacity="0.88" />

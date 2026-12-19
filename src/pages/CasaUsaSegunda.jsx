@@ -8,6 +8,7 @@ import Footer from "../components/Footer";
 import Expertos from '../components/Expertos';
 import WhatsAppFloat from "../components/WhatsAppFloat";
 import Header from '../components/Header';
+import BreadcrumbSimple from '../components/BreadcrumbSimple';
 import GaleriaProyecto from "../components/GaleriaProyecto";
 import ContactoCTA from "../components/ContactoCTA";
 import agentes from '../utils/expertos';
@@ -25,6 +26,7 @@ const CasaUsaSegunda = () => {
     return (
      <>
         <Header/>
+        <BreadcrumbSimple />
        <section id="inicio">
         <Slider contenido={slidesUSA} namespace="casa_segunda_usa"/>
       </section>

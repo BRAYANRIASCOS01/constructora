@@ -45,7 +45,7 @@ export default function HomeHero() {
   const layout = useSyncExternalStore(subscribeToLayout, getLayout);
   const mobile = layout === 'mobile';
   const stacked = mobile || layout === 'tablet-portrait';
-  const curved = mobile || layout === 'desktop';
+  const compactHeader = layout !== 'desktop';
   const project = featuredProjects[activeIndex];
   const autoplay = playing ?? !reducedMotion;
   const running = autoplay && firstPhotoSettled && inView && pageAvailable && !hovered && !keyboardFocus;
@@ -211,13 +211,13 @@ export default function HomeHero() {
     <section
       ref={heroRef}
       id="inicio"
-      className={curved ? 'home-hero home-hero--curved' : 'home-hero'}
+      className="home-hero home-hero--curved"
       aria-labelledby="home-title"
       onKeyDown={handleGalleryKey}
       onFocus={(event) => updateKeyboardFocus(event.target)}
       onBlur={(event) => updateKeyboardFocus(event.relatedTarget)}
     >
-      {curved && <HomeHeroOutline mobile={mobile} reducedMotion={reducedMotion} />}
+      <HomeHeroOutline compact={compactHeader} mobile={mobile} reducedMotion={reducedMotion} />
       {stacked ? [photo, controls, copy, mobile && contactButton] : [copy, photo]}
     </section>
   );

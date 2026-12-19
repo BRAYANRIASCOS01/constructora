@@ -9,6 +9,7 @@ import Expertos from '../components/Expertos';
 import Footer from '../components/Footer';
 import ContactoCTA from '../components/ContactoCTA';
 import Header from '../components/Header';
+import BreadcrumbSimple from '../components/BreadcrumbSimple';
 function TerrenosFuturos() {
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -23,6 +24,7 @@ function TerrenosFuturos() {
     return (
         <>
            <Header/>
+           <BreadcrumbSimple />
         <section id="inicio">
         <Slider contenido={slidesUSA} namespace="terrenos"/>
       </section>

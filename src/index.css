@@ -14,6 +14,7 @@
 
 :root {
   --header-clearance: 124px;
+  --cyl-mobile-gutter: 20px;
   --cyl-green: #192f29;
   --cyl-paper: #f5f2e9;
   --cyl-orange: #b5480b;

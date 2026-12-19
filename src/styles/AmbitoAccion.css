@@ -8,7 +8,19 @@
   --portfolio-shade-top: linear-gradient(180deg, #10271fe8, #10271fb8 10%, #10271f48 19%, transparent 30%);
   font: 400 14px/1.5 Manrope, Arial, sans-serif;
   color: var(--portfolio-green);
-  background: #f1eae2;
+  background: linear-gradient(
+    180deg,
+    rgb(241 234 226 / 0%) 0%,
+    rgb(241 234 226 / 14%) 5%,
+    rgb(241 234 226 / 50%) 11%,
+    rgb(241 234 226 / 86%) 17%,
+    #f1eae2 22%,
+    #f1eae2 78%,
+    rgb(241 234 226 / 86%) 83%,
+    rgb(241 234 226 / 50%) 89%,
+    rgb(241 234 226 / 14%) 95%,
+    rgb(241 234 226 / 0%) 100%
+  );
   text-align: left;
 }
 
@@ -19,9 +31,9 @@
 }
 
 .portfolio__frame {
-  max-width: 1500px;
+  width: min(calc(100% - 32px), 1360px);
   margin-inline: auto;
-  padding: 48px clamp(18px, 3.4vw, 58px) 44px;
+  padding-block: 52px 56px;
 }
 
 .portfolio__divider {
@@ -302,7 +314,7 @@
 }
 
 @media (max-width: 767.98px) {
-  .portfolio__frame { padding: 28px 14px; }
+  .portfolio__frame { padding-block: 32px 36px; }
   .portfolio__divider { margin-bottom: 22px; }
   .portfolio__panel { padding: 25px 18px 26px; border-radius: 20px; }
   .portfolio__header { margin-bottom: 22px; }
@@ -357,6 +369,10 @@
   .portfolio .portfolio__detail .portfolio__eyebrow { line-height: 1.4; letter-spacing: .12em; }
   .portfolio .portfolio__description { margin: 6px 0; font-size: 12px; }
   .portfolio .portfolio__link { max-width: 100%; padding: 9px 0; }
+}
+
+@media (max-width: 560px) {
+  .portfolio__frame { width: calc(100% - 16px); }
 }
 
 @media (max-width: 360px) {

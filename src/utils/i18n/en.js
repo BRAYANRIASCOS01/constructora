@@ -227,6 +227,8 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     inicio: 'Home',
     ubicacion_actual: 'Current location',
     navegacion: 'Navigation',
+    aria_label: 'Breadcrumb',
+    mostrar_niveles: 'Show previous levels',
   },
 
   search: {

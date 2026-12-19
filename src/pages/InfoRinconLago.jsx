@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
 import { getNavigationMarker } from '../utils/navigation';
-import Breadcrumb from "../components/Breadcrumb";
 import BreadcrumbSimple from "../components/BreadcrumbSimple";
 import Slider from "../components/Slider";
 import slidesRinconLago from "../utils/slidesRinconLago";
