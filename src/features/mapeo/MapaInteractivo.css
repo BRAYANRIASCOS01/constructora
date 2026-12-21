@@ -232,6 +232,30 @@
   color: #fff;
 }
 
+.mapa-interactivo__choices--select {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mapa-interactivo__choices--select select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--mapa-borde);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--mapa-verde);
+  font: inherit;
+}
+
+.mapa-interactivo__choices--select select:focus-visible {
+  outline: 3px solid var(--mapa-naranja);
+  outline-offset: 2px;
+}
+
 .mapa-interactivo__details {
   margin: 16px 0 0;
   border-top: 1px solid var(--mapa-borde);

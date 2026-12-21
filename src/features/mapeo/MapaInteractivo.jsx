@@ -126,7 +126,7 @@ function getApproachOffset(anchor, size, frameStart, frameEnd, focus) {
 
 export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   const [layerId, setLayerId] = useState(layers[0].id);
-  const [mode, setMode] = useState('overlay');
+  const [mode, setMode] = useState(layers[0].planOnly ? 'plan' : 'overlay');
   const [selectedId, setSelectedId] = useState(null);
   const [zoomIndex, setZoomIndex] = useState(0);
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
@@ -266,7 +266,8 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
 
   function selectLayer(nextLayer, nextMode = 'overlay') {
     cancelPanoramaApproach();
-    if (nextLayer.id !== layerId) {
+    const keepSelection = nextLayer.id === layerId && !(nextLayer.planOnly && nextMode === 'photo');
+    if (!keepSelection) {
       setSelectedId(null);
       setMobileDetailsOpen(false);
     }
@@ -276,7 +277,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
     if ((mode === 'plan' || nextMode === 'plan') && (mode !== nextMode || layerId !== nextLayer.id)) {
       const nextPlan = nextMode === 'plan' ? nextLayer.plan : null;
       const nextItems = nextPlan?.items ?? nextLayer.items;
-      const item = nextLayer.id === layerId && nextItems.find(({ id }) => id === selectedId);
+      const item = keepSelection && nextItems.find(({ id }) => id === selectedId);
       if (item) {
         locateItem(item, nextPlan?.viewBox ?? viewBox, true);
       } else {
@@ -287,16 +288,17 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
 
   function selectItem(id) {
     cancelPanoramaApproach();
-    if (mode === 'photo') setMode('overlay');
+    if (mode === 'photo' && id) setMode(layer.planOnly ? 'plan' : 'overlay');
     if (id !== selectedId) setMobileDetailsOpen(false);
     setSelectedId(id);
   }
 
   function selectAndLocateItem(id, fromPanel = false) {
     selectItem(id);
-    const item = mapItems.find((candidate) => candidate.id === id);
+    const targetPlan = mode === 'photo' && layer.planOnly ? layer.plan : plan;
+    const item = (targetPlan?.items ?? layer.items).find((candidate) => candidate.id === id);
     if (layer.focusSelection) {
-      locateItem(item, activeViewBox);
+      locateItem(item, targetPlan?.viewBox ?? viewBox, targetPlan !== plan);
     } else if (fromPanel && isZoomed) {
       setMapView(zoomIndex, [
         (item.labelX - mapX) / mapWidth,
@@ -306,6 +308,10 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   }
 
   function showOverview() {
+    if (mode === 'photo' && layer.planOnly) {
+      selectLayer(layer, 'plan');
+      return;
+    }
     selectItem(null);
     setMapView(0, [0.5, 0.5]);
   }
@@ -402,13 +408,15 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
           <div className="mapa-interactivo__modes" role="group" aria-label={copy.viewMode}>
             {layers.map((option) => (
               <Fragment key={option.id}>
-                <button
-                  type="button"
-                  aria-pressed={mode === 'overlay' && layerId === option.id}
-                  onClick={() => selectLayer(option)}
-                >
-                  {option.label}
-                </button>
+                {!option.planOnly && (
+                  <button
+                    type="button"
+                    aria-pressed={mode === 'overlay' && layerId === option.id}
+                    onClick={() => selectLayer(option)}
+                  >
+                    {option.label}
+                  </button>
+                )}
                 {option.plan && (
                   <button
                     type="button"
@@ -490,7 +498,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
                   key={item.id}
                   ref={selectedId === item.id ? selectedLot : null}
                   role="button"
-                  tabIndex={0}
+                  tabIndex={layer.selectChoices && selectedId !== item.id ? -1 : 0}
                   aria-label={copy.selectItem(layer.itemName(item.id))}
                   aria-pressed={selectedId === item.id}
                   onClick={(event) => {
@@ -536,7 +544,9 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
           </svg>
         </div>
 
-        <p className="mapa-interactivo__legend">{plan?.legend ?? layer.legend}</p>
+        <p className="mapa-interactivo__legend">
+          {plan?.legend ?? (showOverlay ? layer.legend : copy.photoLegend ?? layer.legend)}
+        </p>
       </div>
 
       <aside
@@ -571,7 +581,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
           <DetailList rows={details} className="mapa-interactivo__full-details" summaryCards={layer.summaryCards} />
           {showMobileSheet && (
             <p className="mapa-interactivo__sheet-summary">
-              {details.slice(0, 2).map(([, value]) => value).join(' · ')}
+              {details.slice(0, 2).map(([label, value]) => `${label}: ${value}`).join(' · ')}
             </p>
           )}
         </div>
@@ -637,30 +647,51 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
           </details>
         )}
 
-        <div className="mapa-interactivo__choices" role="group" aria-label={layer.itemListLabel ?? layer.label}>
-          {layer.items.map((item) => (
-            <button
-              key={item.id}
-              ref={selectedId === item.id ? selectedChoice : null}
-              type="button"
-              aria-label={layer.itemName(item.id)}
-              aria-pressed={selectedId === item.id}
-              onClick={() => {
-                selectAndLocateItem(item.id, true);
+        {layer.selectChoices ? (
+          <label className="mapa-interactivo__choices mapa-interactivo__choices--select">
+            {layer.itemListLabel}
+            <select
+              ref={selectedChoice}
+              value={selectedId ?? ''}
+              onChange={(event) => {
+                if (!event.target.value) {
+                  showOverview();
+                  return;
+                }
+                selectAndLocateItem(event.target.value, true);
                 focusMobileDetails();
               }}
             >
-              {layer.shortChoices ? item.id : layer.itemName(item.id)}
-            </button>
-          ))}
-        </div>
+              <option value="">{layer.emptyTitle}</option>
+              {layer.items.map(({ id }) => <option key={id} value={id}>{layer.itemName(id)}</option>)}
+            </select>
+          </label>
+        ) : (
+          <div className="mapa-interactivo__choices" role="group" aria-label={layer.itemListLabel ?? layer.label}>
+            {layer.items.map((item) => (
+              <button
+                key={item.id}
+                ref={selectedId === item.id ? selectedChoice : null}
+                type="button"
+                aria-label={layer.itemName(item.id)}
+                aria-pressed={selectedId === item.id}
+                onClick={() => {
+                  selectAndLocateItem(item.id, true);
+                  focusMobileDetails();
+                }}
+              >
+                {layer.shortChoices ? item.id : layer.itemName(item.id)}
+              </button>
+            ))}
+          </div>
+        )}
 
         {selected && (
           <button className="mapa-interactivo__reset" type="button" onClick={clearSelection}>
             {copy.clearSelection}
           </button>
         )}
-        <p className="mapa-interactivo__note">{copy.note}</p>
+        {copy.note && <p className="mapa-interactivo__note">{copy.note}</p>}
       </aside>
     </section>
   );
