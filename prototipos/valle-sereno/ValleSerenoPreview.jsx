@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { useIdioma } from '../../src/context/IdiomaContext';
-import catalogue from '../../src/features/mapeo/data/valle-sereno-etapa-1.json';
-import sitePlan from '../../src/features/mapeo/data/valle-sereno-etapa-1-plano.json';
 import MapaInteractivo from '../../src/features/mapeo/MapaInteractivo';
+import { getStage1ListPrice, stage1Catalogue as catalogue } from '../../src/features/valle-sereno/catalogoEtapa1';
+import { rotateLotClockwise, rotateViewBoxClockwise, terrainViewBox } from '../../src/features/valle-sereno/orientacion';
 import ValleSerenoTerrain from './ValleSerenoTerrain';
-import { rotateLotClockwise, rotateViewBoxClockwise, terrainViewBox } from './valleSerenoOrientation';
 import photo from './foto-aerea.jpg';
 import './preview.css';
 
@@ -13,6 +12,7 @@ const aerialImage = { src: photo, width: 1152, height: 1536 };
 const photoViewBox = `0 0 ${aerialImage.width} ${aerialImage.height}`;
 const rotatedLots = catalogue.lots.map(rotateLotClockwise);
 
+const sitePlan = catalogue.plan;
 const [planX, planY, planWidth, planHeight] = sitePlan.viewBox.split(' ').map(Number);
 const planHeightWithLabels = planHeight + 90;
 const rotatedPlanViewBox = rotateViewBoxClockwise([planX, planY, planWidth, planHeightWithLabels].join(' '));
@@ -200,9 +200,8 @@ function getLayers(copy) {
       if (!lot) return [];
 
       const fields = copy.lotFields;
-      const price = lot.price?.status === 'listed' && Number.isFinite(lot.price.amount)
-        ? money.format(lot.price.amount)
-        : copy.pending;
+      const amount = getStage1ListPrice(lot.id);
+      const price = amount === null ? copy.pending : money.format(amount);
 
       return [
         [fields.availability, copy.availability[lot.availability] ?? copy.pending],

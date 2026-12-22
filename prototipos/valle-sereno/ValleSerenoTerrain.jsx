@@ -1,5 +1,7 @@
 import { useId } from 'react';
-import sitePlan from '../../src/features/mapeo/data/valle-sereno-etapa-1-plano.json';
+import { stage1Catalogue } from '../../src/features/valle-sereno/catalogoEtapa1';
+
+const sitePlan = stage1Catalogue.plan;
 
 const fields = [
   { d: 'M-45 -1510 H1220 L1050 -820 310 -790 -45 -945Z', fill: '#b2aa79', rows: true },
