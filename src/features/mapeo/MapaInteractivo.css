@@ -103,6 +103,7 @@
 .mapa-interactivo__viewport {
   overflow: hidden;
   background: #344b3d;
+  touch-action: pan-x pan-y;
 }
 
 .mapa-interactivo__viewport[data-zoomed] {

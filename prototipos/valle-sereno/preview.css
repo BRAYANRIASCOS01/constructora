@@ -204,19 +204,16 @@
 }
 
 .mapeo-preview .mapa-interactivo__view:not([data-plan]) .mapa-interactivo__zone text {
-  display: none;
+  --lot-label-zoom: 12;
+  opacity: clamp(0, calc(1 + (var(--map-zoom) - var(--lot-label-zoom)) * 100), 1);
   fill: #263c2b;
   stroke: none;
   font-size: 13px;
 }
 
-.mapeo-preview .mapa-interactivo__view:not([data-plan]):is([data-zoom="12"], [data-zoom="16"]) .mapa-interactivo__zone text {
-  display: block;
-}
-
 @media (min-width: 691px) {
-  .mapeo-preview .mapa-interactivo__view:not([data-plan]):is([data-zoom="6"], [data-zoom="8"]) .mapa-interactivo__zone text {
-    display: block;
+  .mapeo-preview .mapa-interactivo__view:not([data-plan]) .mapa-interactivo__zone text {
+    --lot-label-zoom: 6;
   }
 }
 

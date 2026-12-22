@@ -1,5 +1,6 @@
-import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useId, useLayoutEffect, useRef, useState } from 'react';
 import { FiCamera, FiChevronDown, FiX } from 'react-icons/fi';
+import { bindMapPinchZoom } from './mapPinchZoom';
 import './MapaInteractivo.css';
 
 const defaultZoomLevels = [1, 1.25, 1.5, 2, 2.5, 3];
@@ -113,9 +114,9 @@ function DetailList({ rows, className, summaryCards }) {
   );
 }
 
-function centerMap(viewport, x, y) {
-  viewport.scrollLeft = viewport.scrollWidth * x - viewport.clientWidth / 2;
-  viewport.scrollTop = viewport.scrollHeight * y - viewport.clientHeight / 2;
+function positionMap(viewport, x, y, offsetX = viewport.clientWidth / 2, offsetY = viewport.clientHeight / 2) {
+  viewport.scrollLeft = viewport.scrollWidth * x - offsetX;
+  viewport.scrollTop = viewport.scrollHeight * y - offsetY;
 }
 
 function getApproachOffset(anchor, size, frameStart, frameEnd, focus) {
@@ -131,10 +132,12 @@ function getViewBox(layer, mode, photoViewBox) {
 }
 
 export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLevels = defaultZoomLevels }) {
+  const minZoom = zoomLevels[0];
+  const maxZoom = zoomLevels.at(-1);
   const [layerId, setLayerId] = useState(layers[0].id);
   const [mode, setMode] = useState(layers[0].planOnly ? 'plan' : 'overlay');
   const [selectedId, setSelectedId] = useState(null);
-  const [zoomIndex, setZoomIndex] = useState(0);
+  const [zoom, setZoom] = useState(minZoom);
   const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
   const selectedChoice = useRef(null);
   const selectedLot = useRef(null);
@@ -144,7 +147,8 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
   const mapViewport = useRef(null);
   const mapContent = useRef(null);
   const panoramaApproach = useRef(null);
-  const nextCenter = useRef(null);
+  const nextPosition = useRef(null);
+  const renderedZoom = useRef(minZoom);
   const dragStart = useRef(null);
   const layer = layers.find(({ id }) => id === layerId);
   const showOverlay = mode !== 'photo';
@@ -161,15 +165,38 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
   );
   const panorama = selected && layer.panorama?.lotId === selected.id ? layer.panorama : null;
   const [mapX, mapY, mapWidth, mapHeight] = activeViewBox.trim().split(/[\s,]+/).map(Number);
-  const zoom = zoomLevels[zoomIndex];
-  const isZoomed = zoomIndex > 0;
+  const isZoomed = zoom > minZoom;
+
+  const cancelPanoramaApproach = useCallback(() => {
+    panoramaApproach.current?.cancel();
+    panoramaApproach.current = null;
+  }, []);
+
+  const setMapView = useCallback((level, position, afterRender = false) => {
+    cancelPanoramaApproach();
+    if (level === renderedZoom.current && !afterRender) {
+      nextPosition.current = null;
+      positionMap(mapViewport.current, ...position);
+    } else {
+      nextPosition.current = position;
+    }
+    setZoom(level);
+  }, [cancelPanoramaApproach]);
 
   useLayoutEffect(() => {
-    if (nextCenter.current) {
-      centerMap(mapViewport.current, ...nextCenter.current);
-      nextCenter.current = null;
+    renderedZoom.current = zoom;
+    if (nextPosition.current) {
+      positionMap(mapViewport.current, ...nextPosition.current);
+      nextPosition.current = null;
     }
-  }, [zoomIndex, layerId, mode]);
+  }, [zoom, layerId, mode]);
+
+  useLayoutEffect(() => bindMapPinchZoom(mapViewport.current, {
+    getZoom: () => renderedZoom.current,
+    minZoom,
+    maxZoom,
+    onZoom: setMapView,
+  }), [minZoom, maxZoom, setMapView]);
 
   useLayoutEffect(() => {
     if (!showMobileSheet || !window.matchMedia(mobileLayout).matches) return;
@@ -194,28 +221,13 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
 
   useLayoutEffect(() => () => panoramaApproach.current?.cancel(), []);
 
-  function cancelPanoramaApproach() {
-    panoramaApproach.current?.cancel();
-    panoramaApproach.current = null;
-  }
-
-  function setMapView(index, center, afterRender = false) {
-    cancelPanoramaApproach();
-    if (index === zoomIndex && !afterRender) {
-      centerMap(mapViewport.current, ...center);
-      return;
-    }
-    nextCenter.current = center;
-    setZoomIndex(index);
-  }
-
-  function changeZoom(index) {
+  function changeZoom(level) {
     const viewport = mapViewport.current;
     let center = [
       (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth,
       (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight,
     ];
-    if (index > zoomIndex && showOverlay && selectedGeometry) {
+    if (level > zoom && showOverlay && selectedGeometry) {
       const x = (selectedGeometry.labelX - mapX) / mapWidth;
       const y = (selectedGeometry.labelY - mapY) / mapHeight;
       const offsetX = x * viewport.scrollWidth - viewport.scrollLeft;
@@ -224,7 +236,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
         center = [x, y];
       }
     }
-    setMapView(index, center);
+    setMapView(level, center);
   }
 
   function startPan(event) {
@@ -264,7 +276,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
       lotViewportShare * width / bounds.width,
       lotViewportShare * height / bounds.height,
     );
-    const target = Math.max(0, zoomLevels.findLastIndex((level) => level <= fitLimit));
+    const target = zoomLevels.findLast((level) => level <= fitLimit) ?? minZoom;
     setMapView(target, [
       (bounds.x + bounds.width / 2 - x) / width,
       (bounds.y + bounds.height / 2 - y) / height,
@@ -292,7 +304,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
       if (item) {
         locateItem(item, nextViewBox, true, nextMode === 'overlay' ? nextLayer.focusZoom : undefined);
       } else {
-        setMapView(0, [0.5, 0.5], true);
+        setMapView(minZoom, [0.5, 0.5], true);
       }
     }
   }
@@ -313,7 +325,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
       locateItem(item, getViewBox(layer, targetMode, viewBox), targetMode !== mode,
         targetMode === 'overlay' ? layer.focusZoom : undefined);
     } else if (fromPanel && isZoomed) {
-      setMapView(zoomIndex, [
+      setMapView(zoom, [
         (item.labelX - mapX) / mapWidth,
         (item.labelY - mapY) / mapHeight,
       ]);
@@ -326,7 +338,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
       return;
     }
     selectItem(null);
-    setMapView(0, [0.5, 0.5]);
+    setMapView(minZoom, [0.5, 0.5]);
   }
 
   function focusMobileDetails() {
@@ -448,15 +460,20 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
             )}
           </div>
           <div className="mapa-interactivo__zoom" role="group" aria-label={copy.zoomControls}>
-            <button type="button" aria-label={copy.zoomOut} disabled={!isZoomed} onClick={() => changeZoom(zoomIndex - 1)}>
+            <button
+              type="button"
+              aria-label={copy.zoomOut}
+              disabled={!isZoomed}
+              onClick={() => changeZoom(zoomLevels.findLast((level) => level < zoom) ?? minZoom)}
+            >
               −
             </button>
-            <output aria-label={copy.zoomLevel}>{zoom * 100}%</output>
+            <output aria-label={copy.zoomLevel}>{Math.round(zoom * 100)}%</output>
             <button
               type="button"
               aria-label={copy.zoomIn}
-              disabled={zoomIndex === zoomLevels.length - 1}
-              onClick={() => changeZoom(zoomIndex + 1)}
+              disabled={zoom >= maxZoom}
+              onClick={() => changeZoom(zoomLevels.find((level) => level > zoom) ?? maxZoom)}
             >
               +
             </button>
@@ -465,7 +482,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
                 {layer.overviewLabel}
               </button>
             ) : (
-              <button className="mapa-interactivo__zoom-reset" type="button" disabled={!isZoomed} onClick={() => changeZoom(0)}>
+              <button className="mapa-interactivo__zoom-reset" type="button" disabled={!isZoomed} onClick={() => changeZoom(minZoom)}>
                 {copy.resetZoom}
               </button>
             )}
@@ -492,7 +509,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
         >
           <svg
             className="mapa-interactivo__view"
-            style={{ width: (zoom * 100) + '%' }}
+            style={{ width: `${zoom * 100}%`, '--map-zoom': zoom }}
             viewBox={activeViewBox}
             data-plan={Boolean(plan) || undefined}
             data-zoom={zoom}
