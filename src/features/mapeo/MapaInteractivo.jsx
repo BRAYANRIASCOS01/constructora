@@ -2,7 +2,7 @@ import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
 import { FiCamera, FiChevronDown, FiX } from 'react-icons/fi';
 import './MapaInteractivo.css';
 
-const zoomLevels = [1, 1.25, 1.5, 2, 2.5, 3];
+const defaultZoomLevels = [1, 1.25, 1.5, 2, 2.5, 3];
 const preferredLotZoom = 2;
 const lotViewportShare = 0.68;
 const cameraMarkerOffset = 19;
@@ -124,7 +124,13 @@ function getApproachOffset(anchor, size, frameStart, frameEnd, focus) {
   return Math.max(min, Math.min(max, focus - anchor));
 }
 
-export default function MapaInteractivo({ image, viewBox, layers, copy }) {
+function getViewBox(layer, mode, photoViewBox) {
+  if (mode === 'plan') return layer.plan?.viewBox ?? photoViewBox;
+  if (mode === 'overlay') return layer.viewBox ?? photoViewBox;
+  return photoViewBox;
+}
+
+export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLevels = defaultZoomLevels }) {
   const [layerId, setLayerId] = useState(layers[0].id);
   const [mode, setMode] = useState(layers[0].planOnly ? 'plan' : 'overlay');
   const [selectedId, setSelectedId] = useState(null);
@@ -144,7 +150,8 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   const showOverlay = mode !== 'photo';
   const plan = mode === 'plan' ? layer.plan : null;
   const mapItems = plan?.items ?? layer.items;
-  const activeViewBox = plan?.viewBox ?? viewBox;
+  const activeViewBox = getViewBox(layer, mode, viewBox);
+  const background = plan ? plan.background : mode === 'overlay' ? layer.background : null;
   const selected = layer.items.find(({ id }) => id === selectedId);
   const selectedGeometry = mapItems.find(({ id }) => id === selectedId);
   const showMobileSheet = Boolean(selected && layer.mobileSheet);
@@ -249,11 +256,11 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
     dragStart.current = null;
   }
 
-  function locateItem(item, targetViewBox, afterRender = false) {
+  function locateItem(item, targetViewBox, afterRender = false, focusZoom = preferredLotZoom) {
     const [x, y, width, height] = targetViewBox.trim().split(/[\s,]+/).map(Number);
     const bounds = getBounds(item.points);
     const fitLimit = Math.min(
-      preferredLotZoom,
+      focusZoom,
       lotViewportShare * width / bounds.width,
       lotViewportShare * height / bounds.height,
     );
@@ -266,7 +273,10 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
 
   function selectLayer(nextLayer, nextMode = 'overlay') {
     cancelPanoramaApproach();
-    const keepSelection = nextLayer.id === layerId && !(nextLayer.planOnly && nextMode === 'photo');
+    const nextViewBox = getViewBox(nextLayer, nextMode, viewBox);
+    const differentFrame = activeViewBox !== nextViewBox;
+    const showPhotoOnly = nextMode === 'photo' && (nextLayer.planOnly || differentFrame);
+    const keepSelection = nextLayer.id === layerId && !showPhotoOnly;
     if (!keepSelection) {
       setSelectedId(null);
       setMobileDetailsOpen(false);
@@ -274,12 +284,13 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
     setLayerId(nextLayer.id);
     setMode(nextMode);
 
-    if ((mode === 'plan' || nextMode === 'plan') && (mode !== nextMode || layerId !== nextLayer.id)) {
+    const needsReframe = differentFrame || mode === 'plan' || nextMode === 'plan';
+    if (needsReframe && (mode !== nextMode || layerId !== nextLayer.id)) {
       const nextPlan = nextMode === 'plan' ? nextLayer.plan : null;
       const nextItems = nextPlan?.items ?? nextLayer.items;
       const item = keepSelection && nextItems.find(({ id }) => id === selectedId);
       if (item) {
-        locateItem(item, nextPlan?.viewBox ?? viewBox, true);
+        locateItem(item, nextViewBox, true, nextMode === 'overlay' ? nextLayer.focusZoom : undefined);
       } else {
         setMapView(0, [0.5, 0.5], true);
       }
@@ -295,10 +306,12 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
 
   function selectAndLocateItem(id, fromPanel = false) {
     selectItem(id);
-    const targetPlan = mode === 'photo' && layer.planOnly ? layer.plan : plan;
-    const item = (targetPlan?.items ?? layer.items).find((candidate) => candidate.id === id);
+    const targetMode = mode === 'photo' ? (layer.planOnly ? 'plan' : 'overlay') : mode;
+    const targetItems = targetMode === 'plan' ? layer.plan.items ?? layer.items : layer.items;
+    const item = targetItems.find((candidate) => candidate.id === id);
     if (layer.focusSelection) {
-      locateItem(item, targetPlan?.viewBox ?? viewBox, targetPlan !== plan);
+      locateItem(item, getViewBox(layer, targetMode, viewBox), targetMode !== mode,
+        targetMode === 'overlay' ? layer.focusZoom : undefined);
     } else if (fromPanel && isZoomed) {
       setMapView(zoomIndex, [
         (item.labelX - mapX) / mapWidth,
@@ -308,8 +321,8 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
   }
 
   function showOverview() {
-    if (mode === 'photo' && layer.planOnly) {
-      selectLayer(layer, 'plan');
+    if (mode === 'photo' && (layer.planOnly || layer.viewBox)) {
+      selectLayer(layer, layer.planOnly ? 'plan' : 'overlay');
       return;
     }
     selectItem(null);
@@ -428,9 +441,11 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
                 )}
               </Fragment>
             ))}
-            <button type="button" aria-pressed={!showOverlay} onClick={() => selectLayer(layer, 'photo')}>
-              {copy.photoOnly}
-            </button>
+            {image && (
+              <button type="button" aria-pressed={!showOverlay} onClick={() => selectLayer(layer, 'photo')}>
+                {copy.photoOnly}
+              </button>
+            )}
           </div>
           <div className="mapa-interactivo__zoom" role="group" aria-label={copy.zoomControls}>
             <button type="button" aria-label={copy.zoomOut} disabled={!isZoomed} onClick={() => changeZoom(zoomIndex - 1)}>
@@ -461,7 +476,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
           className="mapa-interactivo__viewport"
           ref={mapViewport}
           role="region"
-          aria-label={plan?.label ?? copy.aerialView}
+          aria-label={plan?.label ?? (mode === 'photo' ? copy.photoOnly : copy.aerialView)}
           tabIndex={isZoomed ? 0 : undefined}
           data-zoomed={isZoomed || undefined}
           style={{ aspectRatio: mapWidth / mapHeight }}
@@ -480,18 +495,19 @@ export default function MapaInteractivo({ image, viewBox, layers, copy }) {
             style={{ width: (zoom * 100) + '%' }}
             viewBox={activeViewBox}
             data-plan={Boolean(plan) || undefined}
+            data-zoom={zoom}
             role={showOverlay ? 'group' : 'img'}
             aria-label={plan?.mapLabel ?? (showOverlay ? layer.mapLabel : copy.photoLabel)}
           >
             <g className="mapa-interactivo__content" ref={mapContent}>
-              {plan ? plan.background : (
+              {background ?? (!plan && image && (
                 <image
                   href={image.src}
                   width={image.width}
                   height={image.height}
                   preserveAspectRatio="none"
                 />
-              )}
+              ))}
               {showOverlay && mapItems.map((item) => (
                 <g
                   className="mapa-interactivo__zone"

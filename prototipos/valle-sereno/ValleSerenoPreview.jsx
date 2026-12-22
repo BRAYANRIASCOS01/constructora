@@ -1,24 +1,22 @@
 import { useEffect, useRef } from 'react';
 import { useIdioma } from '../../src/context/IdiomaContext';
 import catalogue from '../../src/features/mapeo/data/valle-sereno-etapa-1.json';
+import sitePlan from '../../src/features/mapeo/data/valle-sereno-etapa-1-plano.json';
 import MapaInteractivo from '../../src/features/mapeo/MapaInteractivo';
+import ValleSerenoTerrain from './ValleSerenoTerrain';
+import { rotateLotClockwise, rotateViewBoxClockwise, terrainViewBox } from './valleSerenoOrientation';
 import photo from './foto-aerea.jpg';
 import './preview.css';
 
-const aerialViewBox = '0 150 600 600';
-const image = { src: photo, width: 600, height: 800 };
+const zoomLevels = [1, 1.5, 2, 3, 4, 6, 8, 12, 16];
+const aerialImage = { src: photo, width: 1152, height: 1536 };
+const photoViewBox = `0 0 ${aerialImage.width} ${aerialImage.height}`;
+const rotatedLots = catalogue.lots.map(rotateLotClockwise);
 
-const vertices = catalogue.lots.flatMap(({ points }) => (
-  points.split(' ').map((point) => point.split(',').map(Number))
-));
-const xCoordinates = vertices.map(([x]) => x);
-const yCoordinates = vertices.map(([, y]) => y);
-const planPadding = 32;
-const planX = Math.min(...xCoordinates) - planPadding;
-const planY = Math.min(...yCoordinates) - planPadding;
-const planWidth = Math.max(...xCoordinates) + planPadding - planX;
-const planHeight = Math.max(...yCoordinates) + planPadding - planY;
-const planViewBox = [planX, planY, planWidth, planHeight].join(' ');
+const [planX, planY, planWidth, planHeight] = sitePlan.viewBox.split(' ').map(Number);
+const planHeightWithLabels = planHeight + 90;
+const rotatedPlanViewBox = rotateViewBoxClockwise([planX, planY, planWidth, planHeightWithLabels].join(' '));
+const sectorLabels = [{ id: 1, x: 1426 }, { id: 2, x: 941 }, { id: 3, x: 482 }];
 
 const texts = {
   es: {
@@ -28,15 +26,16 @@ const texts = {
     explorer: 'Explorador del terreno',
     language: 'Idioma',
     stage: 'Etapa 1',
-    aerialView: 'Vista aérea',
+    aerialView: 'Vista cenital',
+    photoOnly: 'Foto aérea',
+    photoLabel: 'Fotografía aérea de Valle Sereno',
+    photoLegend: 'Fotografía aérea del terreno de Valle Sereno.',
     zoomControls: 'Controles de zoom del mapa',
     zoomLevel: 'Zoom del mapa',
     zoomIn: 'Acercar mapa',
     zoomOut: 'Alejar mapa',
     viewMode: 'Modo de visualización',
-    photoOnly: 'Foto aérea',
-    photoLabel: 'Fotografía aérea de Valle Sereno',
-    photoLegend: 'La alineación de la foto con el plano está pendiente.',
+    property: 'Terreno del proyecto',
     selectItem: (name) => `Seleccionar ${name}`,
     clearSelection: 'Quitar selección',
     closeDetails: 'Cerrar ficha del lote',
@@ -54,11 +53,18 @@ const texts = {
     },
     availability: { available: 'Disponible', reserved: 'Reservado', sold: 'Vendido' },
     lots: {
+      label: 'Vista cenital',
+      mapLabel: 'Vista cenital ilustrada de Valle Sereno con los lotes de la Etapa 1',
+      legend: `${catalogue.lots.length} lotes según el plano de ventas. El entorno es ilustrativo.`,
       itemListLabel: 'Número de lote',
       plan: {
         label: 'Plano de lotes',
         mapLabel: 'Plano de la Etapa 1 de Valle Sereno',
-        legend: `${catalogue.lots.length} lotes de la Etapa 1 según el plano de ventas.`,
+        lotCount: `${catalogue.lots.length} lotes`,
+        blocks: 'Manzanas',
+        roads: 'Bordes de vía',
+        greenAreas: 'Zonas verdes',
+        greenArea: (number) => `Zona verde ${number}`,
       },
       emptyTitle: 'Selecciona un lote',
       emptyDescription: 'Toca un lote en el plano o elige su número para ver la ficha.',
@@ -74,15 +80,16 @@ const texts = {
     explorer: 'Land explorer',
     language: 'Language',
     stage: 'Stage 1',
-    aerialView: 'Aerial view',
+    aerialView: 'Top-down view',
+    photoOnly: 'Aerial photo',
+    photoLabel: 'Aerial photograph of Valle Sereno',
+    photoLegend: 'Aerial photograph of the Valle Sereno site.',
     zoomControls: 'Map zoom controls',
     zoomLevel: 'Map zoom',
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
     viewMode: 'View mode',
-    photoOnly: 'Aerial photo',
-    photoLabel: 'Aerial photograph of Valle Sereno',
-    photoLegend: 'Alignment of the photo with the site plan is pending.',
+    property: 'Project site',
     selectItem: (name) => `Select ${name}`,
     clearSelection: 'Clear selection',
     closeDetails: 'Close lot details',
@@ -107,11 +114,18 @@ const texts = {
       'Esquinero parqueo': 'Corner lot with parking',
     },
     lots: {
+      label: 'Top-down view',
+      mapLabel: 'Illustrated top-down view of Valle Sereno with the Stage 1 lots',
+      legend: `${catalogue.lots.length} lots from the sales plan. The surroundings are illustrated.`,
       itemListLabel: 'Lot number',
       plan: {
         label: 'Lot plan',
         mapLabel: 'Valle Sereno Stage 1 site plan',
-        legend: `${catalogue.lots.length} Stage 1 lots from the sales plan.`,
+        lotCount: `${catalogue.lots.length} lots`,
+        blocks: 'Blocks',
+        roads: 'Road edges',
+        greenAreas: 'Green areas',
+        greenArea: (number) => `Green area ${number}`,
       },
       emptyTitle: 'Select a lot',
       emptyDescription: 'Select a lot on the plan or choose its number to see its details.',
@@ -122,7 +136,34 @@ const texts = {
   },
 };
 
+function PlanBackground({ copy }) {
+  return (
+    <g className="valle-sereno-plan" aria-hidden="true" transform="rotate(90)">
+      <rect x={planX} y={planY} width={planWidth} height={planHeightWithLabels} fill="#f7f5ee" />
+      <path className="valle-sereno-plan__road" d={sitePlan.roadEdges.join(' ')} />
+      {Object.entries(sitePlan.greenAreas).map(([id, d]) => (
+        <path key={id} className="valle-sereno-plan__green" d={d} />
+      ))}
+      {Object.entries(sitePlan.blocks).map(([id, d]) => (
+        <path key={id} className="valle-sereno-plan__block" d={d} />
+      ))}
+      <text className="valle-sereno-plan__green-label" x="308" y="551" transform="rotate(-90 308 551)">
+        {copy.greenArea(1)}
+      </text>
+      <text className="valle-sereno-plan__green-label" x="1366" y="202" transform="rotate(-90 1366 202)">
+        {copy.greenArea(2)}
+      </text>
+      {sectorLabels.map(({ id, x }) => (
+        <text key={id} className="valle-sereno-plan__sector" x={x} y="990" transform={`rotate(-90 ${x} 990)`}>
+          Sector {id}
+        </text>
+      ))}
+    </g>
+  );
+}
+
 function getLayers(copy) {
+  const plan = copy.lots.plan;
   const number = new Intl.NumberFormat(copy.locale, { maximumFractionDigits: 2 });
   const money = new Intl.NumberFormat(copy.locale, {
     style: 'currency',
@@ -134,12 +175,22 @@ function getLayers(copy) {
   return [{
     ...copy.lots,
     id: 'lots',
-    items: catalogue.lots,
-    planOnly: true,
+    items: rotatedLots,
+    viewBox: terrainViewBox,
+    background: <ValleSerenoTerrain copy={copy} />,
+    focusZoom: 12,
     plan: {
-      ...copy.lots.plan,
-      viewBox: planViewBox,
-      background: <rect x={planX} y={planY} width={planWidth} height={planHeight} fill="#f5f2e9" />,
+      ...plan,
+      viewBox: rotatedPlanViewBox,
+      background: <PlanBackground copy={plan} />,
+      legend: (
+        <span className="valle-sereno-plan__legend">
+          <span>{plan.lotCount}</span>
+          <span data-symbol="block">{plan.blocks}</span>
+          <span data-symbol="road">{plan.roads}</span>
+          <span data-symbol="green">{plan.greenAreas}</span>
+        </span>
+      ),
     },
     selectChoices: true,
     focusSelection: true,
@@ -216,7 +267,7 @@ export default function ValleSerenoPreview({ embedded = false }) {
         </div>
       </header>
 
-      <MapaInteractivo image={image} viewBox={aerialViewBox} layers={getLayers(copy)} copy={copy} />
+      <MapaInteractivo image={aerialImage} viewBox={photoViewBox} layers={getLayers(copy)} copy={copy} zoomLevels={zoomLevels} />
     </Container>
   );
 }
