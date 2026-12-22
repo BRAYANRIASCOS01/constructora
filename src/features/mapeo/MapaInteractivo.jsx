@@ -223,10 +223,15 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
 
   function changeZoom(level) {
     const viewport = mapViewport.current;
+    const focusPoint = mode === 'photo' ? image?.focusPoint : plan ? null : layer.focusPoint;
+    const focusZoom = focusPoint?.zoom ?? zoomLevels[1];
     let center = [
       (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth,
       (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight,
     ];
+    if (focusPoint && zoom < focusZoom && level > zoom) {
+      center = [(focusPoint.x - mapX) / mapWidth, (focusPoint.y - mapY) / mapHeight];
+    }
     if (level > zoom && showOverlay && selectedGeometry) {
       const x = (selectedGeometry.labelX - mapX) / mapWidth;
       const y = (selectedGeometry.labelY - mapY) / mapHeight;
@@ -518,12 +523,15 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
           >
             <g className="mapa-interactivo__content" ref={mapContent}>
               {background ?? (!plan && image && (
-                <image
-                  href={image.src}
-                  width={image.width}
-                  height={image.height}
-                  preserveAspectRatio="none"
-                />
+                <>
+                  <image
+                    href={image.src}
+                    width={image.width}
+                    height={image.height}
+                    preserveAspectRatio="none"
+                  />
+                  {mode === 'photo' && image.annotation}
+                </>
               ))}
               {showOverlay && mapItems.map((item) => (
                 <g

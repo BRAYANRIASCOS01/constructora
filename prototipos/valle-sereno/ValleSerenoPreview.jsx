@@ -8,12 +8,15 @@ import photo from './foto-aerea.jpg';
 import './preview.css';
 
 const zoomLevels = [1, 1.5, 2, 3, 4, 6, 8, 12, 16];
-const aerialImage = { src: photo, width: 1152, height: 1536 };
+const aerialImage = { src: photo, width: 1152, height: 1536, focusPoint: { x: 804, y: 529 } };
 const photoViewBox = `0 0 ${aerialImage.width} ${aerialImage.height}`;
+// Stage perimeter transferred from the annotated project aerial to foto-aerea.jpg.
+const aerialStageBoundary = '786.67,436.60 902.20,464.88 871.00,623.23 694.06,564.12';
 const rotatedLots = catalogue.lots.map(rotateLotClockwise);
 
 const sitePlan = catalogue.plan;
 const [planX, planY, planWidth, planHeight] = sitePlan.viewBox.split(' ').map(Number);
+const stageFocusPoint = { x: -(planY + planHeight / 2), y: planX + planWidth / 2, zoom: 2 };
 const planHeightWithLabels = planHeight + 90;
 const rotatedPlanViewBox = rotateViewBoxClockwise([planX, planY, planWidth, planHeightWithLabels].join(' '));
 const sectorLabels = [{ id: 1, x: 1426 }, { id: 2, x: 941 }, { id: 3, x: 482 }];
@@ -28,8 +31,8 @@ const texts = {
     stage: 'Etapa 1',
     aerialView: 'Vista cenital',
     photoOnly: 'Foto aérea',
-    photoLabel: 'Fotografía aérea de Valle Sereno',
-    photoLegend: 'Fotografía aérea del terreno de Valle Sereno.',
+    photoLabel: 'Fotografía aérea de Valle Sereno con la ubicación aproximada de la Etapa 1',
+    photoLegend: 'El contorno señala la ubicación aproximada de la Etapa 1.',
     zoomControls: 'Controles de zoom del mapa',
     zoomLevel: 'Zoom del mapa',
     zoomIn: 'Acercar mapa',
@@ -82,8 +85,8 @@ const texts = {
     stage: 'Stage 1',
     aerialView: 'Top-down view',
     photoOnly: 'Aerial photo',
-    photoLabel: 'Aerial photograph of Valle Sereno',
-    photoLegend: 'Aerial photograph of the Valle Sereno site.',
+    photoLabel: 'Aerial photograph of Valle Sereno showing the approximate location of Stage 1',
+    photoLegend: 'The outline marks the approximate location of Stage 1.',
     zoomControls: 'Map zoom controls',
     zoomLevel: 'Map zoom',
     zoomIn: 'Zoom in',
@@ -136,6 +139,15 @@ const texts = {
   },
 };
 
+function AerialStageAnnotation({ label }) {
+  return (
+    <g className="valle-sereno-aerial-stage" aria-hidden="true">
+      <polygon points={aerialStageBoundary} />
+      <text x={aerialImage.focusPoint.x} y={aerialImage.focusPoint.y}>{label}</text>
+    </g>
+  );
+}
+
 function PlanBackground({ copy }) {
   return (
     <g className="valle-sereno-plan" aria-hidden="true" transform="rotate(90)">
@@ -178,6 +190,7 @@ function getLayers(copy) {
     items: rotatedLots,
     viewBox: terrainViewBox,
     background: <ValleSerenoTerrain copy={copy} />,
+    focusPoint: stageFocusPoint,
     focusZoom: 12,
     plan: {
       ...plan,
@@ -218,6 +231,7 @@ function getLayers(copy) {
 export default function ValleSerenoPreview({ embedded = false }) {
   const { idioma, setIdioma } = useIdioma();
   const copy = texts[idioma];
+  const image = { ...aerialImage, annotation: <AerialStageAnnotation label={copy.stage} /> };
   const mapSection = useRef(null);
   const Container = embedded ? 'section' : 'main';
 
@@ -266,7 +280,7 @@ export default function ValleSerenoPreview({ embedded = false }) {
         </div>
       </header>
 
-      <MapaInteractivo image={aerialImage} viewBox={photoViewBox} layers={getLayers(copy)} copy={copy} zoomLevels={zoomLevels} />
+      <MapaInteractivo image={image} viewBox={photoViewBox} layers={getLayers(copy)} copy={copy} zoomLevels={zoomLevels} />
     </Container>
   );
 }
