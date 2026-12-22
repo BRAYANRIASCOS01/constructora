@@ -207,7 +207,7 @@
   opacity: clamp(0, calc(1 + (var(--map-zoom) - 2) * 100), 1);
   fill: #192f29;
   stroke: none;
-  font-size: clamp(13px, calc(23px - (var(--map-zoom) - 2) * 2px), 23px);
+  font-size: clamp(13px, calc(16px - (var(--map-zoom) - 2) * 1px), 16px);
 }
 
 .valle-sereno-aerial-stage { pointer-events: none; }
