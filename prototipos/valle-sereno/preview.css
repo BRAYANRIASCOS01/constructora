@@ -18,6 +18,8 @@
 }
 
 .mapeo-preview {
+  --pending-price-fill: #ef7772;
+  --pending-price-border: #9b2529;
   max-width: 1150px;
   margin: auto;
   padding: 32px 28px 24px;
@@ -60,6 +62,76 @@
   font-size: 13px;
 }
 
+.mapeo-preview__calculator-link,
+.mapeo-preview__lot-calculator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mapeo-preview__calculator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #233f35;
+  color: #fff;
+}
+
+.mapeo-preview__calculator h3 {
+  margin: 0;
+  font: 400 clamp(26px, 3vw, 34px)/1.1 var(--cyl-serif, Georgia, serif);
+}
+
+.mapeo-preview__calculator p {
+  margin: 4px 0 0;
+  color: #e8efe8;
+  font-size: 13px;
+}
+
+.mapeo-preview__calculator-link {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #ff6600;
+  color: #192f29;
+}
+
+.mapeo-preview__calculator-link:hover {
+  background: #ff893c;
+  color: #192f29;
+}
+
+.mapeo-preview .mapeo-preview__calculator-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.mapeo-preview__lot-calculator {
+  width: 100%;
+  margin-top: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #233f35;
+  color: #fff;
+}
+
+.mapeo-preview__lot-calculator:hover {
+  background: #305646;
+  color: #fff;
+}
+
+.mapeo-preview .mapeo-preview__lot-calculator:focus-visible {
+  outline: 2px solid #b5480b;
+  outline-offset: 2px;
+}
+
 .mapeo-preview__language { display: flex; gap: 4px; }
 
 .mapeo-preview__language button {
@@ -91,16 +163,24 @@
   --plan-green-border: #738a62;
 }
 
-.mapeo-preview .mapa-interactivo__viewport {
+.mapeo-preview .mapa-interactivo__viewport[data-mode='photo'] {
   max-width: 420px;
   margin-inline: auto;
 }
 
 @media (min-width: 691px) {
   .mapeo-preview .mapa-interactivo {
-    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
-    max-width: 910px;
-    margin-inline: auto;
+    grid-template-columns: minmax(0, 1.9fr) minmax(240px, 1fr);
+  }
+
+  .mapeo-preview__calculator {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .mapeo-preview .mapa-interactivo:has(.mapeo-preview__calculator) .mapa-interactivo__panel {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
 
@@ -137,37 +217,43 @@
 
 .valle-sereno-plan .valle-sereno-plan__sector { font-size: 28px; }
 
-.mapeo-preview .mapa-interactivo__legend:has(.valle-sereno-plan__legend)::before { display: none; }
+.mapeo-preview .mapa-interactivo__legend:has(.valle-sereno-map__legend)::before { display: none; }
 
-.valle-sereno-plan__legend {
+.valle-sereno-map__legend {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
 }
 
-.valle-sereno-plan__legend [data-symbol] {
+.valle-sereno-map__legend [data-symbol] {
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
 
-.valle-sereno-plan__legend [data-symbol]::before {
+.valle-sereno-map__legend [data-symbol]::before {
   width: 16px;
   box-sizing: border-box;
   content: '';
 }
 
-.valle-sereno-plan__legend [data-symbol="block"]::before {
+.valle-sereno-map__legend [data-symbol="block"]::before {
   height: 10px;
   border: 1.5px solid var(--plan-block);
 }
 
-.valle-sereno-plan__legend [data-symbol="road"]::before { border-top: 1.5px solid var(--plan-road); }
+.valle-sereno-map__legend [data-symbol="road"]::before { border-top: 1.5px solid var(--plan-road); }
 
-.valle-sereno-plan__legend [data-symbol="green"]::before {
+.valle-sereno-map__legend [data-symbol="green"]::before {
   height: 10px;
   border: 1px solid var(--plan-green-border);
   background: var(--plan-green);
+}
+
+.valle-sereno-map__legend [data-symbol="pending-price"]::before {
+  height: 10px;
+  border: 1px solid var(--pending-price-border);
+  background: var(--pending-price-fill);
 }
 
 .mapeo-preview .mapa-interactivo__view[data-plan] .mapa-interactivo__zone polygon {
@@ -200,6 +286,21 @@
   fill: #f1b76c;
   fill-opacity: .85;
   stroke: #82481c;
+  stroke-width: 2;
+}
+
+.mapeo-preview .mapa-interactivo__view .mapa-interactivo__zone[data-price-pending] polygon {
+  fill: var(--pending-price-fill);
+  fill-opacity: .9;
+  stroke: var(--pending-price-border);
+  stroke-width: 1;
+  stroke-dasharray: none;
+}
+
+.mapeo-preview .mapa-interactivo__view .mapa-interactivo__zone[data-price-pending]:is(:hover, :focus-visible, [aria-pressed="true"]) polygon {
+  fill: var(--pending-price-fill);
+  fill-opacity: 1;
+  stroke: var(--pending-price-border);
   stroke-width: 2;
 }
 
@@ -236,6 +337,15 @@
 }
 
 @media (max-width: 690px) {
+  .mapeo-preview__calculator { padding: 16px; }
+  .mapeo-preview__calculator-link { width: 100%; }
+
+  .mapa-interactivo__panel[data-mobile-sheet] .mapeo-preview__lot-calculator {
+    flex: 1 1 auto;
+    width: auto;
+    margin: 0;
+  }
+
   .mapeo-preview { padding: 20px 15px; }
   .mapeo-preview--embedded .mapa-interactivo__viewport { scroll-margin-top: 80px; }
   .mapeo-preview__header {

@@ -131,7 +131,7 @@ function getViewBox(layer, mode, photoViewBox) {
   return photoViewBox;
 }
 
-export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLevels = defaultZoomLevels }) {
+export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLevels = defaultZoomLevels, afterMap }) {
   const minZoom = zoomLevels[0];
   const maxZoom = zoomLevels.at(-1);
   const [layerId, setLayerId] = useState(layers[0].id);
@@ -160,6 +160,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
   const selectedGeometry = mapItems.find(({ id }) => id === selectedId);
   const showMobileSheet = Boolean(selected && layer.mobileSheet);
   const details = layer.details(selected);
+  const lotAction = selected && layer.lotAction?.(selected);
   const aerialDetail = selected && layer.aerialDetail && (
     <AerialDetail image={image} item={selected} copy={layer.aerialDetail} />
   );
@@ -500,6 +501,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
           role="region"
           aria-label={plan?.label ?? (mode === 'photo' ? copy.photoOnly : copy.aerialView)}
           tabIndex={isZoomed ? 0 : undefined}
+          data-mode={mode}
           data-zoomed={isZoomed || undefined}
           style={{ aspectRatio: mapWidth / mapHeight }}
           onScroll={cancelPanoramaApproach}
@@ -541,7 +543,9 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
                   role="button"
                   tabIndex={layer.selectChoices && selectedId !== item.id ? -1 : 0}
                   aria-label={copy.selectItem(layer.itemName(item.id))}
+                  aria-description={item.listPrice === null ? copy.pricePending : undefined}
                   aria-pressed={selectedId === item.id}
+                  data-price-pending={item.listPrice === null || undefined}
                   onClick={(event) => {
                     selectAndLocateItem(item.id);
                     if (!layer.mobileSheet && event.detail > 0 && window.matchMedia(mobileLayout).matches) {
@@ -590,6 +594,8 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
         </p>
       </div>
 
+      {afterMap}
+
       <aside
         className="mapa-interactivo__card mapa-interactivo__panel"
         ref={detailPanel}
@@ -627,7 +633,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
           )}
         </div>
 
-        {(showMobileSheet || panorama) && (
+        {(showMobileSheet || panorama || lotAction) && (
           <div className="mapa-interactivo__sheet-actions">
             {showMobileSheet && (
               <button
@@ -662,6 +668,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
                 )}
               </button>
             )}
+            {lotAction}
           </div>
         )}
 

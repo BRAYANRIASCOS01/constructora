@@ -43,7 +43,7 @@ export default function ValleSerenoTerrain({ copy }) {
   const paint = (name) => `url(#${id}-${name})`;
 
   return (
-    <g pointerEvents="none" aria-hidden="true" transform="rotate(90)">
+    <g pointerEvents="none" aria-hidden="true">
       <defs>
         <linearGradient id={`${id}-terrain`} x1="0" x2="1" y1="0" y2="1">
           <stop stopColor="#d8d4a9" />
@@ -111,8 +111,8 @@ export default function ValleSerenoTerrain({ copy }) {
       ))}
 
       <g fill="#3e563b" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="650">
-        <text x="152" y="593" transform="rotate(-90 152 593)" fontSize="75">{copy.stage}</text>
-        <text x="3250" y="450" transform="rotate(-90 3250 450)" fontSize="88" opacity=".72">{copy.property}</text>
+        <text x="152" y="593" fontSize="75">{copy.stage}</text>
+        <text x="3250" y="450" fontSize="88" opacity=".72">{copy.property}</text>
       </g>
     </g>
   );

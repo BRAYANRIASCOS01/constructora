@@ -1,6 +1,6 @@
 # Valle Sereno, Etapa 1
 
-`valle-sereno-etapa-1.json` es el catálogo compartido. Contiene los 301 lotes, los trazos de manzanas, bordes de vía y zonas verdes, la moneda, la versión del catálogo y las fuentes. Las coordenadas originales están en puntos del PDF. El mapa aplica el giro de 90° al mostrarlo.
+`valle-sereno-etapa-1.json` es el catálogo compartido. Contiene los 301 lotes, los trazos de manzanas, bordes de vía y zonas verdes, la moneda, la versión del catálogo y las fuentes. Las vistas interactivas usan las coordenadas originales en puntos del PDF y el SVG exportado gira el plano 90°.
 
 ## Uso en el mapa y la calculadora
 

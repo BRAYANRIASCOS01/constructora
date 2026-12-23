@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { FiArrowRight } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import { useIdioma } from '../../src/context/IdiomaContext';
 import MapaInteractivo from '../../src/features/mapeo/MapaInteractivo';
 import { getStage1ListPrice, stage1Catalogue as catalogue } from '../../src/features/valle-sereno/catalogoEtapa1';
-import { rotateLotClockwise, rotateViewBoxClockwise, terrainViewBox } from '../../src/features/valle-sereno/orientacion';
 import ValleSerenoTerrain from './ValleSerenoTerrain';
 import photo from './foto-aerea.jpg';
 import './preview.css';
@@ -10,15 +11,19 @@ import './preview.css';
 const zoomLevels = [1, 1.5, 2, 3, 4, 6, 8, 12, 16];
 const aerialImage = { src: photo, width: 1152, height: 1536, focusPoint: { x: 804, y: 529 } };
 const photoViewBox = `0 0 ${aerialImage.width} ${aerialImage.height}`;
+const terrainViewBox = '0 -810 5580 2320';
 // Stage perimeter transferred from the annotated project aerial to foto-aerea.jpg.
 const aerialStageBoundary = '786.67,436.60 902.20,464.88 871.00,623.23 694.06,564.12';
-const rotatedLots = catalogue.lots.map(rotateLotClockwise);
+const mapLots = catalogue.lots.map((lot) => ({
+  ...lot,
+  listPrice: getStage1ListPrice(lot.id),
+}));
 
 const sitePlan = catalogue.plan;
 const [planX, planY, planWidth, planHeight] = sitePlan.viewBox.split(' ').map(Number);
-const stageFocusPoint = { x: -(planY + planHeight / 2), y: planX + planWidth / 2, zoom: 2 };
+const stageFocusPoint = { x: planX + planWidth / 2, y: planY + planHeight / 2, zoom: 2 };
 const planHeightWithLabels = planHeight + 90;
-const rotatedPlanViewBox = rotateViewBoxClockwise([planX, planY, planWidth, planHeightWithLabels].join(' '));
+const planViewBox = `${planX} ${planY} ${planWidth} ${planHeightWithLabels}`;
 const sectorLabels = [{ id: 1, x: 1426 }, { id: 2, x: 941 }, { id: 3, x: 482 }];
 
 const texts = {
@@ -26,6 +31,9 @@ const texts = {
     locale: 'es-CO',
     pageTitle: 'Valle Sereno | Mapa de la Etapa 1',
     embeddedTitle: 'Mapa interactivo de Valle Sereno',
+    calculator: 'Calculadora de financiación',
+    calculatorDescription: 'Simula la cuota inicial y las mensualidades de tu lote de la Etapa 1 hasta 8 años.',
+    openCalculator: 'Abrir calculadora',
     explorer: 'Explorador del terreno',
     language: 'Idioma',
     stage: 'Etapa 1',
@@ -46,13 +54,13 @@ const texts = {
     collapseDetails: 'Ocultar detalles',
     lotDetails: 'Detalles del lote',
     pending: 'Por confirmar',
+    pricePending: 'Precio por confirmar',
     lotFields: {
       availability: 'Disponibilidad',
       price: 'Precio de lista',
       area: 'Área',
       frontage: 'Frente',
       depth: 'Fondo',
-      type: 'Tipo',
     },
     availability: { available: 'Disponible', reserved: 'Reservado', sold: 'Vendido' },
     lots: {
@@ -80,6 +88,9 @@ const texts = {
     locale: 'en-US',
     pageTitle: 'Valle Sereno | Stage 1 map',
     embeddedTitle: 'Valle Sereno interactive map',
+    calculator: 'Financing calculator',
+    calculatorDescription: 'Simulate your Stage 1 lot down payment and monthly installments for up to 8 years.',
+    openCalculator: 'Open calculator',
     explorer: 'Land explorer',
     language: 'Language',
     stage: 'Stage 1',
@@ -100,22 +111,15 @@ const texts = {
     collapseDetails: 'Hide details',
     lotDetails: 'Lot details',
     pending: 'To be confirmed',
+    pricePending: 'Price to be confirmed',
     lotFields: {
       availability: 'Availability',
       price: 'List price',
       area: 'Area',
       frontage: 'Frontage',
       depth: 'Depth',
-      type: 'Type',
     },
     availability: { available: 'Available', reserved: 'Reserved', sold: 'Sold' },
-    lotTypes: {
-      Medianero: 'Interior lot',
-      'Medianero especial': 'Special interior lot',
-      Esquinero: 'Corner lot',
-      'Esquinero especial': 'Special corner lot',
-      'Esquinero parqueo': 'Corner lot with parking',
-    },
     lots: {
       label: 'Top-down view',
       mapLabel: 'Illustrated top-down view of Valle Sereno with the Stage 1 lots',
@@ -150,7 +154,7 @@ function AerialStageAnnotation({ label }) {
 
 function PlanBackground({ copy }) {
   return (
-    <g className="valle-sereno-plan" aria-hidden="true" transform="rotate(90)">
+    <g className="valle-sereno-plan" aria-hidden="true">
       <rect x={planX} y={planY} width={planWidth} height={planHeightWithLabels} fill="#f7f5ee" />
       <path className="valle-sereno-plan__road" d={sitePlan.roadEdges.join(' ')} />
       {Object.entries(sitePlan.greenAreas).map(([id, d]) => (
@@ -159,14 +163,14 @@ function PlanBackground({ copy }) {
       {Object.entries(sitePlan.blocks).map(([id, d]) => (
         <path key={id} className="valle-sereno-plan__block" d={d} />
       ))}
-      <text className="valle-sereno-plan__green-label" x="308" y="551" transform="rotate(-90 308 551)">
+      <text className="valle-sereno-plan__green-label" x="308" y="551">
         {copy.greenArea(1)}
       </text>
-      <text className="valle-sereno-plan__green-label" x="1366" y="202" transform="rotate(-90 1366 202)">
+      <text className="valle-sereno-plan__green-label" x="1366" y="202">
         {copy.greenArea(2)}
       </text>
       {sectorLabels.map(({ id, x }) => (
-        <text key={id} className="valle-sereno-plan__sector" x={x} y="990" transform={`rotate(-90 ${x} 990)`}>
+        <text key={id} className="valle-sereno-plan__sector" x={x} y="990">
           Sector {id}
         </text>
       ))}
@@ -174,7 +178,7 @@ function PlanBackground({ copy }) {
   );
 }
 
-function getLayers(copy) {
+function getLayers(copy, embedded) {
   const plan = copy.lots.plan;
   const number = new Intl.NumberFormat(copy.locale, { maximumFractionDigits: 2 });
   const money = new Intl.NumberFormat(copy.locale, {
@@ -187,21 +191,28 @@ function getLayers(copy) {
   return [{
     ...copy.lots,
     id: 'lots',
-    items: rotatedLots,
+    items: mapLots,
+    legend: (
+      <span className="valle-sereno-map__legend">
+        <span>{copy.lots.legend}</span>
+        <span data-symbol="pending-price">{copy.pricePending}</span>
+      </span>
+    ),
     viewBox: terrainViewBox,
     background: <ValleSerenoTerrain copy={copy} />,
     focusPoint: stageFocusPoint,
     focusZoom: 12,
     plan: {
       ...plan,
-      viewBox: rotatedPlanViewBox,
+      viewBox: planViewBox,
       background: <PlanBackground copy={plan} />,
       legend: (
-        <span className="valle-sereno-plan__legend">
+        <span className="valle-sereno-map__legend">
           <span>{plan.lotCount}</span>
           <span data-symbol="block">{plan.blocks}</span>
           <span data-symbol="road">{plan.roads}</span>
           <span data-symbol="green">{plan.greenAreas}</span>
+          <span data-symbol="pending-price">{copy.pricePending}</span>
         </span>
       ),
     },
@@ -209,12 +220,17 @@ function getLayers(copy) {
     focusSelection: true,
     mobileSheet: true,
     summaryCards: true,
+    lotAction: embedded ? (lot) => (
+      <Link className="mapeo-preview__lot-calculator" to={`/valle-sereno/calculadora?lote=${lot.id}`}>
+        {copy.openCalculator}
+        <FiArrowRight aria-hidden="true" />
+      </Link>
+    ) : undefined,
     details: (lot) => {
       if (!lot) return [];
 
       const fields = copy.lotFields;
-      const amount = getStage1ListPrice(lot.id);
-      const price = amount === null ? copy.pending : money.format(amount);
+      const price = lot.listPrice === null ? copy.pending : money.format(lot.listPrice);
 
       return [
         [fields.availability, copy.availability[lot.availability] ?? copy.pending],
@@ -222,7 +238,6 @@ function getLayers(copy) {
         [fields.area, `${number.format(lot.areaM2)} m²`],
         [fields.frontage, `${number.format(lot.frontage)} m`],
         [fields.depth, `${number.format(lot.depth)} m`],
-        [fields.type, copy.lotTypes?.[lot.type] ?? lot.type],
       ];
     },
   }];
@@ -280,7 +295,25 @@ export default function ValleSerenoPreview({ embedded = false }) {
         </div>
       </header>
 
-      <MapaInteractivo image={image} viewBox={photoViewBox} layers={getLayers(copy)} copy={copy} zoomLevels={zoomLevels} />
+      <MapaInteractivo
+        image={image}
+        viewBox={photoViewBox}
+        layers={getLayers(copy, embedded)}
+        copy={copy}
+        zoomLevels={zoomLevels}
+        afterMap={embedded && (
+          <section className="mapeo-preview__calculator" aria-labelledby="valle-sereno-calculadora-titulo">
+            <div>
+              <h3 id="valle-sereno-calculadora-titulo">{copy.calculator}</h3>
+              <p>{copy.calculatorDescription}</p>
+            </div>
+            <Link className="mapeo-preview__calculator-link" to="/valle-sereno/calculadora">
+              {copy.openCalculator}
+              <FiArrowRight aria-hidden="true" />
+            </Link>
+          </section>
+        )}
+      />
     </Container>
   );
 }

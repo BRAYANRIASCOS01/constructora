@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link, Routes, Route, useLocation } from "react-router-dom";
 import { FiArrowRight } from 'react-icons/fi';
 import Home from './pages/Home';
@@ -27,17 +28,20 @@ import Propiedades from "./pages/Propiedades";
 import PropiedadCategoria from "./pages/PropiedadCategoria";
 import { valleSereno } from './utils/proyectos';
 
+const CalculadoraValleSereno = lazy(() => import('./pages/CalculadoraValleSereno'));
+
 export default function App() {
   const { t } = useIdioma();
   const { pathname, hash } = useLocation();
   const isDirectMapLink = import.meta.env.VITE_VALLE_SERENO_MAP_IN_PROJECT
     && pathname.replace(/\/$/, '') === '/valle-sereno'
     && hash === '#mapa-interactivo';
+  const skipAnnouncement = isDirectMapLink || pathname.replace(/\/$/, '') === '/valle-sereno/calculadora';
   const anuncio = t.anuncio_valle_sereno;
   const announcementModal = useAnnouncementModal('valle-sereno', {
     imageUrl: anuncioValleSereno,
     oncePerSession: true,
-    showOnFirstVisit: !isDirectMapLink,
+    showOnFirstVisit: !skipAnnouncement,
   });
 
   return (
@@ -55,6 +59,11 @@ export default function App() {
         <Route path="/puertas-sol" element={<InfoPuertasSol/>} />
         <Route path="/san-miguel" element={<InfoSanMiguel/>} />
         <Route path="/valle-sereno" element={<InfoValleSereno />} />
+        <Route path="/valle-sereno/calculadora" element={(
+          <Suspense fallback={null}>
+            <CalculadoraValleSereno />
+          </Suspense>
+        )} />
         <Route path="/casa-usa-primera" element={<CasaUsaPrimera/>} />
         <Route path="/casa-usa-segunda" element={<CasaUsaSegunda/>} />
         <Route path="/casas-lujo" element={<CasasLujo/>} />
@@ -67,7 +76,7 @@ export default function App() {
       </Routes>
       
       <AnnouncementModal
-        isOpen={announcementModal.isOpen && !isDirectMapLink}
+        isOpen={announcementModal.isOpen && !skipAnnouncement}
         onClose={announcementModal.closeModal}
         title=""
         message=""
