@@ -100,6 +100,9 @@ function buildRoute(pathname, previousPath, t) {
   if (path === '/nosotros') {
     return [home, { label: t.header?.nosotros || 'Nosotros', href: path }];
   }
+  if (path === '/contactanos') {
+    return [home, { label: t.header.contactanos, href: path }];
+  }
 
   return [home];
 }

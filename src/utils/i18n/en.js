@@ -1,4 +1,9 @@
+import { contactanosEn } from './contactanos';
+import { fichaProyectoEn } from './fichaProyecto';
+
 const es = { // Should remain 'es' if you are keeping original variable names or 'en' if you decide to change this variable name to 'en' in your actual code.
+  contactanos: contactanosEn,
+  fichaProyecto: fichaProyectoEn,
   slider_portada: {
     etiqueta: 'Real estate projects',
     titulo: 'Land with',

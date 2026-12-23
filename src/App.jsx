@@ -4,7 +4,6 @@ import { FiArrowRight } from 'react-icons/fi';
 import Home from './pages/Home';
 import ProyectosColombia from './pages/ProyectosColombia';
 import ProyectosUSA from './pages/ProyectosUSA';
-import InfoRinconLago from "./pages/InfoRinconLago";
 import InfoCoralMole from "./pages/InfoCoralMole";
 import InfoCanaBrava from "./pages/InfoCanaBrava";
 import InfoPalmerasItalia from "./pages/InfoPalmerasItalia";
@@ -28,15 +27,18 @@ import Propiedades from "./pages/Propiedades";
 import PropiedadCategoria from "./pages/PropiedadCategoria";
 import { valleSereno } from './utils/proyectos';
 
+const Contactanos = lazy(() => import('./pages/Contactanos'));
+const InfoRinconLago = lazy(() => import('./pages/InfoRinconLago'));
 const CalculadoraValleSereno = lazy(() => import('./pages/CalculadoraValleSereno'));
 
 export default function App() {
   const { t } = useIdioma();
   const { pathname, hash } = useLocation();
+  const routePath = pathname.replace(/\/$/, '');
   const isDirectMapLink = import.meta.env.VITE_VALLE_SERENO_MAP_IN_PROJECT
-    && pathname.replace(/\/$/, '') === '/valle-sereno'
+    && routePath === '/valle-sereno'
     && hash === '#mapa-interactivo';
-  const skipAnnouncement = isDirectMapLink || pathname.replace(/\/$/, '') === '/valle-sereno/calculadora';
+  const skipAnnouncement = isDirectMapLink || routePath === '/valle-sereno/calculadora' || routePath === '/contactanos';
   const anuncio = t.anuncio_valle_sereno;
   const announcementModal = useAnnouncementModal('valle-sereno', {
     imageUrl: anuncioValleSereno,
@@ -48,10 +50,19 @@ export default function App() {
     <>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/contactanos" element={(
+          <Suspense fallback={null}>
+            <Contactanos />
+          </Suspense>
+        )} />
         <Route path="/todos-los-proyectos" element={<TodosLosProyectos />} />
         <Route path="/proyectos-colombia" element={<ProyectosColombia />} />
         <Route path="/proyectos-usa" element={<ProyectosUSA />} />
-        <Route path="/rincon-del-lago" element={<InfoRinconLago />} />
+        <Route path="/rincon-del-lago" element={(
+          <Suspense fallback={null}>
+            <InfoRinconLago />
+          </Suspense>
+        )} />
         <Route path="/coral-mall" element={<InfoCoralMole />} />
         <Route path="/cana-brava" element={<InfoCanaBrava/>} />
         <Route path="/palmeras-italia" element={<InfoPalmerasItalia/>} />

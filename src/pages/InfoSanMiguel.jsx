@@ -18,7 +18,7 @@ import Expertos from '../components/Expertos';
 import ContactoCTA from '../components/ContactoCTA';
 import UbicacionMaps from '../components/UbicacionMaps';
 import AreaPrecioUbic from '../components/AreaPrecioUbic';
-import { FaHome, FaBuilding, FaUsers, FaEnvelope } from 'react-icons/fa';
+import { FaHome, FaBuilding, FaUsers } from 'react-icons/fa';
 import agentes from '../utils/expertos';
 
 const InfoSanMiguel = () => {
@@ -76,12 +76,6 @@ const InfoSanMiguel = () => {
         <a href="#" onClick={(e) => {e.preventDefault(); handleSectionNavigation('expertos');}}>
           <span className="nav-icon">{<FaUsers />}</span>
           <span className="nav-text">{t.header.nosotros}</span>
-        </a>
-      </li>
-      <li data-header-contact className={activeSection === 'footer-contactanos' ? "active" : ""}>
-        <a href="#" onClick={(e) => {e.preventDefault(); handleSectionNavigation('footer-contactanos');}}>
-          <span className="nav-icon">{<FaEnvelope />}</span>
-          <span className="nav-text">{t.header.contactanos}</span>
         </a>
       </li>
     </ul>

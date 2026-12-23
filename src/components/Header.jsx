@@ -1,4 +1,4 @@
-import { Children, cloneElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Children, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LuBuilding2, LuChevronDown, LuGlobe, LuGrid2X2, LuHouse, LuMap, LuMapPin } from 'react-icons/lu';
 import logo from '../assets/logo-navegacion.webp';
@@ -325,13 +325,11 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
   const propertiesActive = location.pathname === '/casas-lujo'
     || location.pathname === '/propiedades'
     || location.pathname.startsWith('/propiedades/');
+  const isContactPage = location.pathname.replace(/\/$/, '') === '/contactanos';
   const projectsActive = isHome
     ? activeHomeSection === 'proyectos'
-    : !(propertiesActive || location.pathname === '/nosotros');
-  const customItems = customNavItems && Children.toArray(customNavItems.props.children);
-  const customContact = customItems?.find((item) => item.props['data-header-contact']);
-  const contactLink = customContact?.props.children;
-  const items = customItems?.filter((item) => item !== customContact) || [
+    : !(propertiesActive || location.pathname === '/nosotros' || isContactPage);
+  const items = customNavItems ? Children.toArray(customNavItems.props.children) : [
     <li key="inicio">
       <Link to="/" state={{ scrollToTop: true }} aria-current={isHome && activeHomeSection === 'inicio' ? 'page' : undefined}>
         {t.header.inicio}
@@ -405,17 +403,12 @@ export default function Header({ customNavItems, showDefaultNav = true, customLo
 
         <div className="header__actions">
           <LanguageSwitch />
-          {contactLink ? cloneElement(contactLink, {
-            className: 'header__cta',
-            'aria-current': customContact.props.className === 'active' ? 'location' : undefined,
-            onClick: (event) => { contactLink.props.onClick?.(event); closeMenus(); },
-          }) : showDefaultNav && (
+          {showNavigation && (
             <Link
               className="header__cta"
-              to="/"
-              state={{ seccionDestino: 'expertos' }}
+              to="/contactanos"
               onClick={closeMenus}
-              aria-current={isHome && activeHomeSection === 'contactanos' ? 'location' : undefined}
+              aria-current={isContactPage ? 'page' : undefined}
             >
               {t.header.contactanos}
             </Link>

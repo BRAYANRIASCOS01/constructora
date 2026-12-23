@@ -1,4 +1,9 @@
+import { contactanosEs } from './contactanos';
+import { fichaProyectoEs } from './fichaProyecto';
+
 const es = {
+  contactanos: contactanosEs,
+  fichaProyecto: fichaProyectoEs,
   slider_portada: {
     etiqueta: 'Proyectos inmobiliarios',
     titulo: 'Lotes con',

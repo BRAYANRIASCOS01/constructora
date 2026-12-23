@@ -19,7 +19,7 @@ import InfoZigZag from "../components/InfoZigZag";
 import Expertos from '../components/Expertos';
 import ContactoCTA from '../components/ContactoCTA';
 import UbicacionMaps from '../components/UbicacionMaps';
-import { FaHome, FaBuilding, FaUsers, FaEnvelope } from 'react-icons/fa';
+import { FaHome, FaBuilding, FaUsers } from 'react-icons/fa';
 import agentes from '../utils/expertos';
 const InfoRinconLago = () => {
    const { t } = useIdioma();
@@ -74,12 +74,6 @@ const InfoRinconLago = () => {
          <a href="#" onClick={(e) => {e.preventDefault(); handleSectionNavigation('expertos');}}>
            <span className="nav-icon">{<FaUsers />}</span>
            <span className="nav-text">{t.header.nosotros}</span>
-         </a>
-       </li>
-       <li data-header-contact className={activeSection === 'contactanos' ? "active" : ""}>
-         <a href="#" onClick={(e) => {e.preventDefault(); handleSectionNavigation('contactanos');}}>
-           <span className="nav-icon">{<FaEnvelope />}</span>
-           <span className="nav-text">{t.header.contactanos}</span>
          </a>
        </li>
      </ul>

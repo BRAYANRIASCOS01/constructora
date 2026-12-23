@@ -7,7 +7,7 @@ function toWhatsAppDigits(phone) {
   return String(phone || '').replace(/\D/g, '');
 }
 
-function WhatsAppPill({ phone, name, copy }) {
+function WhatsAppPill({ phone, name, copy, onConsult }) {
   const digits = toWhatsAppDigits(phone);
   if (!digits) return null;
 
@@ -17,24 +17,22 @@ function WhatsAppPill({ phone, name, copy }) {
   const ariaLabel = (copy.whatsapp_aria || 'Escribir por WhatsApp a {name} al {phone}')
     .replace('{name}', name)
     .replace('{phone}', phone);
+  const Control = onConsult ? 'button' : 'a';
+  const controlProps = onConsult
+    ? { type: 'button', onClick: () => onConsult(phone), 'aria-haspopup': 'dialog' }
+    : { href, target: '_blank', rel: 'noopener noreferrer' };
 
   return (
-    <a
-      className="experto-whatsapp"
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={ariaLabel}
-    >
+    <Control className="experto-whatsapp" aria-label={ariaLabel} {...controlProps}>
       <span className="experto-whatsapp__icon" aria-hidden="true">
         <FaWhatsapp />
       </span>
       <span className="experto-whatsapp__number">{phone}</span>
-    </a>
+    </Control>
   );
 }
 
-const Expertos = ({ listaFiltrada = null, sectionId = 'expertos' }) => {
+const Expertos = ({ listaFiltrada = null, sectionId = 'expertos', onConsult }) => {
   const { t } = useIdioma();
   const copy = t.expertos || {};
   const asesores = listaFiltrada || expertos;
@@ -99,6 +97,7 @@ const Expertos = ({ listaFiltrada = null, sectionId = 'expertos' }) => {
             const projectText = asesor.projectKey ? copy[asesor.projectKey] : null;
             const legacyRole = asesor.cargo || (asesor.especialidadClave ? (copy[asesor.especialidadClave] || asesor.especialidadClave) : '');
             const displayName = asesor.nombre || copy[asesor.clave] || asesor.clave;
+            const consult = onConsult ? (phone) => onConsult(asesor, phone) : undefined;
 
             return (
               <article className="experto-card" key={asesor.clave || displayName}>
@@ -127,9 +126,9 @@ const Expertos = ({ listaFiltrada = null, sectionId = 'expertos' }) => {
                   <span className="experto-divider" aria-hidden="true" />
 
                   <div className="experto-actions">
-                    <WhatsAppPill phone={asesor.telefono} name={displayName} copy={copy} />
+                    <WhatsAppPill phone={asesor.telefono} name={displayName} copy={copy} onConsult={consult} />
                     {asesor.telefono2 && (
-                      <WhatsAppPill phone={asesor.telefono2} name={displayName} copy={copy} />
+                      <WhatsAppPill phone={asesor.telefono2} name={displayName} copy={copy} onConsult={consult} />
                     )}
                   </div>
                 </div>
