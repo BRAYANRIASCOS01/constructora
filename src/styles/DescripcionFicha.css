@@ -1,0 +1,103 @@
+.cl-description {
+  --description-gap-after: 72px;
+  --description-green: var(--cyl-green, #192F29);
+  --description-stone: var(--cyl-stone, #53645B);
+  --description-orange: var(--cyl-orange, #B5480B);
+  --description-sand: var(--ficha-border, #DCD8CD);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+  gap: clamp(24px, 3.4vw, 44px);
+  align-items: center;
+  min-width: 0;
+  background: var(--cyl-white, #FFFFFF);
+  border: 1px solid var(--description-sand);
+  border-radius: 16px;
+  padding: 28px clamp(20px, 3.3vw, 46px);
+  margin: clamp(20px, 2.8vw, 36px) 0 var(--description-gap-after);
+  scroll-margin-top: 145px;
+  position: relative;
+}
+
+.cl-description * {
+  box-sizing: border-box;
+}
+
+.cl-description + .ficha-section {
+  padding-top: 0;
+}
+
+.cl-description__heading {
+  min-width: 0;
+  border-left: 2px solid var(--description-orange);
+  padding: 5px 0 5px 22px;
+}
+
+.cl-description__heading h2 {
+  font-family: var(--cyl-serif, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(35px, 3.8vw, 52px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  color: var(--description-green);
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.cl-description__copy {
+  min-width: 0;
+}
+
+.cl-description__text,
+.cl-description__closing {
+  color: var(--description-stone);
+  font-family: var(--cyl-sans, Manrope, Arial, sans-serif);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.cl-description__text + .cl-description__text {
+  margin-top: 12px;
+}
+
+.cl-description__closing {
+  border-top: 1px solid var(--description-sand);
+  padding-top: 10px;
+  margin-top: 12px;
+}
+
+@media (max-width: 1024px) {
+  .cl-description {
+    --description-gap-after: 52px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cl-description {
+    --description-gap-after: 40px;
+  }
+
+  .cl-description__heading h2 {
+    line-height: 1.07;
+  }
+}
+
+@media (max-width: 650px) {
+  .cl-description {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding: 23px 20px;
+  }
+
+  .cl-description__heading {
+    padding-left: 14px;
+  }
+
+  .cl-description__heading h2 {
+    font-size: 36px;
+  }
+}

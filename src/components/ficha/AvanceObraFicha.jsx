@@ -6,11 +6,13 @@ import '../../styles/AvanceObraFicha.css';
 export default function AvanceObraFicha({ videoId, poster, content, ui, name }) {
   const titleId = useId();
   const [open, setOpen] = useState(false);
+  const heading = content.videoHeading || ui.progress;
+  const caption = content.progressDate || content.videoTitle;
 
   return (
     <section className="ao-progress" aria-labelledby={titleId}>
       <header className="ficha-section__heading ao-heading">
-        <h3 id={titleId}>{ui.progress}</h3>
+        <h3 id={titleId}>{heading}</h3>
       </header>
       <div className="ao-frame">
         <div className="ao-media">
@@ -18,7 +20,7 @@ export default function AvanceObraFicha({ videoId, poster, content, ui, name }) 
           <button
             className="ao-play"
             type="button"
-            aria-label={ui.playProgress}
+            aria-label={content.videoPlayLabel || ui.playProgress}
             aria-haspopup="dialog"
             onClick={() => setOpen(true)}
           >
@@ -28,14 +30,14 @@ export default function AvanceObraFicha({ videoId, poster, content, ui, name }) 
         <div className="ao-dock">
           <div className="ao-label">
             <strong>{name}</strong>
-            <p>{content.progressDate}</p>
+            {caption && <p>{caption}</p>}
           </div>
         </div>
       </div>
       {open && (
         <VisorFicha
           className="ao-viewer"
-          title={ui.progress}
+          title={heading}
           closeLabel={ui.close}
           onClose={() => setOpen(false)}
         >

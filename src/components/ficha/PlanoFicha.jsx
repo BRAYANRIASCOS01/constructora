@@ -3,7 +3,7 @@ import { FiArrowUpRight, FiMaximize, FiMinus, FiPlus } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import VisorFicha from './VisorFicha';
 
-export default function PlanoFicha({ data, content, ui, consult }) {
+export default function PlanoFicha({ data, content, ui, consult, children }) {
   const viewportRef = useRef(null);
   const focusPoint = useRef(null);
   const [fitWidth, setFitWidth] = useState(0);
@@ -90,8 +90,9 @@ export default function PlanoFicha({ data, content, ui, consult }) {
             </div>
           </dl>
           <p>{content.panelDescription}</p>
+          {children}
           {consult && (
-            <Link className="ficha-button" to={consult.href} onClick={consult.onClick}>
+            <Link className={children ? 'ficha-button ficha-button--secondary' : 'ficha-button'} to={consult.href} onClick={consult.onClick}>
               {ui.consult} <FiArrowUpRight aria-hidden="true" />
             </Link>
           )}

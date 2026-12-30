@@ -65,6 +65,8 @@ const WhatsAppFloat = () => {
 
   if (!isVisible) return null;
 
+  const chatLabel = isOpen ? t.whatsapp.cerrar_chat : t.whatsapp.abrir_chat;
+
   return (
     <div className="whatsapp-float">
       {/* Botón de chat flotante */}
@@ -72,8 +74,8 @@ const WhatsAppFloat = () => {
         ref={buttonRef}
         className={`chat-button ${isOpen ? 'active' : ''} ${isOverOrange ? 'orange-contrast' : ''}`}
         onClick={toggleChat}
-        aria-label="Abrir chat"
-        title={t.whatsapp?.abrir_chat || 'Abrir chat'}
+        aria-label={chatLabel}
+        title={chatLabel}
       >
         {isOpen ? <FaTimes className="chat-icon" /> : <FaComments className="chat-icon" />}
       </button>
@@ -92,7 +94,7 @@ const WhatsAppFloat = () => {
             <button 
               className="close-chat"
               onClick={toggleChat}
-              aria-label="Cerrar chat"
+              aria-label={t.whatsapp.cerrar_chat}
             >
               <FaTimes />
             </button>
@@ -101,7 +103,7 @@ const WhatsAppFloat = () => {
           <div className="chat-messages">
             <div className="message received">
               <p>{t.whatsapp?.mensaje_bienvenida || '¡Hola! ¿En qué podemos ayudarte?'}</p>
-              <span className="message-time">Ahora</span>
+              <span className="message-time">{t.whatsapp.ahora}</span>
             </div>
           </div>
           
@@ -136,4 +138,4 @@ const WhatsAppFloat = () => {
   );
 };
 
-export default WhatsAppFloat; 
+export default WhatsAppFloat;

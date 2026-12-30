@@ -10,8 +10,8 @@ export default function CaracteristicasFicha({ data, content, ui }) {
   const [zoomed, setZoomed] = useState(false);
   const { items } = data;
 
-  function imageAlt(title) {
-    return content.imageAlt?.replace('{title}', title) || title;
+  function imageAlt({ title, imageAlt: alt }) {
+    return alt || content.imageAlt?.replace('{title}', title) || title;
   }
 
   function handleTabs(event) {
@@ -72,7 +72,7 @@ export default function CaracteristicasFicha({ data, content, ui }) {
               >
                 <figure className="ficha-feature__media">
                   <div className="ficha-feature__image">
-                    <img src={image.src} width={image.width} height={image.height} alt={imageAlt(text.title)} loading="lazy" decoding="async" />
+                    <img src={image.src} width={image.width} height={image.height} alt={imageAlt(text)} loading="lazy" decoding="async" />
                   </div>
                   <button type="button" className="ficha-expand" aria-haspopup="dialog" onClick={() => showImage(item)}>
                     {ui.openImage} <FiMaximize aria-hidden="true" />
@@ -96,7 +96,7 @@ export default function CaracteristicasFicha({ data, content, ui }) {
               src={expanded.image.src}
               width={expanded.image.width}
               height={expanded.image.height}
-              alt={imageAlt(content.items[expanded.id].title)}
+              alt={imageAlt(content.items[expanded.id])}
             />
           </div>
           <div className="ficha-viewer__bar ficha-viewer__bar--bottom">

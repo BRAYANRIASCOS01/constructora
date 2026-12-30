@@ -130,7 +130,7 @@ export default function GaleriaFicha({ data, content, ui, name }) {
   const images = data.images || [];
   const count = images.length;
   const selected = count ? wrap(selection, count) : 0;
-  const photoAlt = (index) => imageLabel(content.imageAlt || ui.imagePosition, index, count);
+  const photoAlt = (index) => content.photoAlts?.[index] || imageLabel(content.imageAlt || ui.imagePosition, index, count);
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
@@ -325,6 +325,7 @@ export default function GaleriaFicha({ data, content, ui, name }) {
           </div>
         </div>
       )}
+      {count > 0 && content.note && <p className="ficha-note">{content.note}</p>}
       {data.videoId && (
         <AvanceObraFicha videoId={data.videoId} poster={data.videoPoster} content={content} ui={ui} name={name} />
       )}

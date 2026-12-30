@@ -1,5 +1,5 @@
 import aerialPhoto from '../../assets/rincon_lago/slider/Slider_1_real.webp';
-import advisorPhoto from '../../assets/rincon_lago/asesora-ficha.webp';
+import advisorPhoto from '../../assets/expertos/asesora-ficha.webp';
 import progressPoster from '../../assets/rincon_lago/galeria-ga08/foto-09.webp';
 import customHome from '../../assets/rincon_lago/render_1_rincon_resultado.webp';
 import privacy from '../../assets/rincon_lago/render_2_rincon_resultado.webp';
@@ -30,6 +30,7 @@ const rinconDelLago = {
   cover: { src: aerialPhoto, width: 1920, height: 1080 },
   logo,
   sections: [
+    { id: 'descripcion', type: 'description' },
     {
       id: 'lotes',
       type: 'plan',
@@ -78,7 +79,6 @@ const rinconDelLago = {
       photo: advisorPhoto,
     },
   ],
-  anchorAliases: { inicio: 'resumen', expertos: 'asesoria', contactanos: 'asesoria' },
 };
 
 export default rinconDelLago;

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { stage1Catalogue } from '../../src/features/valle-sereno/catalogoEtapa1';
+import { stage1Catalogue } from './catalogoEtapa1';
 
 const sitePlan = stage1Catalogue.plan;
 

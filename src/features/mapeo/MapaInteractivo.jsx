@@ -131,7 +131,8 @@ function getViewBox(layer, mode, photoViewBox) {
   return photoViewBox;
 }
 
-export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLevels = defaultZoomLevels, afterMap }) {
+export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLevels = defaultZoomLevels, afterMap, headingLevel = 2 }) {
+  const PanelHeading = headingLevel === 3 ? 'h3' : 'h2';
   const minZoom = zoomLevels[0];
   const maxZoom = zoomLevels.at(-1);
   const [layerId, setLayerId] = useState(layers[0].id);
@@ -622,7 +623,7 @@ export default function MapaInteractivo({ image, viewBox, layers, copy, zoomLeve
         )}
         <div aria-live="polite" aria-atomic="true">
           <div className="mapa-interactivo__detail-heading">
-            <h2 id={detailHeadingId}>{selected ? layer.itemName(selected.id) : layer.emptyTitle}</h2>
+            <PanelHeading id={detailHeadingId}>{selected ? layer.itemName(selected.id) : layer.emptyTitle}</PanelHeading>
             <p>{selected ? layer.description(selected) : layer.emptyDescription}</p>
           </div>
           <DetailList rows={details} className="mapa-interactivo__full-details" summaryCards={layer.summaryCards} />

@@ -1,6 +1,7 @@
 export const fichaProyectoEs = {
   sections: {
     summary: 'Resumen',
+    description: 'Descripción',
     plan: 'Lotes',
     features: 'Características',
     amenities: 'Amenidades',
@@ -10,6 +11,7 @@ export const fichaProyectoEs = {
   },
   navigation: 'Navegación dentro del proyecto',
   summary: 'Identidad y características del proyecto',
+  descriptionTitle: 'Conoce el proyecto',
   consult: 'Consultar disponibilidad',
   planControls: 'Controles del plano',
   planViewport: 'Visor del plano. Al ampliar, puedes desplazar la imagen.',
@@ -42,6 +44,7 @@ export const fichaProyectoEs = {
 export const fichaProyectoEn = {
   sections: {
     summary: 'Overview',
+    description: 'Description',
     plan: 'Lots',
     features: 'Features',
     amenities: 'Amenities',
@@ -51,6 +54,7 @@ export const fichaProyectoEn = {
   },
   navigation: 'On this project page',
   summary: 'Project identity and key features',
+  descriptionTitle: 'About the project',
   consult: 'Ask about availability',
   planControls: 'Site plan controls',
   planViewport: 'Site plan viewer. Scroll to pan when zoomed in.',

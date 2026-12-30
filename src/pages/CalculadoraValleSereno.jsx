@@ -71,7 +71,7 @@ const texts = {
     interest: 'Intereses',
     quote: 'Solicitar cotización por WhatsApp',
     quoteSelectNote: 'Selecciona un lote para solicitar tu cotización por WhatsApp.',
-    quoteNote: 'Te enviaremos el resumen de esta simulación por WhatsApp.',
+    quoteNote: 'WhatsApp abrirá un borrador con el resumen de tu simulación. Podrás revisarlo antes de enviarlo.',
     viewSummary: 'Ver resumen',
   },
   en: {
@@ -125,7 +125,7 @@ const texts = {
     interest: 'Interest',
     quote: 'Request a quote on WhatsApp',
     quoteSelectNote: 'Select a lot to request your quote on WhatsApp.',
-    quoteNote: 'We will open WhatsApp with the summary of this simulation.',
+    quoteNote: 'WhatsApp will open a draft with your financing estimate. You can review it before sending.',
     viewSummary: 'View summary',
   },
 };
@@ -423,7 +423,7 @@ export default function CalculadoraValleSereno() {
             <p className="vs-finance__project">Valle Sereno</p>
             <h1 id="valle-finance-title">{copy.title}</h1>
           </div>
-          <Link className="vs-finance__back" to={mapEnabled ? `${projectPath}#mapa-interactivo` : projectPath}>
+          <Link className="vs-finance__back" to={`${projectPath}${mapEnabled ? '#mapa-interactivo' : '#lotes'}`}>
             <FiArrowLeft aria-hidden="true" />
             {mapEnabled ? copy.map : copy.back}
           </Link>

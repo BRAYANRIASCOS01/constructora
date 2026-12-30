@@ -1,18 +1,17 @@
-import { useEffect, useRef } from 'react';
 import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import { useIdioma } from '../../src/context/IdiomaContext';
-import MapaInteractivo from '../../src/features/mapeo/MapaInteractivo';
-import { getStage1ListPrice, stage1Catalogue as catalogue } from '../../src/features/valle-sereno/catalogoEtapa1';
+import { useIdioma } from '../../context/IdiomaContext';
+import photo from '../../assets/valle-sereno/foto-aerea-mapa.jpg';
+import MapaInteractivo from '../mapeo/MapaInteractivo';
+import { getStage1ListPrice, stage1Catalogue as catalogue } from './catalogoEtapa1';
 import ValleSerenoTerrain from './ValleSerenoTerrain';
-import photo from './foto-aerea.jpg';
-import './preview.css';
+import './MapaValleSereno.css';
 
 const zoomLevels = [1, 1.5, 2, 3, 4, 6, 8, 12, 16];
 const aerialImage = { src: photo, width: 1152, height: 1536, focusPoint: { x: 804, y: 529 } };
 const photoViewBox = `0 0 ${aerialImage.width} ${aerialImage.height}`;
 const terrainViewBox = '0 -810 5580 2320';
-// Stage perimeter transferred from the annotated project aerial to foto-aerea.jpg.
+// Stage perimeter transferred from the annotated project aerial to the map photograph.
 const aerialStageBoundary = '786.67,436.60 902.20,464.88 871.00,623.23 694.06,564.12';
 const mapLots = catalogue.lots.map((lot) => ({
   ...lot,
@@ -29,13 +28,11 @@ const sectorLabels = [{ id: 1, x: 1426 }, { id: 2, x: 941 }, { id: 3, x: 482 }];
 const texts = {
   es: {
     locale: 'es-CO',
-    pageTitle: 'Valle Sereno | Mapa de la Etapa 1',
-    embeddedTitle: 'Mapa interactivo de Valle Sereno',
+    mapTitle: 'Mapa interactivo de Valle Sereno',
+    explorer: 'Explorador de lotes de Valle Sereno',
     calculator: 'Calculadora de financiación',
     calculatorDescription: 'Simula la cuota inicial y las mensualidades de tu lote de la Etapa 1 hasta 8 años.',
     openCalculator: 'Abrir calculadora',
-    explorer: 'Explorador del terreno',
-    language: 'Idioma',
     stage: 'Etapa 1',
     aerialView: 'Vista cenital',
     photoOnly: 'Foto aérea',
@@ -86,13 +83,11 @@ const texts = {
   },
   en: {
     locale: 'en-US',
-    pageTitle: 'Valle Sereno | Stage 1 map',
-    embeddedTitle: 'Valle Sereno interactive map',
+    mapTitle: 'Valle Sereno interactive map',
+    explorer: 'Valle Sereno lot explorer',
     calculator: 'Financing calculator',
     calculatorDescription: 'Simulate your Stage 1 lot down payment and monthly installments for up to 8 years.',
     openCalculator: 'Open calculator',
-    explorer: 'Land explorer',
-    language: 'Language',
     stage: 'Stage 1',
     aerialView: 'Top-down view',
     photoOnly: 'Aerial photo',
@@ -178,7 +173,7 @@ function PlanBackground({ copy }) {
   );
 }
 
-function getLayers(copy, embedded) {
+function getLayers(copy, calculatorPath) {
   const plan = copy.lots.plan;
   const number = new Intl.NumberFormat(copy.locale, { maximumFractionDigits: 2 });
   const money = new Intl.NumberFormat(copy.locale, {
@@ -220,8 +215,8 @@ function getLayers(copy, embedded) {
     focusSelection: true,
     mobileSheet: true,
     summaryCards: true,
-    lotAction: embedded ? (lot) => (
-      <Link className="mapeo-preview__lot-calculator" to={`/valle-sereno/calculadora?lote=${lot.id}`}>
+    lotAction: calculatorPath ? (lot) => (
+      <Link className="valle-sereno-map__lot-calculator" to={`${calculatorPath}?lote=${lot.id}`}>
         {copy.openCalculator}
         <FiArrowRight aria-hidden="true" />
       </Link>
@@ -243,77 +238,33 @@ function getLayers(copy, embedded) {
   }];
 }
 
-export default function ValleSerenoPreview({ embedded = false }) {
-  const { idioma, setIdioma } = useIdioma();
+export default function MapaValleSereno({ id, calculatorPath, headingLevel }) {
+  const { idioma } = useIdioma();
   const copy = texts[idioma];
   const image = { ...aerialImage, annotation: <AerialStageAnnotation label={copy.stage} /> };
-  const mapSection = useRef(null);
-  const Container = embedded ? 'section' : 'main';
-
-  useEffect(() => {
-    if (!embedded) {
-      document.documentElement.lang = idioma;
-      document.title = copy.pageTitle;
-    }
-  }, [idioma, copy.pageTitle, embedded]);
-
-  useEffect(() => {
-    if (embedded && window.location.hash === '#mapa-interactivo') {
-      mapSection.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-  }, [embedded]);
 
   return (
-    <Container
-      ref={mapSection}
-      className={embedded ? 'mapeo-preview mapeo-preview--embedded' : 'mapeo-preview'}
-      id={embedded ? 'mapa-interactivo' : undefined}
-      aria-labelledby={embedded ? 'mapa-interactivo-titulo' : undefined}
-    >
-      <header className="mapeo-preview__header">
-        {embedded ? (
-          <h2 id="mapa-interactivo-titulo">{copy.embeddedTitle}</h2>
-        ) : (
-          <div>
-            <p className="mapeo-preview__context">Casas &amp; Lotes · {copy.explorer}</p>
-            <h1>Valle Sereno</h1>
-            <p>Jamundí, Valle del Cauca</p>
-          </div>
-        )}
-        <div className="mapeo-preview__options">
-          <span>{copy.stage}</span>
-          {!embedded && (
-            <div className="mapeo-preview__language" role="group" aria-label={copy.language}>
-              <button type="button" lang="es" aria-pressed={idioma === 'es'} onClick={() => setIdioma('es')}>
-                Español
-              </button>
-              <button type="button" lang="en" aria-pressed={idioma === 'en'} onClick={() => setIdioma('en')}>
-                English
-              </button>
-            </div>
-          )}
-        </div>
-      </header>
-
+    <section className="valle-sereno-map" id={id} aria-label={copy.mapTitle}>
       <MapaInteractivo
         image={image}
         viewBox={photoViewBox}
-        layers={getLayers(copy, embedded)}
+        layers={getLayers(copy, calculatorPath)}
         copy={copy}
         zoomLevels={zoomLevels}
-        afterMap={embedded && (
-          <section className="mapeo-preview__calculator" aria-labelledby="valle-sereno-calculadora-titulo">
+        headingLevel={headingLevel}
+        afterMap={calculatorPath && (
+          <section className="valle-sereno-map__calculator" aria-labelledby="valle-sereno-calculadora-titulo">
             <div>
               <h3 id="valle-sereno-calculadora-titulo">{copy.calculator}</h3>
               <p>{copy.calculatorDescription}</p>
             </div>
-            <Link className="mapeo-preview__calculator-link" to="/valle-sereno/calculadora">
+            <Link className="valle-sereno-map__calculator-link" to={calculatorPath}>
               {copy.openCalculator}
               <FiArrowRight aria-hidden="true" />
             </Link>
           </section>
         )}
       />
-    </Container>
+    </section>
   );
 }

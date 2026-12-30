@@ -9,6 +9,13 @@ export const rinconEs = {
     { label: 'Amenidades', value: '16' },
     { label: 'Facilidad de pago', value: 'Hasta 6 años' },
   ],
+  description: {
+    title: 'Conoce el proyecto',
+    paragraphs: [
+      'El condominio Rincón del Lago se ubica en Alfaguara, Jamundí, a solo 20 minutos de Cali y se destaca su entorno natural. Todas las vías asfaltadas, óptimos servicios públicos, telecomunicaciones, monitoreo permanente para disfrutar la seguridad, exclusividad y comodidad de vivir mejor. Obra en desarrollo continuo.',
+    ],
+    closing: 'Adquiera su lote hoy mismo. ¡Últimos lotes disponibles!',
+  },
   plan: {
     title: 'Plano del conjunto',
     description: 'Conoce la distribución del proyecto y consulta las opciones de lotes con nuestro equipo comercial.',
@@ -100,6 +107,13 @@ export const rinconEn = {
     { label: 'Amenities', value: '16' },
     { label: 'Payment terms', value: 'Up to 6 years' },
   ],
+  description: {
+    title: 'About the project',
+    paragraphs: [
+      'The Rincón del Lago condominium is located in Alfaguara, Jamundí, just 20 minutes from Cali, and stands out for its natural surroundings. All paved roads, optimal public services, telecommunications, and permanent monitoring to enjoy the security, exclusivity, and comfort of better living. Work in continuous development.',
+    ],
+    closing: 'Get your lot today. Last lots available!',
+  },
   plan: {
     title: 'Site plan',
     description: 'See the project layout and ask our sales team about your lot options.',

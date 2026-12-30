@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { FaArrowUp } from 'react-icons/fa';
+import { useIdioma } from '../context/IdiomaContext';
 import '../styles/ScrollToTop.css';
 
 const ScrollToTop = () => {
+  const { t } = useIdioma();
   const [isVisible, setIsVisible] = useState(false);
 
   // Mostrar el botón cuando el usuario hace scroll más de 300px
@@ -37,8 +39,8 @@ const ScrollToTop = () => {
         <button
           className="scroll-to-top-btn"
           onClick={scrollToTop}
-          aria-label="Volver al inicio de la página"
-          title="Volver al inicio"
+          aria-label={t.volver_arriba}
+          title={t.volver_arriba}
         >
           <FaArrowUp className="scroll-to-top-icon" style={{ color: 'white' }} />
         </button>
@@ -47,4 +49,4 @@ const ScrollToTop = () => {
   );
 };
 
-export default ScrollToTop; 
+export default ScrollToTop;

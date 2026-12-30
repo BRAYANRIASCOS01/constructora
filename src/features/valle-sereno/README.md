@@ -1,5 +1,7 @@
 # Valle Sereno, Etapa 1
 
+`MapaValleSereno.jsx` reúne el mapa, el terreno ilustrado y las vistas de lotes. La ficha lo carga desde `LotesValleSereno` y le pasa la ruta de la calculadora. El prototipo en `prototipos/valle-sereno/` abre el mismo mapa como página independiente.
+
 `valle-sereno-etapa-1.json` es el catálogo compartido. Contiene los 301 lotes, los trazos de manzanas, bordes de vía y zonas verdes, la moneda, la versión del catálogo y las fuentes. Las vistas interactivas usan las coordenadas originales en puntos del PDF y el SVG exportado gira el plano 90°.
 
 ## Uso en el mapa y la calculadora

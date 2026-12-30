@@ -202,7 +202,7 @@
   scroll-margin-top: 12px;
 }
 
-.mapa-interactivo__panel h2 {
+.mapa-interactivo .mapa-interactivo__panel :is(h2, h3) {
   margin: 0 0 12px;
   font: 400 30px/1.1 Georgia, serif;
 }
@@ -506,7 +506,7 @@
     padding-right: 44px;
   }
 
-  .mapa-interactivo__panel[data-mobile-sheet] h2 {
+  .mapa-interactivo .mapa-interactivo__panel[data-mobile-sheet] :is(h2, h3) {
     margin: 0;
     font-size: 26px;
   }

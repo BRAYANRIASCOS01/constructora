@@ -41,12 +41,12 @@ body:has(.ficha-page),
   min-block-size: var(--ficha-cover-height);
 }
 
-.ficha-shell :is(h1, h2, h3, h4, figure, dl, dd, p),
+:where(.ficha-shell :is(h1, h2, h3, h4, figure, dl, dd, p)),
 .ficha-viewer h3 {
   margin: 0;
 }
 
-.ficha-shell :is(h1, h2, h3, h4),
+.ficha-shell :where(h1, h2, h3, h4),
 .ficha-viewer h3 {
   font-family: var(--cyl-serif);
   font-weight: 600;
@@ -946,6 +946,18 @@ body:has(.ficha-page),
 
 .ficha-page .ficha-button--light:hover {
   background: var(--cyl-white);
+  color: var(--cyl-orange-dark);
+}
+
+.ficha-page .ficha-button--secondary {
+  border-color: var(--ficha-border);
+  background: var(--ficha-paper);
+  color: var(--cyl-green);
+}
+
+.ficha-page .ficha-button--secondary:hover {
+  border-color: var(--cyl-orange);
+  background: var(--cyl-beige);
   color: var(--cyl-orange-dark);
 }
 

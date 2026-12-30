@@ -8,11 +8,14 @@ import Footer from '../Footer';
 import Header from '../Header';
 import WhatsAppFloat from '../WhatsAppFloat';
 import CaracteristicasFicha from './CaracteristicasFicha';
+import DescripcionFicha from './DescripcionFicha';
 import GaleriaFicha from './GaleriaFicha';
 import NavegacionFicha from './NavegacionFicha';
 import PlanoFicha from './PlanoFicha';
 import { AmenidadesFicha, AsesoriaFicha, UbicacionFicha } from './BloquesFicha';
 import '../../styles/FichaProyecto.css';
+
+const defaultAnchorAliases = { inicio: 'resumen', expertos: 'asesoria', contactanos: 'asesoria' };
 
 const sectionComponents = {
   plan: PlanoFicha,
@@ -27,7 +30,7 @@ export default function FichaProyecto({ project }) {
   const { t, idioma } = useIdioma();
   const ui = t.fichaProyecto;
   const copy = project.copy[idioma] || project.copy.es;
-  const { sections, name, cover, logo } = project;
+  const { sections, name, cover, logo, primaryAction } = project;
   const { key, hash } = useLocation();
   const [activeSection, setActiveSection] = useState('resumen');
   const [topic, setTopic] = useState(null);
@@ -35,6 +38,9 @@ export default function FichaProyecto({ project }) {
   const advisory = sections.find(({ type }) => type === 'advisory');
   const activeType = sections.find(({ id }) => id === activeSection)?.type;
   const consult = advisory ? { href: '#' + advisory.id, onClick: () => setTopic(null) } : null;
+  const heroAction = primaryAction
+    ? { href: primaryAction, label: copy.primaryAction }
+    : consult && { ...consult, label: ui.consult };
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -44,7 +50,8 @@ export default function FichaProyecto({ project }) {
 
   useLayoutEffect(() => {
     const id = hash.slice(1);
-    const anchor = document.getElementById(project.anchorAliases?.[id] || id);
+    const targetId = project.anchorAliases?.[id] || defaultAnchorAliases[id] || id;
+    const anchor = document.getElementById(targetId);
     const top = anchor ? anchor.getBoundingClientRect().top + window.scrollY - getNavigationMarker() : 0;
     window.scrollTo({ top, behavior: 'instant' });
   }, [key, hash, project.anchorAliases]);
@@ -89,9 +96,9 @@ export default function FichaProyecto({ project }) {
               {copy.status && <p className="ficha-kicker ficha-hero__status">{copy.status}</p>}
               <h1 id="ficha-title">{name}<span aria-hidden="true">.</span></h1>
               {copy.category && <p className="ficha-hero__category">{copy.category}</p>}
-              {consult && (
-                <Link className="ficha-button" to={consult.href} onClick={consult.onClick}>
-                  {ui.consult} <FiArrowRight aria-hidden="true" />
+              {heroAction && (
+                <Link className="ficha-button" to={heroAction.href} onClick={heroAction.onClick}>
+                  {heroAction.label} <FiArrowRight aria-hidden="true" />
                 </Link>
               )}
               {copy.locationLabel && (
@@ -130,8 +137,11 @@ export default function FichaProyecto({ project }) {
 
         {sections.map((section) => {
           const { id, type } = section;
-          const Block = section.component || sectionComponents[type];
           const content = copy[type];
+          if (type === 'description' && !section.component) {
+            return <DescripcionFicha key={id} id={id} content={content} ui={ui} />;
+          }
+          const Block = section.component || sectionComponents[type];
           const imageCount = type === 'gallery' ? section.images?.length || 0 : 0;
           return (
             <section className="ficha-section" id={id} key={id} aria-labelledby={id + '-title'}>

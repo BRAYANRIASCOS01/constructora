@@ -10,7 +10,6 @@ import InfoPalmerasItalia from "./pages/InfoPalmerasItalia";
 import InfoCanaDulce from "./pages/InfoCanaDulce";
 import InfoPuertasSol from "./pages/InfoPuertasSol";
 import InfoSanMiguel from "./pages/InfoSanMiguel";
-import InfoValleSereno from "./pages/InfoValleSereno";
 import CasaUsaPrimera from "./pages/CasaUsaPrimera";
 import CasaUsaSegunda from './pages/CasaUsaSegunda';
 import CasasLujo from './pages/CasasLujo';
@@ -29,16 +28,14 @@ import { valleSereno } from './utils/proyectos';
 
 const Contactanos = lazy(() => import('./pages/Contactanos'));
 const InfoRinconLago = lazy(() => import('./pages/InfoRinconLago'));
+const InfoValleSereno = lazy(() => import('./pages/InfoValleSereno'));
 const CalculadoraValleSereno = lazy(() => import('./pages/CalculadoraValleSereno'));
 
 export default function App() {
   const { t } = useIdioma();
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const routePath = pathname.replace(/\/$/, '');
-  const isDirectMapLink = import.meta.env.VITE_VALLE_SERENO_MAP_IN_PROJECT
-    && routePath === '/valle-sereno'
-    && hash === '#mapa-interactivo';
-  const skipAnnouncement = isDirectMapLink || routePath === '/valle-sereno/calculadora' || routePath === '/contactanos';
+  const skipAnnouncement = routePath === '/valle-sereno' || routePath === '/valle-sereno/calculadora' || routePath === '/contactanos';
   const anuncio = t.anuncio_valle_sereno;
   const announcementModal = useAnnouncementModal('valle-sereno', {
     imageUrl: anuncioValleSereno,
@@ -69,7 +66,11 @@ export default function App() {
         <Route path="/cana-dulce" element={<InfoCanaDulce/>} />
         <Route path="/puertas-sol" element={<InfoPuertasSol/>} />
         <Route path="/san-miguel" element={<InfoSanMiguel/>} />
-        <Route path="/valle-sereno" element={<InfoValleSereno />} />
+        <Route path="/valle-sereno" element={(
+          <Suspense fallback={null}>
+            <InfoValleSereno />
+          </Suspense>
+        )} />
         <Route path="/valle-sereno/calculadora" element={(
           <Suspense fallback={null}>
             <CalculadoraValleSereno />

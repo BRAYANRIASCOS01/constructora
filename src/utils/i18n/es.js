@@ -4,6 +4,7 @@ import { fichaProyectoEs } from './fichaProyecto';
 const es = {
   contactanos: contactanosEs,
   fichaProyecto: fichaProyectoEs,
+  volver_arriba: 'Volver al inicio de la página',
   slider_portada: {
     etiqueta: 'Proyectos inmobiliarios',
     titulo: 'Lotes con',
@@ -164,6 +165,8 @@ const es = {
   whatsapp: {
     contactar: '¡Chatea con nosotros!',
     abrir_chat: 'Abrir chat',
+    cerrar_chat: 'Cerrar chat',
+    ahora: 'Ahora',
     titulo: 'Constructora',
     en_linea: 'En línea',
     mensaje_bienvenida: '¡Hola! ¿En qué podemos ayudarte?',
@@ -331,17 +334,6 @@ casa_usa_primera_detalle:{
     descripcion_1:'',
     descripcion_2:''
   },
-  valle_sereno_detalle: {
-    titulo: 'Valle Sereno',
-    subtitulo: 'Lotes urbanizados en Jamundí, Colombia',
-    subtitulo_2: 'Proyecto en marcha',
-    descripcion: [
-      '¡Esta es la mejor oportunidad para adquirir su lote y construir su casa a su gusto en Jamundí!',
-      'Urbanización Valle Sereno, ubicada a tan solo 5 minutos del hospital piloto de Jamundí sobre la vía Paso de la Bolsa, zona de expansión y excelente valorización.',
-      'Lotes urbanizados en barrio abierto. Contará con amplias zonas verdes, parques y zona comercial. Se entrega con vías asfaltadas, andenes, zonas blandas, acueducto, alcantarillado, energía eléctrica y alumbrado público.',
-    ],
-    descripcion_2: 'Facilidad de pago hasta 8 años directa con nuestra constructora, sin bancos.',
-  },
   san_miguel_detalle: {
     espacios_titulo: 'Urbanización abierta',
     espacios_desc: 'Lotes desde 150 mts² en entorno campestre',
@@ -474,14 +466,6 @@ casa_usa_primera_detalle:{
     ubicacion: 'Ubicación',
     ubicacion_desc: 'Jamundi, Colombia.',
    
-  },
-  valle_sereno: {
-    area: 'Área',
-    area_desc: 'Lotes de 60 m²',
-    precio: 'Precio',
-    precio_desc: 'Facilidad de pago hasta 8 años. Consulte precios.',
-    ubicacion: 'Ubicación',
-    ubicacion_desc: 'Vía Paso de la Bolsa, Jamundí – Colombia.',
   },
 },
 
@@ -674,9 +658,6 @@ imagenes_add:{
     cana_brava: {
       video_principal: { id: 'hbDuQFcnO6c', titulo: 'Conozca Caña Brava', visible: true }
     },
-    valle_sereno: {
-      video_principal: { id: 'dhqb2DeQVms', titulo: 'Conozca Valle Sereno' },
-    },
     palmeras_italia: {
       video_principal: { id: 'PUBhzK41_3A', titulo: 'Conozca Palmeras de la Italia', visible: true }
     },
@@ -848,11 +829,6 @@ imagenes_add:{
       slide1_title: 'Urbanización Campestre',
       slide2_title: 'Urbanización Campestre',
       slide3_title: 'Urbanización Campestre',
-      boton: 'Contáctanos'
-    },
-    valle_sereno: {
-      slide1_title: 'Esta es la mejor oportunidad para adquirir su lote',
-      slide1_subtitle: '¡Construya su casa a su gusto en Jamundí!',
       boton: 'Contáctanos'
     },
     san_miguel: {
