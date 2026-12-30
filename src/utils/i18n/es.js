@@ -334,22 +334,6 @@ casa_usa_primera_detalle:{
     descripcion_1:'',
     descripcion_2:''
   },
-  san_miguel_detalle: {
-    espacios_titulo: 'Urbanización abierta',
-    espacios_desc: 'Lotes desde 150 mts² en entorno campestre',
-    titulo: 'San Miguel',
-    subtitulo: 'Urbanización en Rozo - Palmira',
-    subtitulo_2: 'UBICACIÓN ESTRATÉGICA',
-    descripcion: 'San Miguel es una urbanización ubicada en Rozo - Palmira, vereda La Acequia, un excelente espacio con lotes desde 150 mts² (10 mts de frente x 15 mts de fondo), una excelente alternativa para construir casa a su gusto en medio de un entorno campestre, cerca del acua parque Tardes Caleñas. Sin pago de administración ni cuotas de manejo.',
-    descripcion_1: 'Ubicación estratégica sobre la via Rozo - Cerrito a 5 minutos del parque principal y a pocos kilómetros del aeropuerto internacional Alfonso Bonilla Aragón. La zona esta rodeada de importantes vías que permiten una rápida conexión con Cali, Palmira, Yumbo y Cerrito.',
-    descripcion_2: 'San Miguel contará con un frente comercial sobre la vía principal con locales para negocio y estación de servicios. Consulte disponibilidad de lotes comerciales.',
-    espacios: [
-      'ubicacion',
-      'lotes',
-      'comercial',
-      'servicios'
-    ]
-  },
   cana_brava_detalle: {
     espacios_titulo: 'Urbanización campestre',
     espacios_desc: 'Exclusiva urbanización campestre con lotes de 250 mts²',
@@ -433,14 +417,6 @@ casa_usa_primera_detalle:{
     precio_desc: 'Facilidad de pago a 12 meses. Consulte precios.',
     ubicacion: 'Ubicación',
     ubicacion_desc: 'Km 2 vía Jamundí - Potrerito, Sur de Cali – Colombia.',
-  },
-  san_miguel: {
-    area: 'Área',
-    area_desc: 'Lotes desde 150 mts² (10x15 mts)',
-    precio: 'Precio',
-    precio_desc: 'Consulte disponibilidad y precios.',
-    ubicacion: 'Ubicación',
-    ubicacion_desc: 'Rozo - Palmira, vereda La Acequia.',
   },
   cana_brava: {
     area: 'Área',
@@ -570,24 +546,6 @@ info_ZigZag_quintas_marbella:{
     descripcion: "Haz parte de esta exclusiva urbanización accediendo a los últimos lotes de uso mixto (102 m²), ideales para vivienda y comercio. Disfruta de un diseño con doble frente sobre la vía principal, zonas de parqueo y excelente visibilidad."
   }
  
-  },
-  info_ZigZag_san_miguel: {
-    san_miguel1: {
-      titulo: "Ubicación Estratégica",
-      descripcion: "San Miguel está ubicado en Rozo - Palmira, vereda La Acequia, a solo 5 minutos del parque principal y a pocos kilómetros del aeropuerto internacional Alfonso Bonilla Aragón."
-    },
-    san_miguel2: {
-      titulo: "Lotes desde 150 mts²",
-      descripcion: "Lotes desde 150 mts² (10 mts de frente x 15 mts de fondo), una excelente alternativa para construir casa a su gusto en medio de un entorno campestre."
-    },
-    san_miguel3: {
-      titulo: "Frente Comercial",
-      descripcion: "San Miguel contará con un frente comercial sobre la vía principal con locales para negocio y estación de servicios. Consulte disponibilidad de lotes comerciales."
-    },
-    san_miguel4: {
-      titulo: "Conexión Rápida",
-      descripcion: "La zona está rodeada de importantes vías que permiten una rápida conexión con Cali, Palmira, Yumbo y Cerrito."
-    }
   },
   info_ZigZag_cana_brava: {
     cana_brava1: {
@@ -829,12 +787,6 @@ imagenes_add:{
       slide1_title: 'Urbanización Campestre',
       slide2_title: 'Urbanización Campestre',
       slide3_title: 'Urbanización Campestre',
-      boton: 'Contáctanos'
-    },
-    san_miguel: {
-      slide1_title: 'Urbanización San Miguel',
-      slide2_title: 'Urbanización San Miguel',
-      slide3_title: 'Urbanización San Miguel',
       boton: 'Contáctanos'
     },
     palmeras_italia: {

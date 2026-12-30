@@ -9,7 +9,6 @@ import InfoCanaBrava from "./pages/InfoCanaBrava";
 import InfoPalmerasItalia from "./pages/InfoPalmerasItalia";
 import InfoCanaDulce from "./pages/InfoCanaDulce";
 import InfoPuertasSol from "./pages/InfoPuertasSol";
-import InfoSanMiguel from "./pages/InfoSanMiguel";
 import CasaUsaPrimera from "./pages/CasaUsaPrimera";
 import CasaUsaSegunda from './pages/CasaUsaSegunda';
 import CasasLujo from './pages/CasasLujo';
@@ -28,6 +27,7 @@ import { valleSereno } from './utils/proyectos';
 
 const Contactanos = lazy(() => import('./pages/Contactanos'));
 const InfoRinconLago = lazy(() => import('./pages/InfoRinconLago'));
+const InfoSanMiguel = lazy(() => import('./pages/InfoSanMiguel'));
 const InfoValleSereno = lazy(() => import('./pages/InfoValleSereno'));
 const CalculadoraValleSereno = lazy(() => import('./pages/CalculadoraValleSereno'));
 
@@ -65,7 +65,11 @@ export default function App() {
         <Route path="/palmeras-italia" element={<InfoPalmerasItalia/>} />
         <Route path="/cana-dulce" element={<InfoCanaDulce/>} />
         <Route path="/puertas-sol" element={<InfoPuertasSol/>} />
-        <Route path="/san-miguel" element={<InfoSanMiguel/>} />
+        <Route path="/san-miguel" element={(
+          <Suspense fallback={null}>
+            <InfoSanMiguel />
+          </Suspense>
+        )} />
         <Route path="/valle-sereno" element={(
           <Suspense fallback={null}>
             <InfoValleSereno />

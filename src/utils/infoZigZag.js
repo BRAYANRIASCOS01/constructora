@@ -18,10 +18,6 @@ import puertas_sol2 from '../assets/puertas_sol/img2.webp';
 import puertas_sol3 from '../assets/puertas_sol/img3.webp';
 import puertas_sol4 from '../assets/puertas_sol/img4.webp';
 import puertas_sol5 from '../assets/puertas_sol/img5.webp';
-import sanMiguel1 from '../assets/SAN MIGUEL/san_miguel2.webp';
-import sanMiguel2 from '../assets/SAN MIGUEL/san_miguel1.webp';
-import sanMiguel3 from '../assets/SAN MIGUEL/san_miguel3.webp';
-import sanMiguel4 from '../assets/SAN MIGUEL/san_miguel5.webp';
 import canaBrava1 from '../assets/cana_brava/DJI_0117.webp';
 import canaBrava2 from '../assets/cana_brava/DJI_0137.webp';
 import canaBrava3 from '../assets/cana_brava/DJI_0244.webp';
@@ -61,13 +57,6 @@ const datosPuertasSol = [
   { imagen: puertas_sol5, clave: 'puertas_sol5' },
 ];
 
-const datosSanMiguel = [
-  { imagen: sanMiguel1, clave: 'san_miguel1' },
-  { imagen: sanMiguel2, clave: 'san_miguel2' },
-  { imagen: sanMiguel3, clave: 'san_miguel3' },
-  { imagen: sanMiguel4, clave: 'san_miguel4' },
-];
-
 const datosCanaBrava = [
   { imagen: canaBrava1, clave: 'cana_brava1' },
   { imagen: canaBrava2, clave: 'cana_brava2' },
@@ -88,6 +77,5 @@ export default {
   datosCoralMall,
   datosCanaDulce,
   datosPuertasSol,
-  datosSanMiguel,
   datosCanaBrava
 };

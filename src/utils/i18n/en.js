@@ -354,22 +354,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     descripcion_2: 'Direct payment plans with our construction company for up to 5 years.'
 
   },
-  san_miguel_detalle: {
-    espacios_titulo: 'Open urbanization',
-    espacios_desc: 'Lots from 150 m² in countryside environment',
-    titulo: 'San Miguel',
-    subtitulo: 'Urbanization in Rozo - Palmira',
-    subtitulo_2: 'STRATEGIC LOCATION',
-    descripcion: 'San Miguel is an urbanization located in Rozo - Palmira, La Acequia area, an excellent space with lots from 150 m² (10 m front x 15 m depth), an excellent alternative to build your house to your liking in a countryside environment, near the Tardes Caleñas water park. No administration fees or management fees.',
-    descripcion_1: 'Strategic location on the Rozo - Cerrito road, 5 minutes from the main park and a few kilometers from the Alfonso Bonilla Aragón International Airport. The area is surrounded by important roads that allow quick connection with Cali, Palmira, Yumbo and Cerrito.',
-    descripcion_2: 'San Miguel will have a commercial front on the main road with business premises and service station. Inquire about commercial lot availability.',
-    espacios: [
-      'location',
-      'lots',
-      'commercial',
-      'services'
-    ]
-  },
   cana_brava_detalle: {
     espacios_titulo: 'Countryside urbanization',
     espacios_desc: 'Exclusive countryside urbanization with 250 m² lots',
@@ -438,14 +422,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       ubicacion_desc: 'San José area, San Pedro – Colombia.'
 
     },
-    san_miguel: {
-      area: 'Area',
-      area_desc: 'Lots from 150 m² (10x15 mts)',
-      precio: 'Price',
-      precio_desc: 'Inquire about availability and prices.',
-      ubicacion: 'Location',
-      ubicacion_desc: 'Rozo - Palmira, La Acequia area.',
-    },
     cana_brava: {
       area: 'Area',
       area_desc: 'Lots of 250 m²',
@@ -461,14 +437,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       precio_desc: '100% sold',
       ubicacion: 'Location',
       ubicacion_desc: 'Paso de la Bolsa road, Jamundí – Colombia.',
-    },
-    san_miguel: {
-      area: 'Area',
-      area_desc: 'Lots from 150 m² (10x15 mts)',
-      precio: 'Price',
-      precio_desc: 'Inquire about availability and prices.',
-      ubicacion: 'Location',
-      ubicacion_desc: 'Rozo - Palmira, La Acequia area.',
     },
     cana_brava: {
       area: 'Area',
@@ -797,12 +765,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       slide3_title: 'Countryside Urbanization',
       boton: 'Contact Us'
     },
-    san_miguel: {
-      slide1_title: 'San Miguel Urbanization',
-      slide2_title: 'San Miguel Urbanization',
-      slide3_title: 'San Miguel Urbanization',
-      boton: 'Contact Us'
-    },
     palmeras_italia: {
       slide1_title: 'Palmeras de la Italia',
       slide2_title: 'Palmeras de la Italia',
@@ -880,26 +842,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
 
 
   },
-  info_ZigZag_san_miguel: {
-    titulo: "San Miguel Features",
-    subtitulo: "Discover what makes this urbanization special",
-    san_miguel1: {
-      titulo: "Strategic Location",
-      descripcion: "San Miguel is located in Rozo - Palmira, La Acequia area, just 5 minutes from the main park and a few kilometers from the Alfonso Bonilla Aragón International Airport."
-    },
-    san_miguel2: {
-      titulo: "Lots from 150 m²",
-      descripcion: "Lots from 150 m² (10 m front x 15 m depth), an excellent alternative to build your house to your liking in a countryside environment."
-    },
-    san_miguel3: {
-      titulo: "Commercial Front",
-      descripcion: "San Miguel will have a commercial front on the main road with business premises and service station. Inquire about commercial lot availability."
-    },
-    san_miguel4: {
-      titulo: "Quick Connection",
-      descripcion: "The area is surrounded by important roads that allow quick connection with Cali, Palmira, Yumbo and Cerrito."
-    }
-  },
   info_ZigZag_cana_brava: {
     titulo: "Caña Brava Features",
     subtitulo: "Discover what makes this urbanization special",
@@ -918,26 +860,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     cana_brava4: {
       titulo: "Check Availability",
       descripcion: "Project completely sold, demonstrating our clients' trust and preference for the quality and exclusivity of Caña Brava."
-    }
-  },
-  info_ZigZag_san_miguel: {
-    titulo: "San Miguel Features",
-    subtitulo: "Discover what makes this urbanization special",
-    san_miguel1: {
-      titulo: "Strategic Location",
-      descripcion: "San Miguel is located in Rozo - Palmira, La Acequia area, just 5 minutes from the main park and a few kilometers from the Alfonso Bonilla Aragón International Airport."
-    },
-    san_miguel2: {
-      titulo: "Lots from 150 m²",
-      descripcion: "Lots from 150 m² (10 m front x 15 m depth), an excellent alternative to build your house to your liking in a countryside environment."
-    },
-    san_miguel3: {
-      titulo: "Commercial Front",
-      descripcion: "San Miguel will have a commercial front on the main road with business premises and service station. Inquire about commercial lot availability."
-    },
-    san_miguel4: {
-      titulo: "Quick Connection",
-      descripcion: "The area is surrounded by important roads that allow quick connection with Cali, Palmira, Yumbo and Cerrito."
     }
   },
   info_ZigZag_cana_brava: {
