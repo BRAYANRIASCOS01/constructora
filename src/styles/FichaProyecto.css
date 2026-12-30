@@ -429,7 +429,6 @@ body:has(.ficha-page),
 .ficha-plan,
 .ficha-features,
 .ficha-amenities,
-.ficha-progress,
 .ficha-location,
 .ficha-advisory {
   display: grid;
@@ -446,7 +445,6 @@ body:has(.ficha-page),
 .ficha-plan__summary,
 .ficha-amenities__metrics,
 .ficha-amenities__group,
-.ficha-progress,
 .ficha-location__map,
 .ficha-location__info,
 .ficha-advisory {
@@ -795,33 +793,6 @@ body:has(.ficha-page),
   color: var(--cyl-orange);
 }
 
-.ficha-progress {
-  grid-template-columns: minmax(0, .42fr) minmax(0, 1fr);
-  align-items: center;
-  margin-top: clamp(30px, 4vw, 48px);
-  padding: clamp(14px, 2vw, 26px);
-}
-
-.ficha-progress p {
-  margin-block: 7px 13px;
-  color: var(--cyl-stone);
-  font-size: 14px;
-}
-
-.ficha-progress a {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  color: var(--cyl-orange-dark);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.ficha-progress a:hover {
-  text-decoration: underline;
-}
-
-.ficha-progress__video,
 .ficha-location__map {
   position: relative;
   min-width: 0;
@@ -830,11 +801,6 @@ body:has(.ficha-page),
   background: #e7e2d8;
 }
 
-.ficha-progress__video {
-  aspect-ratio: 16 / 9;
-}
-
-.ficha-progress iframe,
 .ficha-location iframe {
   position: absolute;
   inset: 0;
@@ -1126,7 +1092,6 @@ html:has(.ficha-viewer[open]) {
   .ficha-hero,
   .ficha-plan,
   .ficha-amenities,
-  .ficha-progress,
   .ficha-location,
   .ficha-advisory {
     grid-template-columns: minmax(0, 1fr);

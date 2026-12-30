@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiChevronLeft, FiChevronRight, FiMaximize2 } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiChevronLeft, FiChevronRight, FiMaximize2 } from 'react-icons/fi';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { getNavigationMarker } from '../../utils/navigation';
+import AvanceObraFicha from './AvanceObraFicha';
 import VisorFicha from './VisorFicha';
 import '../../styles/GaleriaFicha.css';
 
@@ -325,24 +326,7 @@ export default function GaleriaFicha({ data, content, ui, name }) {
         </div>
       )}
       {data.videoId && (
-        <div className="ficha-progress">
-          <div>
-            <h3>{ui.progress}</h3>
-            <p>{content.progressDate}</p>
-            <a href={'https://www.youtube.com/watch?v=' + data.videoId} target="_blank" rel="noopener noreferrer">
-              {ui.youtube} <FiArrowUpRight aria-hidden="true" />
-            </a>
-          </div>
-          <div className="ficha-progress__video">
-            <iframe
-              src={'https://www.youtube.com/embed/' + data.videoId}
-              title={content.videoTitle}
-              loading="lazy"
-              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </div>
+        <AvanceObraFicha videoId={data.videoId} poster={data.videoPoster} content={content} ui={ui} name={name} />
       )}
       {expanded && count > 0 && (
         <VisorFicha
