@@ -1,7 +1,8 @@
 import { useId } from 'react';
+import { FiDownload } from 'react-icons/fi';
 import '../../styles/DescripcionFicha.css';
 
-export default function DescripcionFicha({ id = 'descripcion', content, ui }) {
+export default function DescripcionFicha({ id = 'descripcion', data, content, ui }) {
   const titleId = useId();
   const paragraphs = Array.isArray(content.paragraphs)
     ? content.paragraphs
@@ -20,6 +21,17 @@ export default function DescripcionFicha({ id = 'descripcion', content, ui }) {
         ))}
         {content.closing && (
           <p className="cl-description__closing">{content.closing}</p>
+        )}
+        {data?.pdf && (
+          <a
+            className="ficha-expand cl-description__pdf"
+            href={data.pdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            download={data.pdfName || true}
+          >
+            <FiDownload aria-hidden="true" /> {content.pdfLabel || ui.downloadPdf}
+          </a>
         )}
       </div>
     </section>

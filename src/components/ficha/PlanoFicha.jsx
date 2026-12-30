@@ -10,6 +10,7 @@ export default function PlanoFicha({ data, content, ui, consult, children }) {
   const [scale, setScale] = useState(1);
   const [expanded, setExpanded] = useState(false);
   const { image } = data;
+  const area = content.area || data.area;
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
@@ -83,12 +84,14 @@ export default function PlanoFicha({ data, content, ui, consult, children }) {
         <aside className="ficha-plan__summary">
           <span className="ficha-kicker">{content.panelLabel}</span>
           <h3>{content.panelTitle}</h3>
-          <dl>
-            <div className="ficha-plan__area">
-              <dt>{content.areaLabel}</dt>
-              <dd>{data.area}</dd>
-            </div>
-          </dl>
+          {area && (
+            <dl>
+              <div className="ficha-plan__area">
+                <dt>{content.areaLabel}</dt>
+                <dd>{area}</dd>
+              </div>
+            </dl>
+          )}
           <p>{content.panelDescription}</p>
           {children}
           {consult && (

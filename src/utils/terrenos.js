@@ -1,35 +1,86 @@
-// src/data/lands.js
+export const landCities = ['Cape Coral', 'Lehigh Acres'];
+
+/* Coordenadas verificadas por redirección de Google Maps desde los enlaces cortos originales.
+   Los puntos representan ubicaciones de referencia, no límites catastrales. */
 export const lands = [
   {
-    title: "2027 NE 18TH St, Cape Coral",
-    mapUrl: "https://maps.app.goo.gl/r8sTBabwPNpRgwEw6"
+    address: '2027 NE 18th St',
+    title: '2027 NE 18TH St, Cape Coral',
+    city: 'Cape Coral',
+    zip: '33909',
+    lat: 26.686657,
+    lng: -81.932331,
+    url: 'https://maps.app.goo.gl/r8sTBabwPNpRgwEw6',
+    mapUrl: 'https://maps.app.goo.gl/r8sTBabwPNpRgwEw6',
   },
   {
-    title: "2032 NE 18TH St, Cape Coral",
-    mapUrl: "https://maps.app.goo.gl/gCJoJtCd6Sg2BTaL8"
+    address: '2032 NE 18th St',
+    title: '2032 NE 18TH St, Cape Coral',
+    city: 'Cape Coral',
+    zip: '33909',
+    lat: 26.686177,
+    lng: -81.932068,
+    url: 'https://maps.app.goo.gl/gCJoJtCd6Sg2BTaL8',
+    mapUrl: 'https://maps.app.goo.gl/gCJoJtCd6Sg2BTaL8',
   },
   {
-    title: "2522 NE 19TH St, Cape Coral",
-    mapUrl: "https://maps.app.goo.gl/yDQrpNJLUgdfNfwr5"
+    address: '2522 NE 19th St',
+    title: '2522 NE 19TH St, Cape Coral',
+    city: 'Cape Coral',
+    zip: '33909',
+    lat: 26.6877361,
+    lng: -81.9428077,
+    url: 'https://maps.app.goo.gl/yDQrpNJLUgdfNfwr5',
+    mapUrl: 'https://maps.app.goo.gl/yDQrpNJLUgdfNfwr5',
   },
   {
-    title: "904 Grant Blvd, Lehigh Acres",
-    mapUrl: "https://maps.app.goo.gl/weXcYLEEFei4rb1k9"
+    address: '904 Grant Blvd',
+    title: '904 Grant Blvd, Lehigh Acres',
+    city: 'Lehigh Acres',
+    zip: '33974',
+    lat: 26.57486,
+    lng: -81.595107,
+    url: 'https://maps.app.goo.gl/weXcYLEEFei4rb1k9',
+    mapUrl: 'https://maps.app.goo.gl/weXcYLEEFei4rb1k9',
   },
   {
-    title: "2611 51st St, Lehigh Acres",
-    mapUrl: "https://maps.app.goo.gl/53FcujbVWnD5xbmXA"
+    address: '2611 51st St W',
+    title: '2611 51st St, Lehigh Acres',
+    city: 'Lehigh Acres',
+    zip: '33971',
+    lat: 26.6623622,
+    lng: -81.6671552,
+    url: 'https://maps.app.goo.gl/53FcujbVWnD5xbmXA',
+    mapUrl: 'https://maps.app.goo.gl/53FcujbVWnD5xbmXA',
   },
   {
-    title: "2708 66th St, Lehigh Acres",
-    mapUrl: "https://maps.app.goo.gl/bUt4bT5ADdAVetQ86"
+    address: '2708 66th St W',
+    title: '2708 66th St, Lehigh Acres',
+    city: 'Lehigh Acres',
+    zip: '33971',
+    lat: 26.677687,
+    lng: -81.670011,
+    url: 'https://maps.app.goo.gl/bUt4bT5ADdAVetQ86',
+    mapUrl: 'https://maps.app.goo.gl/bUt4bT5ADdAVetQ86',
   },
   {
-    title: "3119 65th St W, Lehigh Acres",
-    mapUrl: "https://maps.app.goo.gl/TncBJXEWbPiQw4Tp8"
+    address: '3119 65th St W',
+    title: '3119 65th St W, Lehigh Acres',
+    city: 'Lehigh Acres',
+    zip: '33971',
+    lat: 26.676381,
+    lng: -81.681972,
+    url: 'https://maps.app.goo.gl/TncBJXEWbPiQw4Tp8',
+    mapUrl: 'https://maps.app.goo.gl/TncBJXEWbPiQw4Tp8',
   },
   {
-    title: "2603 59th St W, Lehigh Acres",
-    mapUrl: "https://maps.app.goo.gl/8stETm3zsaKzQ1gh8"
-  }
-];
+    address: '2603 59th St W',
+    title: '2603 59th St W, Lehigh Acres',
+    city: 'Lehigh Acres',
+    zip: '33971',
+    lat: 26.669473,
+    lng: -81.667615,
+    url: 'https://maps.app.goo.gl/8stETm3zsaKzQ1gh8',
+    mapUrl: 'https://maps.app.goo.gl/8stETm3zsaKzQ1gh8',
+  },
+].map((land, i) => ({ ...land, i }));

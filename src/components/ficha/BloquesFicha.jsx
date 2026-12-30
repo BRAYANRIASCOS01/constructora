@@ -1,7 +1,8 @@
 import { FiArrowUpRight, FiCheckCircle } from 'react-icons/fi';
 import {
-  LuBaby, LuDumbbell, LuFlame, LuFootprints, LuGoal, LuPawPrint,
-  LuStore, LuSun, LuTreeDeciduous, LuUsersRound, LuVolleyball, LuWaves,
+  LuBaby, LuBuilding2, LuCar, LuDumbbell, LuFlame, LuFootprints, LuFuel, LuGoal,
+  LuPawPrint, LuShieldCheck, LuSparkles, LuStore, LuSun, LuTreeDeciduous,
+  LuUsersRound, LuUtensils, LuVolleyball, LuWaves,
 } from 'react-icons/lu';
 
 const icons = {
@@ -17,12 +18,19 @@ const icons = {
   trails: LuFootprints,
   pets: LuPawPrint,
   shops: LuStore,
+  building: LuBuilding2,
+  car: LuCar,
+  fuel: LuFuel,
+  shield: LuShieldCheck,
+  sparkles: LuSparkles,
+  utensils: LuUtensils,
 };
 
 export function AmenidadesFicha({ data, content }) {
+  const hasMetrics = content.metrics?.length > 0;
   return (
-    <div className="ficha-amenities">
-      {content.metrics?.length > 0 && (
+    <div className={hasMetrics ? 'ficha-amenities' : 'ficha-amenities ficha-amenities--no-metrics'}>
+      {hasMetrics && (
         <dl className="ficha-amenities__metrics">
           {content.metrics.map(({ label, value }) => (
             <div key={label}>
@@ -32,7 +40,7 @@ export function AmenidadesFicha({ data, content }) {
           ))}
         </dl>
       )}
-      <div className="ficha-amenities__groups">
+      <div className="ficha-amenities__groups" data-count={data.groups.length}>
         {data.groups.map(({ id, items }) => (
           <article key={id} className="ficha-amenities__group">
             <h3>{content.groups[id].title}</h3>
@@ -98,9 +106,9 @@ export function AsesoriaFicha({ data, content, ui, advisorCopy, topic, onTopicCh
       <div className="ficha-advisory__advisor">
         <img src={data.photo || advisor.imagen} alt="" loading="lazy" decoding="async" />
         <div>
-          <p className="ficha-kicker">{advisorCopy[advisor.roleKey]}</p>
+          {advisorCopy[advisor.roleKey] && <p className="ficha-kicker">{advisorCopy[advisor.roleKey]}</p>}
           <h4>{advisor.nombre}</h4>
-          <p>{advisorCopy[advisor.projectKey]}</p>
+          {advisorCopy[advisor.projectKey] && <p>{advisorCopy[advisor.projectKey]}</p>}
           <a className="ficha-expand" href={'tel:+' + digits}>{advisor.telefono}</a>
         </div>
       </div>

@@ -52,6 +52,7 @@ body:has(.ficha-page),
   font-weight: 600;
   line-height: 1;
   letter-spacing: -.025em;
+  font-variant-numeric: lining-nums;
 }
 
 .ficha-shell img,
@@ -225,6 +226,7 @@ body:has(.ficha-page),
 
 .ficha-summary dd {
   font: 600 clamp(26px, 3.4vw, 47px)/1 var(--cyl-serif);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .ficha-summary dt {
@@ -563,6 +565,7 @@ body:has(.ficha-page),
 
 .ficha-plan__area dd {
   font: 600 clamp(25px, 3vw, 38px)/1.1 var(--cyl-serif);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .ficha-features {
@@ -730,6 +733,10 @@ body:has(.ficha-page),
   grid-template-columns: minmax(0, .26fr) minmax(0, 1fr);
 }
 
+.ficha-amenities--no-metrics {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .ficha-amenities__metrics {
   display: grid;
   align-content: start;
@@ -750,6 +757,7 @@ body:has(.ficha-page),
 .ficha-amenities__metrics dd,
 .ficha-location__travel > span {
   font: 600 clamp(28px, 3.1vw, 44px)/1 var(--cyl-serif);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .ficha-amenities__metrics dt {
@@ -761,6 +769,10 @@ body:has(.ficha-page),
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   min-width: 0;
+}
+
+.ficha-amenities__groups[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .ficha-amenities__group {
@@ -1203,6 +1215,11 @@ html:has(.ficha-viewer[open]) {
 @media (max-width: 540px) {
   .ficha-section__heading .ficha-gallery-count {
     font-size: 11px;
+  }
+
+  .ficha-amenities__groups,
+  .ficha-amenities__groups[data-count='2'] {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

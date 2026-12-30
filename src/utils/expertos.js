@@ -37,6 +37,8 @@ const expertos = [
    {
     clave: 'yulei',
     nombre:'Yuley Vásquez',
+    roleKey: 'ejecutiva_comercial',
+    projectKey: 'casas_lotes_llc',
     especialidadClave: '',
     atencion:'atencion',
     telefono:'+1(239)291-2018',

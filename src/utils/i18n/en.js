@@ -20,6 +20,23 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     reproducir: 'Play slideshow',
   },
 
+  valle_sereno_destacado: {
+    logoAlt: 'Valle Sereno logo',
+    projectMeta: 'Non-gated residential development · Jamundí',
+    title: 'Your lot, your future.',
+    description: 'Explore Stage 1 of Valle Sereno and discover flexible payment plans directly with our construction company.',
+    lotAreaValue: '60 m²',
+    lotAreaLabel: 'Lots from',
+    financingValue: '8 years',
+    financingLabel: 'Maximum direct financing term',
+    exploreLots: 'Explore lots',
+    simulateFinancing: 'Estimate financing',
+    modalTitle: 'Lot plan · Stage 1',
+    modalDescription: 'Explore all 301 Stage 1 lots, check area and dimensions, or open the calculator to estimate your financing.',
+    modalClose: 'Close enlarged plan',
+    modalMapAction: 'Explore interactive map',
+  },
+
   header: {
     propiedades: 'Properties',
     todas_propiedades: 'Explore properties',
@@ -189,39 +206,7 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     cobertura: 'Coverage',
   },
 
-  casas_lujo: {
-    info_principal_title: 'Exclusive Luxury Homes',
-    info_principal_description: 'We design and build luxury homes to the height of your dreams with maximum quality. Each project is unique and reflects the personality and lifestyle of our clients.',
-    feature1_title: 'Custom Design',
-    feature1_desc: 'We create unique designs that reflect your lifestyle and personality, adapted to your specific needs.',
-    feature2_title: 'Premium Materials',
-    feature2_desc: 'We use the best materials and construction techniques to ensure durability and elegance.',
-    feature3_title: 'Strategic Locations',
-    feature3_desc: 'We build in the most exclusive sectors of Jamundí, Pance and Cali.',
-    feature4_title: 'Quality Construction',
-    feature4_desc: 'We guarantee the highest quality in every stage of the construction process.',
-    servicios_title: 'We Design and Build',
-    servicios_subtitle: 'Luxury homes to the height of your dreams with maximum quality',
-    servicio_diseno_titulo: 'Custom Design',
-    servicio_diseno_desc: 'We create unique designs that reflect your lifestyle and personality, adapted to your specific needs.',
-    servicio_construccion_titulo: 'Premium Construction',
-    servicio_construccion_desc: 'We use the best materials and construction techniques to ensure durability and elegance.',
-    servicio_ubicacion_titulo: 'Exclusive Locations',
-    servicio_ubicacion_desc: 'We build in the most exclusive sectors of Jamundí, Pance and Cali, offering the best environment.',
-    galeria_title: 'Our Luxury Gallery',
-    galeria_subtitle: 'Explore our most outstanding projects and find inspiration for your dream home',
-  },
-
   slider: {
-    casas_lujo: {
-      slide1_title: 'Luxury Homes',
-      slide1_subtitle: 'Unique environments in exclusive sectors of Valle del Cauca',
-      slide2_title: 'Luxury Homes',
-      slide2_subtitle: 'Unique environments in exclusive sectors of Valle del Cauca',
-      slide3_title: 'Luxury Homes',
-      slide3_subtitle: 'Unique environments in exclusive sectors of Valle del Cauca',
-      boton: 'Contact Us'
-    },
     cobertura_desc: 'Colombia and United States',
     confianza: 'Trust',
     confianza_desc: 'Total commitment to our clients',
@@ -291,105 +276,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     descripcion_1: 'To meet the growing demand for products and services in the area, this modern mall is being developed with 10 commercial units ranging from 959 SQ FT to 1277 SQ FT, with ample parking space on 300 Chiquita Boulevard.',
     descripcion_2: 'Guaranteed investment and appreciation.',
   },
-  cana_dulce_detalle: {
-    espacios_titulo: 'Countryside urbanization',
-    espacios_desc: 'Exclusive countryside urbanization of 46 lots',
-    titulo: 'Caña Dulce',
-    subtitulo: 'Exclusive countryside urbanization of 46 lots',
-    subtitulo_2: 'Located 20 minutes from Tuluá in the San José area of San Pedro municipality',
-    descripcion: 'Caña Dulce is an exclusive countryside residential development located in the peaceful San Jose rural area of the San Pedro municipality. 250 m² plots in a gated community with 24-hour security, social area with adult and children’s pools, jacuzzi, sauna, two-level clubhouse, and a fully equipped event hall.',
-    descripcion_1: 'Last lots of 12x21 mts, to enjoy with family all the tranquility and security that this natural setting offers.',
-    descripcion_2: 'Schedule your appointment and visit us: 3204210000'
-  },
-  puertas_sol_detalle: {
-    espacios_titulo: 'Commercial urbanization',
-    espacios_desc: 'Completely finished urbanization',
-    titulo: 'Puertas del Sol',
-    subtitulo: 'Completely finished urbanization',
-    subtitulo_2: 'Located at kilometer 2 via Jamundí - Potrerito, just 20 minutes south of Cali',
-    descripcion: 'Last available lots of 8x15 mts (120 m²) with payment facility up to 12 months.',
-   descripcion_1: 'PUERTAS DEL SOL is a residential development located in Jamundí, offering 120 m² plots (8 meters wide by 15 meters deep) in a new expansion area just 8 minutes from downtown Jamundí. It features a commercial zone with a service station, supermarket area, retail spaces, and spacious parking bays. No administration or maintenance fees.',
-    descripcion_2: 'Schedule your visit: 3204210000'
-  },
-
- casa_usa_primera_detalle: {
-  espacios_titulo: '',
-  espacios_desc: '',
-  titulo: 'New Single-Family Home',
-  subtitulo: 'Cape Coral, Florida',
-  subtitulo_2: '',
-  descripcion: 'Welcome to your dream home in a flood-protected area, designed to withstand even the strongest hurricanes. This elegant and luxurious single-family home features 3 spacious bedrooms, 3 bathrooms, and a 2-car garage with plenty of space for all your needs. Granite countertops, appliances, and flooring give the home a modern and stylish look, while the flexible room offers versatility as an office or additional bedroom.',
-  descripcion_1: "Wide impact-resistant doors and windows flood the house with natural light and offer stunning views of the surroundings. But what really sets this home apart is its hurricane-ready design, thanks to its solid structure and flat roof. Not only will you have peace of mind during storm season, but you’ll also save on insurance thanks to the home's durability.'",
-  descripcion_2: 'The seller is even willing to provide blueprints as proof of the home\’\s resilience. If you want to fully customize this house, upgrades are available at a minimal cost, such as installing a pool, a fence, or enclosing the flexible room.'
-},
-   casa_usa_segunda_detalle:{
-    espacios_titulo:'',
-    espacios_desc:'',
-    titulo:'New Single-Family Home',
-    subtitulo:'Cape Coral, Florida',
-    subtitulo_2:'',
-    descripcion:'Luxurious single-family home with 3+1 spacious bedrooms, 3 bathrooms, and a 2-car garage. Granite countertops, high-quality appliances, and flooring give the home an elegant look. Wide impact-resistant doors and windows flood the house with natural light and offer stunning views of the surroundings. Hurricane-ready thanks to its solid structure and flat roof.',
-    descripcion_1:'',
-    descripcion_2:''
-  },
-  quintas_marbella_detalle:{
-   espacios_titulo: '',
-    espacios_desc: '',
-    titulo: 'Quintas de Marbella',
-    subtitulo: 'Residential and commercial lots with strategic location',
-    subtitulo_2: 'Build your way without going into debt',
-    descripcion: 'Quintas de Marbella is a residential development offering lots starting at 90.3 m² (7 meters wide by 12.90 meters deep), the best alternative to build your dream home without relying on bank loans.',
-    descripcion_1: 'Quintas de Marbella is strategically located between the Marbella and Bonanza developments. It will soon feature wide paved roads that will shorten the distance to the Pan-American Highway via Barú.',
-    descripcion_2: 'Direct payment plans with our construction company for up to 5 years.'
-
-  },
-  quintas_marbella_detalle:{
-   espacios_titulo: '',
-    espacios_desc: '',
-    titulo: 'Quintas de Marbella',
-    subtitulo: 'Residential and commercial lots with strategic location',
-    subtitulo_2: 'Build your way without going into debt',
-    descripcion: 'Quintas de Marbella is a residential development offering lots starting at 90.3 m² (7 meters wide by 12.90 meters deep), the best alternative to build your dream home without relying on bank loans.',
-    descripcion_1: 'Quintas de Marbella is strategically located between the Marbella and Bonanza developments. It will soon feature wide paved roads that will shorten the distance to the Pan-American Highway via Barú.',
-    descripcion_2: 'Direct payment plans with our construction company for up to 5 years.'
-
-  },
-  cana_brava_detalle: {
-    espacios_titulo: 'Countryside urbanization',
-    espacios_desc: 'Exclusive countryside urbanization with 250 m² lots',
-    titulo: 'Caña Brava',
-    subtitulo: 'Exclusive countryside urbanization',
-    subtitulo_2: 'GATED COMMUNITY WITH 24-HOUR SECURITY',
-    descripcion: 'Caña Brava is an exclusive countryside urbanization located in the peaceful San Jose area of San Pedro municipality. 250 m² lots in a gated community with 24-hour security, social area with pool for adults and children and equipped events hall.',
-          descripcion_1: 'Check availability and prices. Strategic location in a privileged natural environment, ideal for those seeking tranquility and security in an exclusive countryside setting.',
-    descripcion_2: 'Enjoy the exclusivity and comfort that Caña Brava offers, a unique place to live in harmony with nature.',
-    espacios: [
-      'gatehouse',
-      'security',
-      'pool',
-      'social',
-      'events',
-      'gated'
-    ]
-  },
-  palmeras_italia_detalle: {
-    espacios_titulo: 'Exclusive condominium',
-    espacios_desc: 'Condominium designed for rest and peaceful living',
-    titulo: 'Palmeras de la Italia',
-    subtitulo: 'Exclusive condominium in Jamundí',
-    subtitulo_2: 'FIRST STAGE COMPLETED',
-    descripcion: 'Palmeras de la Italia First Stage, executed in partnership with Lopez Grupo Constructor, is an exclusive condominium designed for rest and peaceful living in the midst of the green landscape of Valle del Cauca.',
-    descripcion_1: 'Located on Paso de la Bolsa road, just 10 minutes from downtown Jamundí. 150 m² lots in a gated community with 24-hour security.',
-    descripcion_2: 'Social area with pool for adults and children, children\'s playground, sports complex and double-level events hall. 100% sold.',
-    espacios: [
-      'gatehouse',
-      'security',
-      'pool',
-      'playground',
-      'sports',
-      'events'
-    ]
-  },
    textGaleria:{
     titulo:'Project Gallery'
   },
@@ -413,55 +299,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       ubicacion_desc: 'Alfaguara, Jamundí – Colombia.'
 
     },
-    cana_dulce: {
-      area: 'Area',
-      area_desc: 'Lots of 12x21 mts (252 m²)',
-      precio: 'Price',
-      precio_desc: 'Last lots available. Inquire about prices.',
-      ubicacion: 'Location',
-      ubicacion_desc: 'San José area, San Pedro – Colombia.'
-
-    },
-    cana_brava: {
-      area: 'Area',
-      area_desc: 'Lots of 250 m²',
-      precio: 'Price',
-      precio_desc: 'Check availability and prices',
-      ubicacion: 'Location',
-      ubicacion_desc: 'San José area, San Pedro – Colombia.',
-    },
-    palmeras_italia: {
-      area: 'Area',
-      area_desc: 'Lots of 150 m²',
-      precio: 'Price',
-      precio_desc: '100% sold',
-      ubicacion: 'Location',
-      ubicacion_desc: 'Paso de la Bolsa road, Jamundí – Colombia.',
-    },
-    cana_brava: {
-      area: 'Area',
-      area_desc: 'Lots of 250 m²',
-      precio: 'Price',
-      precio_desc: 'Check availability and prices',
-      ubicacion: 'Location',
-      ubicacion_desc: 'San José area, San Pedro – Colombia.',
-    },
-    palmeras_italia: {
-      area: 'Area',
-      area_desc: 'Lots of 150 m²',
-      precio: 'Price',
-      precio_desc: '100% sold',
-      ubicacion: 'Location',
-      ubicacion_desc: 'Paso de la Bolsa road, Jamundí – Colombia.',
-    },
-   quintas_marbella: {
-  area: 'Area',
-  area_desc: 'Lots starting at 90.3 m²',
-  precio: 'Price',
-  precio_desc: 'Flexible payment plans up to 5 years. Ask for pricing.',
-  ubicacion: 'Location',
-  ubicacion_desc: 'Jamundí, Colombia.',
-},
 
   },
 
@@ -484,66 +321,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       descripcion: "Suggested interior architecture for a two-story house, with a terrace option, for a total of 230.44 m² built on a 150 m² lot."
     }
   },
-  info_ZigZag_coral: {
-    local_coral1: {
-      titulo: "Commercial units from 959 SQ FT",
-      descripcion: "Commercial units from 959 SQ FT to 1277 SQ FT, with ample parking space."
-    },
-    local_coral2: {
-      titulo: "Strategic location",
-      descripcion: "Located in Cape Coral, 19 kilometers east of Fort Myers, in a diverse community with approximately 200,000 inhabitants."
-    },
-    local_coral3: {
-      titulo: "Guaranteed investment and appreciation",
-      descripcion: "Investment opportunity in a modern and profitable commercial complex."
-    },
-    local_coral4: {
-      titulo: "Modern and functional design",
-      descripcion: "Units designed to meet the growing demand for products and services in the area."
-    },
-    local_coral5: {
-      titulo: "Ample parking bay",
-      descripcion: "Ample parking bay for the convenience of customers and visitors."
-    }
-
-  },
-  info_ZigZag_cana_dulce: {
-    cana_dulce1: {
-      titulo: "Exclusive luxury countryside urbanization",
-      descripcion: "46 premium lots located just 20 minutes from Tuluá in the San José area of San Pedro municipality. Project completely finished and delivered."
-    },
-    cana_dulce2: {
-      titulo: "Last premium lots of 12x21 mts",
-      descripcion: "Enjoy the tranquility and security offered by this exclusive natural setting, perfect for families seeking quality of life."
-    },
-    cana_dulce3: {
-      titulo: "First-class social area",
-      descripcion: "Luxury amenities: pool for adults and children, jacuzzi, sauna, showers, changing rooms, bathrooms, and 300 m² social hall with gourmet kitchen and premium furniture."
-    },
-    cana_dulce4: {
-      titulo: "Premium services included",
-      descripcion: "Administrative office, machine room, restroom, luxury children's park, VIP visitor parking."
-    },
-    cana_dulce5: {
-      titulo: "Professional security and administration",
-      descripcion: "24/7 gatehouse, elegant reception, professional administration and UTB. Schedule your exclusive appointment: 3204210000"
-    }
-  },
-  info_ZigZag_quintas_marbella: {
-  quintas1: {
-    titulo: "Build Without Debt",
-    descripcion: "Quintas de Marbella offers you the freedom to build your way, with lots starting at 90.3 m² and no need for bank loans. Take advantage of our direct payment plans of up to 5 years with the developer and bring your dream home to life."
-  },
-  quintas2: {
-    titulo: "Strategic Location and Development Potential",
-    descripcion: "Located between the Marbella and Bonanza developments, this area is rapidly expanding. It will soon feature new paved roads that will improve access to Panamericana Avenue via Barú, increasing both its value and accessibility."
-  },
-  quintas3: {
-    titulo: "Last Mixed-Use Lots Available",
-    descripcion: "Become part of this exclusive development by acquiring one of the last mixed-use lots (102 m²), ideal for both residential and commercial purposes. Enjoy a double-front design along the main road, parking areas, and great visibility."
-  }
-},
-
   imagenes_add: {
   mapa_rincon: 'Site map'
  
@@ -581,21 +358,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     Avance_en_Zona_comercial: { id: 'LS0EhS0oSbM', titulo: 'Work progress', visible: true },
     rincon_lago_nuevo_sur: { id: 'bN8mihr4QHs', titulo: 'Discover Rincón del Lago', visible: true }
 
-    },
-    puertas_sol: {
-      video_principal: { id: 'dWO2LGUfFdY', titulo: 'Discover Puertas del Sol', visible: true }
-    },
-    cana_dulce: {
-      video_principal: { id: 'A7EXkNPyiF8', titulo: 'Discover Caña Dulce', visible: true }
-    },
-     marbella: {
-    video_principal: { id: 'pNOQshnDNvQ', titulo: 'Quintas de Marbella', visible: true }
-  },
-    cana_brava: {
-      video_principal: { id: 'hbDuQFcnO6c', titulo: 'Discover Caña Brava', visible: true }
-    },
-    palmeras_italia: {
-      video_principal: { id: 'PUBhzK41_3A', titulo: 'Discover Palmeras de la Italia', visible: true }
     },
   },
   entregados: {
@@ -750,44 +512,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       boton: 'Contact Us'
 
     },
-      cana_dulce: {
-    slide1_title: 'Exclusive luxury countryside urbanization',
-    slide1_subtitle: '46 premium lots located just 20 minutes from Tuluá in the San José area',
-    slide2_title: 'Project completely finished and delivered',
-    slide2_subtitle: 'Last premium lots of 12x21 mts for demanding families',
-    slide3_title: 'First-class social area',
-    slide3_subtitle: 'Luxury amenities: pool, jacuzzi, sauna, 300 m² social hall and more',
-    boton: 'Schedule exclusive appointment'
-  },
-    cana_brava: {
-      slide1_title: 'Countryside Urbanization',
-      slide2_title: 'Countryside Urbanization',
-      slide3_title: 'Countryside Urbanization',
-      boton: 'Contact Us'
-    },
-    palmeras_italia: {
-      slide1_title: 'Palmeras de la Italia',
-      slide2_title: 'Palmeras de la Italia',
-      slide3_title: 'Palmeras de la Italia',
-      boton: 'Contact Us'
-    },
-  puertas_sol: {
-    slide1_title: 'Completely finished urbanization',
-    slide1_subtitle: 'Located at kilometer 2 via Jamundí - Potrerito just 20 minutes from southern Cali',
-    slide2_title: 'Last available lots of 8x15 mts',
-    slide2_subtitle: '120 m² with payment facilities for 12 months. Excellent access roads and all public services',
-    slide3_title: 'Equipped with gas station and service center',
-    slide3_subtitle: '21 commercial premises, supermarket, food court and 6 green areas',
-    slide4_title: 'Excellent access roads',
-    slide4_subtitle: 'All public services functional. Strategic location for commercial and residential investment',
-    slide5_title: 'Payment facilities for 12 months',
-    slide5_subtitle: 'Last available lots with the best financing conditions in the market',
-    slide6_title: '6 green areas and recreational spaces',
-    slide6_subtitle: 'Enjoy a family-friendly environment with extensive green areas strategically distributed',
-    slide7_title: 'Commercial and residential investment',
-    slide7_subtitle: 'Ideal for investment with high profitability. Schedule your exclusive visit: 3204210000',
-    boton: 'Schedule visit'
-  },
     colombia: {
       slide1_title: 'Bigger lots at better prices',
       slide1_subtitle: 'Flexible payment plans up to 6 years',
@@ -799,88 +523,8 @@ const es = { // Should remain 'es' if you are keeping original variable names or
       slide4_subtitle: 'Developed lots with payment plans of up to 8 years',
       boton: 'Contact us'
 },
-  casa_primera_usa: {
-      slide1_title: 'Comfort and safety in one place ',
-      slide1_subtitle: 'Cape Coral, FL ',
-      slide2_title: 'Comfort and safety in one place ',
-      slide2_subtitle: 'Cape Coral, FL',
-      slide3_title: 'Comfort and safety in one place',
-      slide3_subtitle: 'Cape Coral, FL',
-      boton: 'Contáctanos'
-    
-  },
-   casa_segunda_usa: {
-      slide1_title: 'Comfort and safety in one place ',
-      slide1_subtitle: 'Cape Coral, FL ',
-      slide2_title: 'Comfort and safety in one place ',
-      slide2_subtitle: 'Cape Coral, FL',
-      slide3_title: 'Comfort and safety in one place',
-      slide3_subtitle: 'Cape Coral, FL ',
-      boton: 'Contáctanos'
-    
-  },
-  quintas_marbella: {
-     slide1_title: 'Quintas de Marbella',
-      slide1_subtitle: 'Larger lots at the best price in the area',
-      slide2_title: 'Quintas de Marbella',
-      slide2_subtitle: 'Larger lots at the best price in the area',
-      slide3_title: 'Quintas de Marbella',
-      slide3_subtitle: 'Larger lots at the best price in the area',
-      boton: 'Contact us'
-
-    
-  },
-  terrenos: {
-  slide1_title: 'Land for Future Development',
-  slide1_subtitle: 'Explore investment opportunities in a growing area.',
-  slide2_title: 'Land for Future Development',
-  slide2_subtitle: 'Explore investment opportunities in a growing area.',
-  slide3_title: 'Land for Future Development',
-  slide3_subtitle: 'Explore investment opportunities in a growing area.',
-  boton: 'Contact Us'
-},
 
 
-  },
-  info_ZigZag_cana_brava: {
-    titulo: "Caña Brava Features",
-    subtitulo: "Discover what makes this urbanization special",
-    cana_brava1: {
-      titulo: "Exclusive Countryside Urbanization",
-      descripcion: "Caña Brava is an exclusive countryside urbanization located in the peaceful San Jose area of San Pedro municipality, ideal for those seeking tranquility and exclusivity."
-    },
-    cana_brava2: {
-      titulo: "250 m² Lots",
-      descripcion: "250 m² lots in a gated community with 24-hour security, offering maximum security and privacy."
-    },
-    cana_brava3: {
-      titulo: "Premium Social Area",
-      descripcion: "Social area with pool for adults and children and equipped events hall to enjoy with family and friends."
-    },
-    cana_brava4: {
-      titulo: "Check Availability",
-      descripcion: "Project completely sold, demonstrating our clients' trust and preference for the quality and exclusivity of Caña Brava."
-    }
-  },
-  info_ZigZag_cana_brava: {
-    titulo: "Caña Brava Features",
-    subtitulo: "Discover what makes this urbanization special",
-    cana_brava1: {
-      titulo: "Exclusive Countryside Urbanization",
-      descripcion: "Caña Brava is an exclusive countryside urbanization located in the peaceful San Jose area of San Pedro municipality, ideal for those seeking tranquility and exclusivity."
-    },
-    cana_brava2: {
-      titulo: "250 m² Lots",
-      descripcion: "250 m² lots in a gated community with 24-hour security, offering maximum security and privacy."
-    },
-    cana_brava3: {
-      titulo: "Premium Social Area",
-      descripcion: "Social area with pool for adults and children and equipped events hall to enjoy with family and friends."
-    },
-    cana_brava4: {
-      titulo: "Check Availability",
-      descripcion: "Project completely sold, demonstrating our clients' trust and preference for the quality and exclusivity of Caña Brava."
-    }
   },
 
   dividers: {
@@ -908,6 +552,7 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     san_miguel: 'San Miguel',
     quintas_marbella: 'Quintas de Marbella',
     casas_lotes_sas: 'Casas & Lotes SAS',
+    casas_lotes_llc: 'Casas & Lotes LLC · Florida',
     dirComercialCYL: 'Sales Director - Casas & Lotes SAS',
     ejecComQuintas: 'Sales Executive - Quintas de Marbella',
     ejecComSanMiguel: 'Sales Executive - San Miguel',
@@ -979,12 +624,6 @@ const es = { // Should remain 'es' if you are keeping original variable names or
     boton: 'Contact Us'
   },
   //Pagina de Proyectos USA
-  terrenos: {
-  titulo: 'Land for Future Development',
-  descripcion: 'Land for future development in Cape Coral, FL',
-  ver_maps: 'View on Google Maps'
-},
-
   proyectos_usa: {
   titulo: 'U.S.A Projects',
   titulo_2: 'Investment Opportunities in ',

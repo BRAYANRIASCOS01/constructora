@@ -1,0 +1,151 @@
+export const casasLujoEs = {
+  name: 'Casas de lujo',
+  status: 'Diseño y construcción',
+  category: 'Vivienda a medida · Valle del Cauca',
+  locationLabel: 'Jamundí, Pance y Cali · Valle del Cauca',
+  heroAlt: 'Vista aérea de residencia de lujo contemporánea con piscina en el Valle del Cauca',
+  logoAlt: 'Logotipo de Casas & Lotes',
+  metrics: [
+    { label: 'Arquitectura a medida', value: '100 %' },
+    { label: 'Jamundí, Pance y Cali', value: '3 sectores' },
+    { label: 'Diseño, obra y acabados', value: 'Llave en mano' },
+  ],
+  description: {
+    title: 'Conoce el servicio',
+    paragraphs: [
+      'Diseñamos y construimos casas de lujo a la altura de tus sueños con máxima calidad. Cada proyecto es único y refleja la personalidad y estilo de vida de nuestros clientes, en los sectores más exclusivos de Jamundí, Pance y Cali.',
+      'Acompañamos todo el proceso desde el concepto arquitectónico y los renders 3D fotorrealistas hasta la ejecución con materiales certificados, supervisión técnica continua y acabados de alta gama.',
+    ],
+    closing: 'Ambientes únicos en exclusivos sectores del Valle del Cauca.',
+  },
+  features: {
+    navigation: 'Proceso',
+    title: 'Nuestro proceso constructivo',
+    description: 'Descubre cómo transformamos tu visión en una residencia única, desde el diseño inicial hasta los acabados finales.',
+    note: 'Fotografías reales de referencia de residencias ejecutadas y en entorno campestre del Valle del Cauca.',
+    items: {
+      design: {
+        title: 'Diseño arquitectónico exclusivo',
+        category: 'Etapa 01',
+        description: 'Diseño personalizado 100 % que combina elegancia y funcionalidad, con renders 3D fotorrealistas y planos técnicos detallados desde el concepto inicial hasta el último detalle.',
+        imageAlt: 'Vista aérea de diseño arquitectónico exclusivo con piscina y zonas verdes privadas',
+      },
+      build: {
+        title: 'Construcción premium',
+        category: 'Etapa 02',
+        description: 'Ejecución con materiales certificados y técnicas constructivas de alto nivel, supervisión técnica continua y respaldo de garantía para una vivienda sólida y duradera.',
+        imageAlt: 'Fachada contemporánea y proceso de construcción premium de residencia de lujo',
+      },
+      finishes: {
+        title: 'Acabados de lujo',
+        category: 'Etapa 03',
+        description: 'Selección cuidadosa de materiales, texturas y tonos, sistemas de iluminación inteligente y detalles artesanales pensados para el confort y la sofisticación.',
+        imageAlt: 'Detalle de acabados interiores de lujo en vivienda residencial',
+      },
+    },
+  },
+  gallery: {
+    navigation: 'Galería',
+    title: 'Galería de proyectos',
+    photoAlts: [
+      'Vista aérea de casa de lujo contemporánea con piscina y jardín privado',
+      'Panorama aéreo de conjunto residencial campestre con lagos y zonas verdes',
+      'Vista aérea de parcelación exclusiva rodeada de montaña en el Valle del Cauca',
+      'Fachada principal de residencia de lujo moderna',
+      'Perspectiva arquitectónica de vivienda contemporánea de lujo',
+      'Vista exterior de casa campestre de gran formato',
+      'Detalle arquitectónico vertical de fachada y ventanales',
+      'Ambiente interior con acabados premium de lujo',
+      'Espacio social interior con iluminación natural',
+      'Detalle constructivo y acabados contemporáneos',
+      'Vista vertical de espacios interiores y doble altura',
+    ],
+  },
+  advisory: {
+    title: 'Asesoría comercial',
+    heading: 'Hablemos de tu próxima casa',
+    description: 'Cuéntanos tu idea, ubicación o lote y agenda una asesoría personalizada con nuestra directora comercial para estructurar el diseño y presupuesto.',
+    topics: [
+      { id: 'design', label: 'Diseño personalizado', message: 'Hola, me gustaría recibir asesoría para diseñar y construir una casa de lujo a medida.' },
+      { id: 'lot', label: 'Construir en mi lote', message: 'Hola, ya cuento con un lote y quisiera cotizar la construcción de una casa de lujo.' },
+      { id: 'sectors', label: 'Sectores exclusivos', message: 'Hola, quisiera conocer opciones para construir una casa de lujo en Jamundí, Pance o Cali.' },
+      { id: 'meeting', label: 'Agendar reunión', message: 'Hola, quisiera agendar una reunión con el equipo de Casas & Lotes para revisar mi proyecto.' },
+    ],
+  },
+};
+
+export const casasLujoEn = {
+  name: 'Luxury homes',
+  status: 'Design & build',
+  category: 'Bespoke residences · Valle del Cauca',
+  locationLabel: 'Jamundí, Pance & Cali · Valle del Cauca',
+  heroAlt: 'Aerial view of a contemporary luxury residence with swimming pool in Valle del Cauca',
+  logoAlt: 'Casas & Lotes logo',
+  metrics: [
+    { label: 'Bespoke architecture', value: '100%' },
+    { label: 'Jamundí, Pance & Cali', value: '3 areas' },
+    { label: 'Design, build & finishes', value: 'Turnkey' },
+  ],
+  description: {
+    title: 'About our service',
+    paragraphs: [
+      'We design and build luxury homes crafted to the highest standards. Every residence is uniquely tailored to reflect our clients’ personality and lifestyle in the most exclusive areas of Jamundí, Pance, and Cali.',
+      'We guide the entire process from initial architectural concept and photorealistic 3D renderings through execution with certified materials, continuous technical supervision, and refined high-end finishes.',
+    ],
+    closing: 'Unique spaces across exclusive neighborhoods of Valle del Cauca.',
+  },
+  features: {
+    navigation: 'Process',
+    title: 'Our building process',
+    description: 'Discover how we turn your vision into a one-of-a-kind residence, from concept design through final finishes.',
+    note: 'Reference photographs from executed luxury residences and countryside communities in Valle del Cauca.',
+    items: {
+      design: {
+        title: 'Exclusive architectural design',
+        category: 'Stage 01',
+        description: '100% custom design blending elegance and functionality, complete with photorealistic 3D renders and detailed technical plans from initial concept to final detail.',
+        imageAlt: 'Aerial view of custom architectural residence with pool and private greenery',
+      },
+      build: {
+        title: 'Premium construction',
+        category: 'Stage 02',
+        description: 'Built with certified materials and proven engineering practices, backed by continuous technical supervision and structural warranty for lasting durability.',
+        imageAlt: 'Contemporary facade showcasing premium luxury home construction',
+      },
+      finishes: {
+        title: 'Luxury finishes',
+        category: 'Stage 03',
+        description: 'Carefully curated materials, textures, and palettes, smart lighting systems, and bespoke craftsmanship created for timeless comfort and sophistication.',
+        imageAlt: 'Close-up of refined luxury interior finishes',
+      },
+    },
+  },
+  gallery: {
+    navigation: 'Gallery',
+    title: 'Project gallery',
+    photoAlts: [
+      'Aerial view of a contemporary luxury home with swimming pool and private lawn',
+      'Aerial panorama of a gated countryside community with lakes and green areas',
+      'Aerial view of an exclusive hillside development in Valle del Cauca',
+      'Main facade of a modern luxury residence',
+      'Architectural perspective of a contemporary luxury home',
+      'Exterior view of a large-format countryside residence',
+      'Vertical architectural detail of facade and glazing',
+      'Interior living space featuring premium luxury finishes',
+      'Social interior area with abundant natural light',
+      'Construction detail and contemporary finishes',
+      'Vertical view of interior double-height spaces',
+    ],
+  },
+  advisory: {
+    title: 'Sales assistance',
+    heading: 'Let’s talk about your next home',
+    description: 'Share your vision, preferred sector, or lot details and schedule a personalized consultation with our sales director.',
+    topics: [
+      { id: 'design', label: 'Custom design', message: 'Hello, I’d like guidance on designing and building a custom luxury home.' },
+      { id: 'lot', label: 'Build on my lot', message: 'Hello, I already own a lot and would like a quote to build a luxury home.' },
+      { id: 'sectors', label: 'Exclusive areas', message: 'Hello, I’d like to explore luxury home options in Jamundí, Pance, or Cali.' },
+      { id: 'meeting', label: 'Schedule a meeting', message: 'Hello, I’d like to schedule a meeting with the Casas & Lotes team to discuss my project.' },
+    ],
+  },
+};

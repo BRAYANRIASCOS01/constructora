@@ -5,6 +5,7 @@ const images = import.meta.glob('../assets/slider-portada/*.webp', {
 });
 
 const projects = [
+  ['valle-sereno', 'Valle Sereno', 'jamundi_colombia', '/valle-sereno'],
   ['rincon-del-lago', 'Rincón del Lago', 'jamundi_colombia', '/rincon-del-lago'],
   ['puertas-del-sol', 'Puertas del Sol', 'jamundi_colombia', '/puertas-sol'],
   ['cana-brava', 'Caña Brava', 'san_pedro', '/cana-brava'],

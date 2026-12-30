@@ -31,6 +31,7 @@ export default function FichaProyecto({ project }) {
   const ui = t.fichaProyecto;
   const copy = project.copy[idioma] || project.copy.es;
   const { sections, name, cover, logo, primaryAction } = project;
+  const displayName = copy.name || name;
   const { key, hash } = useLocation();
   const [activeSection, setActiveSection] = useState('resumen');
   const [topic, setTopic] = useState(null);
@@ -44,9 +45,9 @@ export default function FichaProyecto({ project }) {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = name + ' | Casas & Lotes';
+    document.title = displayName + ' | Casas & Lotes';
     return () => { document.title = previousTitle; };
-  }, [name]);
+  }, [displayName]);
 
   useLayoutEffect(() => {
     const id = hash.slice(1);
@@ -94,7 +95,7 @@ export default function FichaProyecto({ project }) {
           <section className="ficha-hero" aria-labelledby="ficha-title">
             <div className="ficha-hero__intro">
               {copy.status && <p className="ficha-kicker ficha-hero__status">{copy.status}</p>}
-              <h1 id="ficha-title">{name}<span aria-hidden="true">.</span></h1>
+              <h1 id="ficha-title">{displayName}<span aria-hidden="true">.</span></h1>
               {copy.category && <p className="ficha-hero__category">{copy.category}</p>}
               {heroAction && (
                 <Link className="ficha-button" to={heroAction.href} onClick={heroAction.onClick}>
@@ -139,24 +140,29 @@ export default function FichaProyecto({ project }) {
           const { id, type } = section;
           const content = copy[type];
           if (type === 'description' && !section.component) {
-            return <DescripcionFicha key={id} id={id} content={content} ui={ui} />;
+            return <DescripcionFicha key={id} id={id} data={section} content={content} ui={ui} />;
           }
           const Block = section.component || sectionComponents[type];
           const imageCount = type === 'gallery' ? section.images?.length || 0 : 0;
+          const sectionLabelProps = section.hideHeading
+            ? { 'aria-label': content.title }
+            : { 'aria-labelledby': id + '-title' };
           return (
-            <section className="ficha-section" id={id} key={id} aria-labelledby={id + '-title'}>
-              <header className="ficha-section__heading">
-                <h2 id={id + '-title'}>{content.title}</h2>
-                {imageCount > 0 && (
-                  <span className="ficha-gallery-count">{imageCount === 1 ? ui.imageCountSingle : ui.imageCount.replace('{count}', imageCount)}</span>
-                )}
-                {content.description && type !== 'advisory' && <p>{content.description}</p>}
-              </header>
+            <section className="ficha-section" id={id} key={id} {...sectionLabelProps}>
+              {!section.hideHeading && (
+                <header className="ficha-section__heading">
+                  <h2 id={id + '-title'}>{content.title}</h2>
+                  {imageCount > 0 && (
+                    <span className="ficha-gallery-count">{imageCount === 1 ? ui.imageCountSingle : ui.imageCount.replace('{count}', imageCount)}</span>
+                  )}
+                  {content.description && type !== 'advisory' && <p>{content.description}</p>}
+                </header>
+              )}
               <Block
                 data={section}
                 content={content}
                 ui={ui}
-                name={name}
+                name={displayName}
                 consult={consult}
                 advisorCopy={t.expertos}
                 topic={topic}

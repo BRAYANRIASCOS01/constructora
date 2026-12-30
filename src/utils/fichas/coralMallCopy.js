@@ -1,0 +1,181 @@
+export const coralMallEs = {
+  status: 'Proyecto en marcha',
+  category: 'Locales comerciales',
+  locationLabel: '300 Chiquita Blvd S, Cape Coral · Florida, EE. UU.',
+  heroAlt: 'Render frontal del complejo comercial Coral Mall en Cape Coral, Florida',
+  logoAlt: 'Logotipo de Coral Mall',
+  metrics: [
+    { label: 'Locales desde', value: '959 sq ft' },
+    { label: 'Locales comerciales', value: '10' },
+    { label: 'Cape Coral, EE. UU.', value: 'Florida' },
+  ],
+  description: {
+    title: 'Conoce el proyecto',
+    paragraphs: [
+      'Este complejo comercial se ubica estratégicamente en Cape Coral, a 19 kilómetros al este de Fort Myers, en una comunidad diversa con una población aproximada de 200.000 habitantes.',
+      'Para atender la creciente demanda de productos y servicios de la zona, se desarrolla este moderno mall con 10 locales comerciales desde 959 hasta 1.277 sq ft y una amplia bahía de estacionamiento sobre 300 Chiquita Boulevard.',
+    ],
+    closing: 'Inversión y valorización aseguradas.',
+    pdfLabel: 'Descargar planos arquitectónicos (PDF)',
+  },
+  features: {
+    title: 'Características del proyecto',
+    description: 'Conoce las especificaciones arquitectónicas, la ubicación y las ventajas comerciales de Coral Mall en Cape Coral.',
+    note: 'Renders y fotografías de referencia publicados por la constructora. Las condiciones específicas de cada local están sujetas a confirmación.',
+    items: {
+      units: {
+        title: 'Locales desde 959 sq ft',
+        category: 'Espacios comerciales',
+        description: '10 locales comerciales con áreas desde 959 sq ft hasta 1.277 sq ft, pensados para negocios de servicios y comercio.',
+        imageAlt: 'Render frontal de los 10 locales comerciales de Coral Mall',
+      },
+      location: {
+        title: 'Ubicación estratégica',
+        category: 'Cape Coral, Florida',
+        description: 'Ubicado en Cape Coral, a 19 kilómetros al este de Fort Myers, en una comunidad diversa con aproximadamente 200.000 habitantes.',
+        imageAlt: 'Vista aérea residencial y de canales de Cape Coral, Florida',
+      },
+      investment: {
+        title: 'Inversión y valorización',
+        category: 'Oportunidad en EE. UU.',
+        description: 'Oportunidad de inversión en un complejo comercial moderno y rentable en una de las zonas de mayor crecimiento de Florida.',
+        imageAlt: 'Perspectiva lateral de la fachada comercial de Coral Mall',
+      },
+      design: {
+        title: 'Diseño moderno y funcional',
+        category: 'Arquitectura contemporánea',
+        description: 'Locales con fachada contemporánea y distribución funcional diseñados para atender la creciente demanda de productos y servicios de la zona.',
+        imageAlt: 'Vista en esquina de la arquitectura moderna de Coral Mall',
+      },
+      parking: {
+        title: 'Amplia bahía de estacionamiento',
+        category: 'Comodidad para visitantes',
+        description: 'Amplia bahía de estacionamiento frontal con espacios accesibles para comodidad de clientes y visitantes.',
+        imageAlt: 'Detalle de los locales centrales y la bahía de estacionamiento de Coral Mall',
+      },
+    },
+  },
+  gallery: {
+    title: 'Galería del proyecto',
+    navigation: 'Galería',
+    photoAlts: [
+      'Render frontal de los 10 locales comerciales de Coral Mall sobre 300 Chiquita Boulevard',
+      'Perspectiva lateral izquierda de la fachada y estacionamiento de Coral Mall',
+      'Perspectiva en esquina derecha de Coral Mall',
+      'Vista lateral de la estructura contemporánea de Coral Mall',
+      'Detalle de los locales centrales y bahía de parqueo accesible en Coral Mall',
+      'Vista aérea residencial y canales de Cape Coral, Florida',
+      'Panorama aéreo del entorno costero y vial de Cape Coral, Florida',
+    ],
+  },
+  location: {
+    title: 'Ubicación y conectividad',
+    mapTitle: 'Mapa de Coral Mall en 300 Chiquita Blvd S, Cape Coral, Florida',
+    place: 'Cape Coral, Florida',
+    region: '300 Chiquita Blvd S · FL 33991, EE. UU.',
+    travelLabel: 'al este de Fort Myers',
+    travelNote: 'En una comunidad diversa de aproximadamente 200.000 habitantes sobre Chiquita Boulevard South.',
+  },
+  advisory: {
+    title: 'Asesoría comercial',
+    heading: 'Hablemos de tu próximo local',
+    description: 'Consulta disponibilidad, áreas, condiciones comerciales y detalles de inversión en Coral Mall directamente con nuestra asesora en Florida.',
+    topics: [
+      { id: 'availability', label: 'Disponibilidad de locales', message: 'Hola, me gustaría recibir información sobre los locales disponibles en Coral Mall (Cape Coral, FL).' },
+      { id: 'investment', label: 'Opciones de inversión', message: 'Hola, me gustaría conocer las condiciones comerciales y de inversión en Coral Mall.' },
+      { id: 'plans', label: 'Planos y áreas', message: 'Hola, quisiera recibir más detalles sobre los planos y áreas de los locales en Coral Mall.' },
+      { id: 'visit', label: 'Agendar una reunión', message: 'Hola, quisiera agendar una llamada o visita para conocer más sobre Coral Mall.' },
+    ],
+  },
+};
+
+export const coralMallEn = {
+  status: 'Project in progress',
+  category: 'Commercial units',
+  locationLabel: '300 Chiquita Blvd S, Cape Coral · Florida, USA',
+  heroAlt: 'Front rendering of the Coral Mall commercial center in Cape Coral, Florida',
+  logoAlt: 'Coral Mall logo',
+  metrics: [
+    { label: 'Units from', value: '959 sq ft' },
+    { label: 'Commercial units', value: '10' },
+    { label: 'Cape Coral, USA', value: 'Florida' },
+  ],
+  description: {
+    title: 'About the project',
+    paragraphs: [
+      'This commercial complex is strategically located in Cape Coral, 19 kilometers east of Fort Myers, within a diverse community of approximately 200,000 residents.',
+      'To meet the growing demand for goods and services in the area, this modern retail center features 10 commercial units ranging from 959 to 1,277 sq ft with ample parking along 300 Chiquita Boulevard.',
+    ],
+    closing: 'Built for strong commercial investment and long-term appreciation.',
+    pdfLabel: 'Download architectural plans (PDF)',
+  },
+  features: {
+    title: 'Project features',
+    description: 'Explore the architectural highlights, location, and commercial advantages of Coral Mall in Cape Coral.',
+    note: 'Reference renderings and aerial photographs published by the developer. Specific terms for each unit are subject to confirmation.',
+    items: {
+      units: {
+        title: 'Units from 959 sq ft',
+        category: 'Commercial spaces',
+        description: '10 commercial units ranging from 959 sq ft to 1,277 sq ft, suited for retail and service businesses.',
+        imageAlt: 'Front rendering of the 10 commercial units at Coral Mall',
+      },
+      location: {
+        title: 'Strategic location',
+        category: 'Cape Coral, Florida',
+        description: 'Located in Cape Coral, 19 kilometers east of Fort Myers, within a diverse community of approximately 200,000 residents.',
+        imageAlt: 'Aerial view of residential neighborhoods and canals in Cape Coral, Florida',
+      },
+      investment: {
+        title: 'Investment and growth',
+        category: 'U.S. opportunity',
+        description: 'Investment opportunity in a modern commercial complex situated in one of Florida’s fast-growing areas.',
+        imageAlt: 'Side perspective of Coral Mall’s commercial facade',
+      },
+      design: {
+        title: 'Modern, functional design',
+        category: 'Contemporary architecture',
+        description: 'Units featuring a contemporary facade and practical layouts tailored to meet rising demand for products and services.',
+        imageAlt: 'Corner view of Coral Mall’s contemporary architecture',
+      },
+      parking: {
+        title: 'Ample parking bay',
+        category: 'Visitor convenience',
+        description: 'Generous front parking bay with accessible spaces for customer and visitor convenience.',
+        imageAlt: 'Close-up of Coral Mall’s center units and accessible front parking bay',
+      },
+    },
+  },
+  gallery: {
+    title: 'Project gallery',
+    navigation: 'Gallery',
+    photoAlts: [
+      'Front rendering of the 10 commercial units at Coral Mall along 300 Chiquita Boulevard',
+      'Left side perspective of Coral Mall’s facade and parking area',
+      'Right corner view of Coral Mall',
+      'Side view of Coral Mall’s contemporary structure',
+      'Close-up of the center units and accessible parking bay at Coral Mall',
+      'Aerial view of residential neighborhoods and canals in Cape Coral, Florida',
+      'Aerial panorama of the coastal and roadway surroundings in Cape Coral, Florida',
+    ],
+  },
+  location: {
+    title: 'Location and access',
+    mapTitle: 'Map of Coral Mall at 300 Chiquita Blvd S, Cape Coral, Florida',
+    place: 'Cape Coral, Florida',
+    region: '300 Chiquita Blvd S · FL 33991, USA',
+    travelLabel: 'east of Fort Myers',
+    travelNote: 'In a diverse community of approximately 200,000 residents along Chiquita Boulevard South.',
+  },
+  advisory: {
+    title: 'Sales assistance',
+    heading: 'Let’s talk about your next unit',
+    description: 'Ask our Florida advisor directly about unit availability, floor areas, commercial terms, and investment details for Coral Mall.',
+    topics: [
+      { id: 'availability', label: 'Unit availability', message: 'Hello, I’d like information about available commercial units at Coral Mall (Cape Coral, FL).' },
+      { id: 'investment', label: 'Investment options', message: 'Hello, I’d like to learn about the commercial and investment terms for Coral Mall.' },
+      { id: 'plans', label: 'Plans and sizes', message: 'Hello, I’d like more details about the floor plans and unit sizes at Coral Mall.' },
+      { id: 'visit', label: 'Schedule a meeting', message: 'Hello, I’d like to schedule a call or visit to learn more about Coral Mall.' },
+    ],
+  },
+};

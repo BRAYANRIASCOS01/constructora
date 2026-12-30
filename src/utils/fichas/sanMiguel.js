@@ -52,7 +52,7 @@ const sanMiguel = {
     {
       id: 'ubicacion',
       type: 'location',
-      mapSrc: 'https://maps.google.com/maps?q=3.633049,-76.387315&z=16&hl=es&output=embed',
+      mapSrc: 'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3600!2d-76.387315!3d3.633049!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zM8KwMzcnNTkuMCJOIDc2wrAyMycxNC4zIlc!5e1!3m2!1ses-419!2sco!4v1754083788503!5m2!1ses-419!2sco',
       externalMap: 'https://www.google.com/maps/search/?api=1&query=3.633049,-76.387315',
       travelTime: '5 min',
     },

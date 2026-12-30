@@ -2,6 +2,7 @@ import React, { useEffect, useCallback } from 'react';
 import { useLocation } from "react-router-dom";
 import Header from '../components/Header';
 import HomeHero from '../components/HomeHero';
+import ValleSerenoDestacado from '../components/ValleSerenoDestacado';
 import SearchFilters from '../components/SearchFilters';
 import AmbitoAccion from '../components/AmbitoAccion';
 import OngoingProjects, { CompletedProjects } from '../components/OngoingProjects';
@@ -70,7 +71,7 @@ export default function Home() {
       
       <HomeHero />
 
-     
+      <ValleSerenoDestacado />
 
       <AmbitoAccion />
 

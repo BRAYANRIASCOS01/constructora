@@ -4,22 +4,12 @@ import { FiArrowRight } from 'react-icons/fi';
 import Home from './pages/Home';
 import ProyectosColombia from './pages/ProyectosColombia';
 import ProyectosUSA from './pages/ProyectosUSA';
-import InfoCoralMole from "./pages/InfoCoralMole";
-import InfoCanaBrava from "./pages/InfoCanaBrava";
-import InfoPalmerasItalia from "./pages/InfoPalmerasItalia";
-import InfoCanaDulce from "./pages/InfoCanaDulce";
-import InfoPuertasSol from "./pages/InfoPuertasSol";
-import CasaUsaPrimera from "./pages/CasaUsaPrimera";
-import CasaUsaSegunda from './pages/CasaUsaSegunda';
-import CasasLujo from './pages/CasasLujo';
 import TodosLosProyectos from "./pages/TodosLosProyectos";
 import ScrollToTop from './components/ScrollToTop';
 import AnnouncementModal from './components/AnnouncementModal';
 import useAnnouncementModal from './hooks/useAnnouncementModal';
 import { useIdioma } from './context/IdiomaContext';
 import anuncioValleSereno from './assets/anuncios/valle-sereno.webp';
-import InfoMarbella from "./pages/InfoMarbella";
-import TerrenosFuturos from "./pages/TerrenosFuturos";
 import Nosotros from "./pages/Nosotros";
 import Propiedades from "./pages/Propiedades";
 import PropiedadCategoria from "./pages/PropiedadCategoria";
@@ -27,7 +17,17 @@ import { valleSereno } from './utils/proyectos';
 
 const Contactanos = lazy(() => import('./pages/Contactanos'));
 const InfoRinconLago = lazy(() => import('./pages/InfoRinconLago'));
+const InfoCoralMole = lazy(() => import('./pages/InfoCoralMole'));
+const InfoMarbella = lazy(() => import('./pages/InfoMarbella'));
 const InfoSanMiguel = lazy(() => import('./pages/InfoSanMiguel'));
+const InfoPuertasSol = lazy(() => import('./pages/InfoPuertasSol'));
+const InfoCanaDulce = lazy(() => import('./pages/InfoCanaDulce'));
+const InfoPalmerasItalia = lazy(() => import('./pages/InfoPalmerasItalia'));
+const InfoCanaBrava = lazy(() => import('./pages/InfoCanaBrava'));
+const CasaUsaPrimera = lazy(() => import('./pages/CasaUsaPrimera'));
+const CasaUsaSegunda = lazy(() => import('./pages/CasaUsaSegunda'));
+const TerrenosFuturos = lazy(() => import('./pages/TerrenosFuturos'));
+const CasasLujo = lazy(() => import('./pages/CasasLujo'));
 const InfoValleSereno = lazy(() => import('./pages/InfoValleSereno'));
 const CalculadoraValleSereno = lazy(() => import('./pages/CalculadoraValleSereno'));
 
@@ -60,11 +60,31 @@ export default function App() {
             <InfoRinconLago />
           </Suspense>
         )} />
-        <Route path="/coral-mall" element={<InfoCoralMole />} />
-        <Route path="/cana-brava" element={<InfoCanaBrava/>} />
-        <Route path="/palmeras-italia" element={<InfoPalmerasItalia/>} />
-        <Route path="/cana-dulce" element={<InfoCanaDulce/>} />
-        <Route path="/puertas-sol" element={<InfoPuertasSol/>} />
+        <Route path="/coral-mall" element={(
+          <Suspense fallback={null}>
+            <InfoCoralMole />
+          </Suspense>
+        )} />
+        <Route path="/cana-brava" element={(
+          <Suspense fallback={null}>
+            <InfoCanaBrava />
+          </Suspense>
+        )} />
+        <Route path="/palmeras-italia" element={(
+          <Suspense fallback={null}>
+            <InfoPalmerasItalia />
+          </Suspense>
+        )} />
+        <Route path="/cana-dulce" element={(
+          <Suspense fallback={null}>
+            <InfoCanaDulce />
+          </Suspense>
+        )} />
+        <Route path="/puertas-sol" element={(
+          <Suspense fallback={null}>
+            <InfoPuertasSol />
+          </Suspense>
+        )} />
         <Route path="/san-miguel" element={(
           <Suspense fallback={null}>
             <InfoSanMiguel />
@@ -80,14 +100,34 @@ export default function App() {
             <CalculadoraValleSereno />
           </Suspense>
         )} />
-        <Route path="/casa-usa-primera" element={<CasaUsaPrimera/>} />
-        <Route path="/casa-usa-segunda" element={<CasaUsaSegunda/>} />
-        <Route path="/casas-lujo" element={<CasasLujo/>} />
+        <Route path="/casa-usa-primera" element={(
+          <Suspense fallback={null}>
+            <CasaUsaPrimera />
+          </Suspense>
+        )} />
+        <Route path="/casa-usa-segunda" element={(
+          <Suspense fallback={null}>
+            <CasaUsaSegunda />
+          </Suspense>
+        )} />
+        <Route path="/casas-lujo" element={(
+          <Suspense fallback={null}>
+            <CasasLujo />
+          </Suspense>
+        )} />
         <Route path="/propiedades" element={<Propiedades />} />
         <Route path="/propiedades/apartamentos" element={<PropiedadCategoria categorySlug="apartamentos" />} />
         <Route path="/propiedades/lotes" element={<PropiedadCategoria categorySlug="lotes" />} />
-        <Route path="/quintas-marbella" element={<InfoMarbella/>} />
-        <Route path="/terrenos-construccion" element={<TerrenosFuturos/>} />
+        <Route path="/quintas-marbella" element={(
+          <Suspense fallback={null}>
+            <InfoMarbella />
+          </Suspense>
+        )} />
+        <Route path="/terrenos-construccion" element={(
+          <Suspense fallback={null}>
+            <TerrenosFuturos />
+          </Suspense>
+        )} />
         <Route path="/nosotros" element={<Nosotros />} />
       </Routes>
       

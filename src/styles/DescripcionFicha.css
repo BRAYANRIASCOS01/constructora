@@ -70,6 +70,10 @@
   margin-top: 12px;
 }
 
+.cl-description__pdf {
+  margin-top: 14px;
+}
+
 @media (max-width: 1024px) {
   .cl-description {
     --description-gap-after: 52px;
